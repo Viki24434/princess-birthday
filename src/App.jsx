@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import useBirthdayData from "./hooks/useBirthDayData";
 
@@ -30,6 +30,17 @@ export default function App() {
 
   const [unlockedScenes, setUnlockedScenes] =
     useState(["welcome"]);
+  const cakeMusicRef = useRef(null);
+  const [cakeMusicPlaying, setCakeMusicPlaying] = useState(false);
+
+  function toggleCakeMusic() {
+    const music = cakeMusicRef.current;
+    if (music.paused) {
+      void music.play().catch(() => {});
+    } else {
+      music.pause();
+    }
+  }
 
   useEffect(() => {
     window.scrollTo({
@@ -67,6 +78,15 @@ export default function App() {
 
       return [...previous, sceneId];
     });
+
+    const music = cakeMusicRef.current;
+    if (sceneId === "cake" && currentScene !== "cake") {
+      // Start playback directly from the navigation gesture.
+      void music.play().catch(() => {});
+    } else if (currentScene === "cake" && sceneId !== "cake") {
+      music.pause();
+      music.currentTime = 0;
+    }
 
     setCurrentScene(sceneId);
   }
@@ -123,7 +143,11 @@ export default function App() {
     ),
 
     cake: (
-      <CakeScene birthday={birthday} />
+      <CakeScene
+        birthday={birthday}
+        musicPlaying={cakeMusicPlaying}
+        onToggleMusic={toggleCakeMusic}
+      />
     ),
 
     memories: (
@@ -152,6 +176,14 @@ export default function App() {
 
   return (
     <div className="birthday-app">
+      <audio
+        ref={cakeMusicRef}
+        src={`${import.meta.env.BASE_URL}audio/happy-birthday.wav`}
+        preload="auto"
+        loop
+        onPlaying={() => setCakeMusicPlaying(true)}
+        onPause={() => setCakeMusicPlaying(false)}
+      />
       <DecorativeBackground />
 
       <div className="app-shell">
