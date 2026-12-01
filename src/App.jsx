@@ -27,6 +27,7 @@ export default function App() {
 
   const [currentScene, setCurrentScene] =
     useState("welcome");
+  const [coverOpened, setCoverOpened] = useState(false);
 
   const [unlockedScenes, setUnlockedScenes] =
     useState(["welcome"]);
@@ -64,9 +65,9 @@ export default function App() {
     }
   }
 
-  function handleWelcomeInteraction(event) {
-    if (event.target.closest(".app-music-button")) return;
+  function openCover() {
     startAmbientMusic();
+    setCoverOpened(true);
   }
 
   function toggleCakeMusic() {
@@ -228,15 +229,11 @@ export default function App() {
   };
 
   return (
-    <div
-      className="birthday-app"
-      onClickCapture={currentScene === "welcome" ? handleWelcomeInteraction : undefined}
-    >
+    <div className="birthday-app">
       <audio
         ref={ambientMusicRef}
         src={`${import.meta.env.BASE_URL}audio/birthday-ambient.wav`}
         preload="auto"
-        autoPlay
         loop
         onPlaying={() => setAmbientMusicPlaying(true)}
         onPause={() => setAmbientMusicPlaying(false)}
@@ -251,56 +248,86 @@ export default function App() {
       />
       <DecorativeBackground />
 
-      <div className="app-shell">
-        <header className="app-header">
-          <button
-            type="button"
-            className="brand"
-            onClick={() => navigateTo("welcome")}
-            aria-label="Kembali ke halaman pembuka"
-          >
-            <span className="brand__icon">♡</span>
+      {coverOpened ? (
+        <div className="app-shell">
+          <header className="app-header">
+            <button
+              type="button"
+              className="brand"
+              onClick={() => navigateTo("welcome")}
+              aria-label="Kembali ke halaman pembuka"
+            >
+              <span className="brand__icon">♡</span>
 
-            <span className="brand__text">
-              <strong>{birthday.website.brand}</strong>
-              <small>{birthday.website.tagline}</small>
+              <span className="brand__text">
+                <strong>{birthday.website.brand}</strong>
+                <small>{birthday.website.tagline}</small>
+              </span>
+            </button>
+
+            <span className="header-label">
+              <span aria-hidden="true">✦</span> {birthday.website.headerLabel}
             </span>
-          </button>
+          </header>
 
-          <span className="header-label">
-            <span aria-hidden="true">✦</span> {birthday.website.headerLabel}
-          </span>
-        </header>
+          <SceneNavigation
+            currentScene={currentScene}
+            unlockedScenes={unlockedScenes}
+            onNavigate={navigateTo}
+            journeyLabel={birthday.website.journeyLabel}
+          />
 
-        <SceneNavigation
-          currentScene={currentScene}
-          unlockedScenes={unlockedScenes}
-          onNavigate={navigateTo}
-          journeyLabel={birthday.website.journeyLabel}
-        />
-
-        <main
-          className="app-main"
-          id="main-content"
-        >
-          <div
-            key={currentScene}
-            className="scene-transition"
+          <main
+            className="app-main"
+            id="main-content"
           >
-            {sceneContent[currentScene]}
+            <div
+              key={currentScene}
+              className="scene-transition"
+            >
+              {sceneContent[currentScene]}
+            </div>
+          </main>
+
+          {currentScene !== "cake" && !gameInProgress && (
+            <button type="button" className="btn btn--secondary app-music-button" onClick={toggleAmbientMusic}>
+              {ambientMusicPlaying ? "Jeda musik latar" : "Putar musik latar"}
+            </button>
+          )}
+
+          <div className="app-footer-note">
+            {birthday.website.footerNote}
+          </div>
+        </div>
+      ) : (
+        <main className="app-shell birthday-cover">
+          <div className="birthday-cover__card">
+            <div className="birthday-cover__copy">
+              <h1>{birthday.website.title}</h1>
+              <p>{birthday.website.subtitle}</p>
+            </div>
+
+            <div className="birthday-cover__art" aria-hidden="true">
+              <span className="birthday-cover__sparkle birthday-cover__sparkle--top">✦</span>
+              <span className="birthday-cover__sparkle birthday-cover__sparkle--bottom">✧</span>
+              <div className="birthday-cover__envelope">
+                <div className="birthday-cover__letter">
+                  <span>Untuk</span>
+                  <strong>{birthday.recipient?.name || "Kamu"}</strong>
+                </div>
+                <div className="birthday-cover__fold" />
+                <span className="birthday-cover__seal">♡</span>
+              </div>
+            </div>
+
+            <div className="birthday-cover__actions">
+              <button type="button" className="btn birthday-cover__button" onClick={openCover}>
+                Buka kejutan <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </main>
-
-        {currentScene !== "cake" && !gameInProgress && (
-          <button type="button" className="btn btn--secondary app-music-button" onClick={toggleAmbientMusic}>
-            {ambientMusicPlaying ? "Jeda musik latar" : "Putar musik latar"}
-          </button>
-        )}
-
-        <div className="app-footer-note">
-          {birthday.website.footerNote}
-        </div>
-      </div>
+      )}
     </div>
   );
 }
