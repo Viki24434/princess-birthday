@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import useBirthdayData from "./hooks/useBirthDayData";
 
@@ -32,6 +32,42 @@ export default function App() {
     useState(["welcome"]);
   const cakeMusicRef = useRef(null);
   const [cakeMusicPlaying, setCakeMusicPlaying] = useState(false);
+  const ambientMusicRef = useRef(null);
+  const ambientMusicPaused = useRef(false);
+  const [ambientMusicPlaying, setAmbientMusicPlaying] = useState(false);
+  const [gameInProgress, setGameInProgress] = useState(false);
+
+  const startAmbientMusic = useCallback(() => {
+    const music = ambientMusicRef.current;
+    if (!ambientMusicPaused.current && music.paused) {
+      void music.play().catch(() => {});
+    }
+  }, []);
+
+  function handleGameStart() {
+    ambientMusicRef.current.pause();
+    setGameInProgress(true);
+  }
+
+  const handleGameWin = useCallback(() => {
+    setGameInProgress(false);
+    startAmbientMusic();
+  }, [startAmbientMusic]);
+
+  function toggleAmbientMusic() {
+    const music = ambientMusicRef.current;
+    ambientMusicPaused.current = !music.paused;
+    if (ambientMusicPaused.current) {
+      music.pause();
+    } else {
+      startAmbientMusic();
+    }
+  }
+
+  function handleWelcomeInteraction(event) {
+    if (event.target.closest(".app-music-button")) return;
+    startAmbientMusic();
+  }
 
   function toggleCakeMusic() {
     const music = cakeMusicRef.current;
@@ -79,6 +115,12 @@ export default function App() {
       return [...previous, sceneId];
     });
 
+    if (sceneId === currentScene) return;
+
+    if (sceneId === "cake") {
+      ambientMusicRef.current.pause();
+    }
+
     const music = cakeMusicRef.current;
     if (sceneId === "cake" && currentScene !== "cake") {
       // Start playback directly from the navigation gesture.
@@ -88,6 +130,11 @@ export default function App() {
       music.currentTime = 0;
     }
 
+    if (sceneId !== "cake") {
+      startAmbientMusic();
+    }
+
+    if (currentScene === "game") setGameInProgress(false);
     setCurrentScene(sceneId);
   }
 
@@ -159,7 +206,13 @@ export default function App() {
     ),
 
     game: (
-      <GameScene content={game} onComplete={goNext} onSkip={goNext} />
+      <GameScene
+        content={game}
+        onStart={handleGameStart}
+        onWin={handleGameWin}
+        onComplete={goNext}
+        onSkip={goNext}
+      />
     ),
 
     letter: (
@@ -175,7 +228,19 @@ export default function App() {
   };
 
   return (
-    <div className="birthday-app">
+    <div
+      className="birthday-app"
+      onClickCapture={currentScene === "welcome" ? handleWelcomeInteraction : undefined}
+    >
+      <audio
+        ref={ambientMusicRef}
+        src={`${import.meta.env.BASE_URL}audio/birthday-ambient.wav`}
+        preload="auto"
+        autoPlay
+        loop
+        onPlaying={() => setAmbientMusicPlaying(true)}
+        onPause={() => setAmbientMusicPlaying(false)}
+      />
       <audio
         ref={cakeMusicRef}
         src={`${import.meta.env.BASE_URL}audio/happy-birthday.wav`}
@@ -225,6 +290,12 @@ export default function App() {
             {sceneContent[currentScene]}
           </div>
         </main>
+
+        {currentScene !== "cake" && !gameInProgress && (
+          <button type="button" className="btn btn--secondary app-music-button" onClick={toggleAmbientMusic}>
+            {ambientMusicPlaying ? "Jeda musik latar" : "Putar musik latar"}
+          </button>
+        )}
 
         <div className="app-footer-note">
           {birthday.website.footerNote}

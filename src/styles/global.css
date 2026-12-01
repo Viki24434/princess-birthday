@@ -163,6 +163,10 @@ p {
   justify-content: center;
 }
 
+.app-music-button {
+  align-self: center;
+}
+
 .app-footer-note {
   padding: 20px 0 26px;
   text-align: center;

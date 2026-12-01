@@ -25,7 +25,7 @@ import {
   stopGameAudio
 } from "../../game/audio/gameAudio";
 
-export default function HeartAdventure({ content, onComplete }) {
+export default function HeartAdventure({ content, onStart, onWin, onComplete }) {
   const {
     canvasRef,
     status,
@@ -45,6 +45,15 @@ export default function HeartAdventure({ content, onComplete }) {
 
   const [soundEnabled, setSoundEnabled] =
     useState(getGameSoundEnabled);
+
+  function beginGame() {
+    onStart();
+    startGame();
+  }
+
+  useEffect(() => {
+    if (status === "won") onWin();
+  }, [status, onWin]);
 
   function toggleSound() {
     const next = !soundEnabled;
@@ -112,7 +121,7 @@ export default function HeartAdventure({ content, onComplete }) {
         <AdventureOverlay
           content={content}
           status={status}
-          onStart={startGame}
+          onStart={beginGame}
           onComplete={onComplete}
         />
 
@@ -141,7 +150,7 @@ export default function HeartAdventure({ content, onComplete }) {
         status={status}
         onPress={handlePress}
         onRelease={handleRelease}
-        onRestart={startGame}
+        onRestart={beginGame}
       />
     </div>
   );

@@ -4,7 +4,7 @@ import HeartAdventure from "../components/game/HeartAdventure";
 import { REQUIRED_HEARTS } from "../game/constants";
 import { formatContent } from "../utils/customContent";
 
-export default function GameScene({ content, onComplete, onSkip }) {
+export default function GameScene({ content, onStart, onWin, onComplete, onSkip }) {
   const game = useMemo(() => formatContent(content, { hearts: REQUIRED_HEARTS }), [content]);
   const scene = game.scene;
   return (
@@ -21,7 +21,7 @@ export default function GameScene({ content, onComplete, onSkip }) {
         </button>
       </div>
 
-      <HeartAdventure content={game} onComplete={onComplete} />
+      <HeartAdventure content={game} onStart={onStart} onWin={onWin} onComplete={onComplete} />
 
       <div className="game-scene__message">
         <p>
