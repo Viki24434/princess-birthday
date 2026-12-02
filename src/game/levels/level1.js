@@ -342,14 +342,15 @@ export const partner = {
 export const FINISH_WALK_X = 6098;
 
 // Posisi foto tetap di level; isi foto dan caption berasal dari public/data/game.json.
+// Sisakan ruang untuk seluruh bingkai yang miring, platform, hati, dan patroli mob.
 export const backgroundMemorySpots = [
   { x: 350, y: 55, rotation: -0.07 },
-  { x: 920, y: 70, rotation: 0.05 },
-  { x: 1590, y: 60, rotation: -0.04 },
-  { x: 2250, y: 65, rotation: 0.06 },
-  { x: 2900, y: 55, rotation: -0.04 },
-  { x: 3540, y: 65, rotation: 0.05 },
-  { x: 4530, y: 50, rotation: -0.05 },
+  { x: 560, y: 35, rotation: 0.05 },
+  { x: 1450, y: 55, rotation: -0.04 },
+  { x: 2440, y: 45, rotation: 0.06 },
+  { x: 2780, y: 25, rotation: -0.04 },
+  { x: 3540, y: 5, rotation: 0.05 },
+  { x: 4450, y: 10, rotation: -0.05 },
   { x: 5100, y: 60, rotation: 0.04 }
 ];
 
