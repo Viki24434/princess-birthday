@@ -352,6 +352,12 @@ p {
   letter-spacing: 0.03em;
 }
 
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .header-label {
   font-size: 12px;
   color: var(--text-secondary);
@@ -377,7 +383,52 @@ p {
 }
 
 .app-music-button {
-  align-self: center;
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid #ebc6d5;
+  border-radius: 50%;
+  background: #fffaf8;
+  color: #804260;
+  transition: background var(--transition-fast);
+}
+
+.app-music-button:hover {
+  background: #fbe5ed;
+}
+
+.app-music-button__record {
+  inline-size: 28px;
+  block-size: 28px;
+  border: 1px solid #804260;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fffaf8 0 1px, #efb5ce 1.5px 4px, transparent 4.5px),
+    conic-gradient(from 32deg, transparent 0deg 16deg, #fff3f65e 16deg 40deg, transparent 40deg 218deg, #fff3f63d 218deg 244deg, transparent 244deg),
+    repeating-radial-gradient(circle, #804260 0 2px, #a16681 2px 3px);
+  animation: music-record-spin 3s linear infinite paused;
+}
+
+.app-music-button[data-playing="true"] .app-music-button__record {
+  animation-play-state: running;
+}
+
+.app-music-button[data-playing="false"]::after {
+  content: "";
+  position: absolute;
+  inline-size: 26px;
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background: #fffaf8;
+  box-shadow: 0 0 0 1px #804260;
+  transform: rotate(-45deg);
+}
+
+@keyframes music-record-spin {
+  to { transform: rotate(1turn); }
 }
 
 .app-footer-note {

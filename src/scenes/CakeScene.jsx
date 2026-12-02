@@ -1,7 +1,7 @@
 import { useState } from "react";
 import SceneLayout from "../components/SceneLayout";
 
-export default function CakeScene({ birthday, musicPlaying, onToggleMusic }) {
+export default function CakeScene({ birthday }) {
   const [candlesOut, setCandlesOut] = useState(false);
   const content = birthday.cake;
   const message = candlesOut ? content.after : content.before;
@@ -74,9 +74,6 @@ export default function CakeScene({ birthday, musicPlaying, onToggleMusic }) {
             onClick={() => setCandlesOut(value => !value)}
           >
             {message.button}
-          </button>
-          <button type="button" className="btn btn--secondary" onClick={onToggleMusic}>
-            {musicPlaying ? "Jeda lagu" : "Putar lagu"}
           </button>
           <div className="cake-card__signature">
             <span>{content.signatureLabel}</span>

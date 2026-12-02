@@ -190,13 +190,7 @@ export default function App() {
       />
     ),
 
-    cake: (
-      <CakeScene
-        birthday={birthday}
-        musicPlaying={cakeMusicPlaying}
-        onToggleMusic={toggleCakeMusic}
-      />
-    ),
+    cake: <CakeScene birthday={birthday} />,
 
     memories: (
       <MemoriesScene memories={memories} content={birthday.memories} />
@@ -227,6 +221,9 @@ export default function App() {
       />
     )
   };
+
+  const isCakeScene = currentScene === "cake";
+  const musicPlaying = isCakeScene ? cakeMusicPlaying : ambientMusicPlaying;
 
   return (
     <div className="birthday-app">
@@ -265,9 +262,22 @@ export default function App() {
               </span>
             </button>
 
-            <span className="header-label">
-              <span aria-hidden="true">✦</span> {birthday.website.headerLabel}
-            </span>
+            <div className="app-header__actions">
+              <span className="header-label">
+                <span aria-hidden="true">✦</span> {birthday.website.headerLabel}
+              </span>
+              {!gameInProgress && (
+                <button
+                  type="button"
+                  className="app-music-button"
+                  aria-label={musicPlaying ? "Jeda musik" : "Putar musik"}
+                  data-playing={musicPlaying}
+                  onClick={isCakeScene ? toggleCakeMusic : toggleAmbientMusic}
+                >
+                  <span className="app-music-button__record" aria-hidden="true" />
+                </button>
+              )}
+            </div>
           </header>
 
           <SceneNavigation
@@ -288,12 +298,6 @@ export default function App() {
               {sceneContent[currentScene]}
             </div>
           </main>
-
-          {currentScene !== "cake" && !gameInProgress && (
-            <button type="button" className="btn btn--secondary app-music-button" onClick={toggleAmbientMusic}>
-              {ambientMusicPlaying ? "Jeda musik latar" : "Putar musik latar"}
-            </button>
-          )}
 
           <div className="app-footer-note">
             {birthday.website.footerNote}
