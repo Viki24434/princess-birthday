@@ -16,7 +16,41 @@
   "win": {
     "title": "Kita berhasil sampai ke atas, {nickname}! ♡",
     "message": "Yeay, akhirnya kita sampai juga! Lihat tuh, kembang apinya cantik banget. Makasih yaa udah mau lewatin petualangan kecil ini bareng aku. Tapi tunggu, masih ada sesuatu yang pengen aku kasih ke kamu. ♡",
-    "button": "Lihat kejutan berikutnya ♡"
+    "button": "Ke halaman surat →",
+    "nextLevelButton": "Lanjut ke Level 2 →"
+  },
+  "level2": {
+    "scene": {
+      "eyebrow": "Tantangan bonus",
+      "title": "Taman Lentera",
+      "description": "Jelajahi taman malam, seberangi dua sungai, lalu nyalakan tiga lentera untuk membuka gerbang.",
+      "choiceMessage": "Boleh lanjut bermain atau langsung membuka surat yang sudah menunggu.",
+      "skipButton": "Ke halaman surat →",
+      "footerMessage": "Dekati dasar lentera sambil berdiri di pijakannya. Ada perahu pijakan, lift menuju jembatan atas, dan batu retak yang harus dilewati sebelum runtuh. Lampu checkpoint menandai tempat mencoba lagi.",
+      "levelLabel": "Level 2 — Taman Lentera"
+    },
+    "failure": {
+      "hazard": {
+        "title": "Aduh, kena bolanya! ♡",
+        "message": "Pelan-pelan yaa, tunggu bolanya lewat dulu. Habis itu kita coba lagi. ♡"
+      },
+      "fall": {
+        "title": "Yahh, jatuh lagi ♡",
+        "message": "Nggak apa-apa, kita coba lagi dari sini, yaa. Cari pijakannya dulu sebelum lompat. ♡"
+      }
+    },
+    "intro": {
+      "title": "Taman Lentera",
+      "message": "Nyalakan tiga lentera, seberangi sungai, lalu masuk ke gerbang.",
+      "button": "Mulai Level 2",
+      "emoji": "🏮"
+    },
+    "win": {
+      "title": "Semua lentera menyala!",
+      "message": "Level 2 selesai. Kamu bisa melanjutkan ke halaman surat.",
+      "button": "Ke halaman surat →",
+      "emoji": "✨"
+    }
   },
   "secret": {
     "eyebrow": "Sudut rahasia ditemukan",

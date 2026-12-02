@@ -1,0 +1,117 @@
+import { HEIGHT, PLAYER_WIDTH, PLAYER_HEIGHT } from "../constants.js";
+import { LANTERN_LEVEL } from "../levels/level2.js";
+import { createGame, respawnPlayer } from "../engine/gameState.js";
+import { updatePlayer } from "../engine/physics.js";
+import { createMovingPlatforms, updateMovingPlatforms } from "./movingPlatforms.js";
+
+export const CRUMBLE_DELAY = 40;
+export const CRUMBLE_RECOVERY = 150;
+export const LANTERN_CELEBRATION = 120;
+
+function createCrumblePlatforms() {
+  return LANTERN_LEVEL.crumblePlatforms.map(platform => ({
+    ...platform, previousY: platform.y, previousX: platform.x,
+    dx: 0, dy: 0, active: true, triggered: false, timer: 0
+  }));
+}
+
+export function createLanternGame() {
+  return {
+    ...createGame(), level: 2, elapsed: 0, lit: new Set(),
+    movingPlatforms: createMovingPlatforms(LANTERN_LEVEL.movingPlatforms),
+    crumblePlatforms: createCrumblePlatforms(), enemies: []
+  };
+}
+
+export function respawnLanternGame(game) {
+  respawnPlayer(game);
+  game.crumblePlatforms = createCrumblePlatforms();
+  game.warned = false;
+}
+
+export function getLanternHazard(hazard, elapsed) {
+  const wave = Math.sin(elapsed / hazard.period * Math.PI * 2 + hazard.phase);
+  return { x: hazard.x + wave * hazard.rangeX, y: hazard.y + wave * hazard.rangeY, radius: hazard.radius };
+}
+
+function hitsHazard(player, hazard) {
+  const closestX = Math.max(player.x, Math.min(hazard.x, player.x + PLAYER_WIDTH));
+  const closestY = Math.max(player.y, Math.min(hazard.y, player.y + PLAYER_HEIGHT));
+  return Math.hypot(hazard.x - closestX, hazard.y - closestY) < hazard.radius;
+}
+
+export function updateCrumblePlatforms(game, delta) {
+  for (const platform of game.crumblePlatforms) {
+    if (!platform.triggered && platform.active) continue;
+    platform.timer -= delta;
+    if (platform.timer > 0) continue;
+    if (platform.active) {
+      platform.active = false;
+      platform.timer = CRUMBLE_RECOVERY;
+    } else {
+      platform.active = true;
+      platform.triggered = false;
+      platform.timer = 0;
+    }
+  }
+}
+
+export function updateLanternGame(game, controls, delta) {
+  game.elapsed += delta;
+  if (game.finishStep === "celebrate") {
+    game.finishTimer += delta;
+    return { won: game.finishTimer >= LANTERN_CELEBRATION };
+  }
+
+  const events = {};
+  updateMovingPlatforms(game.movingPlatforms, delta);
+  updateCrumblePlatforms(game, delta);
+  const onGround = game.player.onGround;
+  updatePlayer(game.player, controls, delta,
+    [...game.movingPlatforms, ...game.crumblePlatforms.filter(platform => platform.active)], LANTERN_LEVEL);
+  const player = game.player;
+  events.jumped = onGround && !player.onGround && player.vy < 0;
+
+  const fragile = game.crumblePlatforms.find(platform => platform.id === player.supportingPlatformId);
+  if (fragile && !fragile.triggered) {
+    fragile.triggered = true;
+    fragile.timer = CRUMBLE_DELAY;
+  }
+
+  if (player.y > HEIGHT + 50) return { failure: "fall" };
+  if (LANTERN_LEVEL.hazards.some(hazard => hitsHazard(player, getLanternHazard(hazard, game.elapsed)))) {
+    return { failure: "hazard" };
+  }
+
+  for (const point of LANTERN_LEVEL.checkpoints) {
+    if (player.onGround && player.x >= point.x && game.checkpoint < point.respawnX) {
+      game.checkpoint = point.respawnX;
+      events.checkpoint = true;
+    }
+  }
+  LANTERN_LEVEL.lanterns.forEach((lantern, index) => {
+    if (!game.lit.has(index) && player.onGround
+      && Math.abs(player.x + PLAYER_WIDTH / 2 - lantern.x) < 28
+      && Math.abs(player.y + PLAYER_HEIGHT - lantern.y) < 8) {
+      game.lit.add(index);
+      events.lit = true;
+    }
+  });
+
+  const portal = LANTERN_LEVEL.portal;
+  if (game.lit.size < LANTERN_LEVEL.lanterns.length && player.x + PLAYER_WIDTH > portal.x) {
+    player.x = portal.x - PLAYER_WIDTH;
+    player.vx = 0;
+    if (!game.warned) events.locked = true;
+    game.warned = true;
+  } else if (player.x + PLAYER_WIDTH < portal.x - 10) {
+    game.warned = false;
+  }
+  if (game.lit.size === LANTERN_LEVEL.lanterns.length && player.onGround && player.x >= portal.x + 10) {
+    game.finishStep = "celebrate";
+    game.finishTimer = 0;
+    player.vx = 0;
+    events.finish = true;
+  }
+  return events;
+}

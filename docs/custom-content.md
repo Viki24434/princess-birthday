@@ -89,7 +89,14 @@ ditampilkan; posisi dan jumlah maksimum slot tetap mengikuti level game.
 Pesan rahasia berada di `secret.title` dan `secret.message`. Pesan pembuka dan
 kemenangan berada di `intro` dan `win`.
 
-Teks kontrol teknis, pesan kesalahan, pesan gagal/checkpoint, desain, fisika game,
+Setelah Level 1 selesai, `win.nextLevelButton` mengarah ke Level 2 dan `win.button`
+tetap menuju halaman surat. Bagian `level2` berisi judul dan petunjuk permainan
+Taman Lentera, tanpa foto atau pesan personal tambahan. Level 2 juga bisa dilewati
+melalui tombol menuju surat. Mengulang permainan hanya mengulang level yang aktif.
+Judul dan kalimat saat terkena rintangan atau jatuh di Level 2 dapat diedit melalui
+`level2.failure.hazard` dan `level2.failure.fall` (`title` dan `message`).
+
+Teks kontrol teknis, pesan kesalahan, pesan gagal/checkpoint Level 1, desain, fisika game,
 sprite karakter, dan dekorasi bingkai tetap berada di kode. Album Drive dikelola
 terpisah melalui `.env.local` / repository variable dan Google Apps Script.
 Bagian `theme` dan tanggal lahir pada `birthday.json` masih berupa metadata; warna

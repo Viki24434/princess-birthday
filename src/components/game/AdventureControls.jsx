@@ -65,7 +65,8 @@ export default function AdventureControls({
   status,
   onPress,
   onRelease,
-  onRestart
+  onRestart,
+  showMobGuide = true
 }) {
   const disabled = status !== "playing";
 
@@ -104,10 +105,10 @@ export default function AdventureControls({
         ↑ untuk lompat atau naik tangga,
         ↓ untuk turun tangga.</span>
         <span className="adventure__hint-touch">Tahan ← atau → untuk jalan, lalu ketuk Lompat dengan jari lainnya. Gunakan ↑ ↓ saat di tangga.</span>
-        <span className="adventure__mob-guide">
+        {showMobGuide ? <span className="adventure__mob-guide">
           <span className="adventure__mob-guide--slime">● Hijau: injak dari atas</span>
           <span className="adventure__mob-guide--spiked">▲ Berduri: hindari</span>
-        </span>
+        </span> : <span className="adventure__hazard-guide">◉ Hindari bola bercahaya · Pijakan retak akan runtuh sebentar setelah diinjak.</span>}
       </p>
 
       {status === "playing" && (

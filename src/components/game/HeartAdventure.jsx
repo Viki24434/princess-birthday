@@ -17,6 +17,9 @@ import AdventureFailModal from "./AdventureFailModal";
 import AdventureSecretModal from "./AdventureSecretModal";
 
 import { useState, useEffect } from "react";
+import { LANTERN_LEVEL } from "../../game/levels/level2";
+
+const NO_MEMORIES = [];
 
 import {
   getGameSoundEnabled,
@@ -25,7 +28,7 @@ import {
   stopGameAudio
 } from "../../game/audio/gameAudio";
 
-export default function HeartAdventure({ content, onStart, onWin, onComplete }) {
+export default function HeartAdventure({ content, levelNumber = 1, onStart, onWin, onComplete, onNextLevel }) {
   const {
     canvasRef,
     status,
@@ -40,19 +43,19 @@ export default function HeartAdventure({ content, onStart, onWin, onComplete }) 
     resumeSecret,
     handlePress,
     handleRelease
-  } = useAdventureGame(content.memories);
+  } = useAdventureGame(content.memories || NO_MEMORIES, levelNumber, content.failure);
 
 
   const [soundEnabled, setSoundEnabled] =
     useState(getGameSoundEnabled);
 
   function beginGame() {
-    onStart();
+    onStart?.();
     startGame();
   }
 
   useEffect(() => {
-    if (status === "won") onWin();
+    if (status === "won") onWin?.();
   }, [status, onWin]);
 
   function toggleSound() {
@@ -75,7 +78,7 @@ export default function HeartAdventure({ content, onStart, onWin, onComplete }) 
 
 
   return (
-    <div className="adventure">
+    <div className={`adventure${levelNumber === 2 ? " adventure--night" : ""}`}>
       {/* JUDUL LEVEL */}
       <div className="adventure__topbar">
         <span>{content.scene.levelLabel}</span>
@@ -96,17 +99,18 @@ export default function HeartAdventure({ content, onStart, onWin, onComplete }) 
           ref={canvasRef}
           width={WIDTH}
           height={HEIGHT}
-          aria-label="Petualangan menuju kastil"
+          aria-label={content.scene.levelLabel}
         />
 
         {/* JUMLAH HATI — POJOK KANAN ATAS */}
         <div
           className="adventure__heart-hud"
           aria-live="polite"
+          aria-label={levelNumber === 2 ? "Jumlah lentera menyala" : "Jumlah hati terkumpul"}
         >
-          <span aria-hidden="true">♡</span>
+          <span aria-hidden="true">{levelNumber === 2 ? "✦" : "♡"}</span>
           <span>
-            {score} / {REQUIRED_HEARTS}
+            {score} / {levelNumber === 2 ? LANTERN_LEVEL.lanterns.length : REQUIRED_HEARTS}
           </span>
         </div>
 
@@ -123,10 +127,12 @@ export default function HeartAdventure({ content, onStart, onWin, onComplete }) 
           status={status}
           onStart={beginGame}
           onComplete={onComplete}
+          onNextLevel={onNextLevel}
         />
 
         {/* MODAL KETIKA GAGAL */}
         <AdventureFailModal
+          title={levelNumber === 2 ? content.failure?.[failType]?.title : undefined}
           message={failMessage}
           type={failType}
           onRetry={resumeGame}
@@ -151,6 +157,7 @@ export default function HeartAdventure({ content, onStart, onWin, onComplete }) 
         onPress={handlePress}
         onRelease={handleRelease}
         onRestart={beginGame}
+          showMobGuide={levelNumber === 1}
       />
     </div>
   );

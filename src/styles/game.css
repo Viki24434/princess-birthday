@@ -89,6 +89,38 @@
   font-size: clamp(30px, 5vw, 52px);
 }
 
+.adventure__overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 440px);
+}
+
+.adventure__overlay-actions .btn {
+  flex: 1 1 180px;
+  min-height: 44px;
+}
+
+.adventure--night .adventure__topbar {
+  color: #625379;
+  background: #eae5f5;
+}
+
+.adventure--night .adventure__viewport {
+  border-color: #9990bb;
+  background: #19213e;
+}
+
+.adventure--night .adventure__overlay {
+  background: rgba(245, 241, 253, 0.95);
+}
+
+.adventure__hazard-guide {
+  display: block;
+  color: #85607b;
+}
+
 .adventure__controls {
   --control-size: clamp(44px, 13vw, 56px);
   --jump-size: clamp(72px, 20vw, 88px);

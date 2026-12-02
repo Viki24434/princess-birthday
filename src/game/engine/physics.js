@@ -31,7 +31,8 @@ export function updatePlayer(
   player,
   controls,
   delta,
-  movingPlatforms = []
+  movingPlatforms = [],
+  layout = {}
 ) {
   carryPlayerOnPlatform(player, movingPlatforms);
   // ====================================
@@ -56,7 +57,7 @@ export function updatePlayer(
   // ====================================
 
   // Cek posisi karakter sekarang
-  let ladder = getLadderForPlayer(player);
+  let ladder = getLadderForPlayer(player, layout.ladders);
 
   // FIX:
   // Saat berdiri tepat di atas tangga,
@@ -71,7 +72,7 @@ export function updatePlayer(
       y: player.y + 14
     };
 
-    ladder = getLadderForPlayer(probePlayer);
+    ladder = getLadderForPlayer(probePlayer, layout.ladders);
   }
 
   const wantsUp = controls.up && !controls.down;
@@ -324,21 +325,24 @@ export function updatePlayer(
     player.x = clamp(
       player.x,
       0,
-      WORLD_WIDTH - PLAYER_WIDTH
+      (layout.worldWidth ?? WORLD_WIDTH) - PLAYER_WIDTH
     );
 
     // Collision tangga balok
     resolveStairCollision(
       player,
       previousX,
-      previousBottom
+      previousBottom,
+      layout.stairs
     );
 
     // Collision tanah dan platform
     resolvePlatformCollision(
       player,
       previousBottom,
-      movingPlatforms
+      movingPlatforms,
+      layout.platforms,
+      layout.stairs
     );
   }
 

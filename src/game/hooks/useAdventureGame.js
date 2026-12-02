@@ -36,6 +36,8 @@ import {
 import { loadHeadSprites } from "../assets/sprites";
 import { drawWorld } from "../rendering/world";
 import { getGameViewport } from "../rendering/viewport";
+import { createLanternGame, respawnLanternGame, updateLanternGame } from "../systems/lanternLevel";
+import { drawLanternWorld } from "../rendering/lanternWorld";
 
 import {
   unlockGameAudio,
@@ -70,15 +72,15 @@ function getRandomDeathMessage(type) {
 }
 
 
-export function useAdventureGame(memories) {
+export function useAdventureGame(memories, levelNumber = 1, failureContent) {
   const canvasRef = useRef(null);
-  const gameRef = useRef(createGame());
+  const gameRef = useRef(levelNumber === 2 ? createLanternGame() : createGame());
   const spritesRef = useRef({});
 
   const controlsRef = useRef(createControls());
-  const statusRef = useRef("ready");
+  const statusRef = useRef(levelNumber === 2 ? "playing" : "ready");
 
-  const [status, setStatus] = useState("ready");
+  const [status, setStatus] = useState(levelNumber === 2 ? "playing" : "ready");
   const [score, setScore] = useState(0);
   const [notice, setNotice] = useState("");
   const [failMessage, setFailMessage] = useState("");
@@ -90,7 +92,7 @@ export function useAdventureGame(memories) {
   // ====================================
 
   function startGame() {
-    gameRef.current = createGame();
+    gameRef.current = levelNumber === 2 ? createLanternGame() : createGame();
     resetControls(controlsRef.current);
 
     statusRef.current = "playing";
@@ -188,6 +190,10 @@ export function useAdventureGame(memories) {
     window.addEventListener("resize", resizeCanvas);
 
     spritesRef.current = loadHeadSprites();
+    if (levelNumber === 2) {
+      unlockGameAudio();
+      startGameMusic();
+    }
 
     let frameId;
     let lastTime = 0;
@@ -210,11 +216,14 @@ export function useAdventureGame(memories) {
 
     function respawn(type) {
     // Kembali ke checkpoint terakhir
-    respawnPlayer(gameRef.current);
+    if (levelNumber === 2) respawnLanternGame(gameRef.current);
+    else respawnPlayer(gameRef.current);
     gameRef.current.failureType = type;
 
     // Ucapan acak sesuai penyebab gagal
-    setFailMessage(getRandomDeathMessage(type));
+    setFailMessage(levelNumber === 2
+      ? failureContent?.[type]?.message || "Ayo, coba lagi pelan-pelan, yaa. ♡"
+      : getRandomDeathMessage(type));
 
     // Simpan penyebab gagal untuk animasi modal
     setFailType(type);
@@ -227,7 +236,7 @@ export function useAdventureGame(memories) {
     setStatus("paused");
 
     playGameSound(
-        type === "mob" ? "hit" : "fall"
+        type === "fall" ? "fall" : "hit"
     );
 
     stopGameMusic();
@@ -241,6 +250,32 @@ export function useAdventureGame(memories) {
     function update(delta) {
       const game = gameRef.current;
       const player = game.player;
+
+      if (levelNumber === 2) {
+        const events = updateLanternGame(game, controlsRef.current, delta);
+        if (events.failure) { respawn(events.failure); return; }
+        if (events.jumped) playGameSound("jump");
+        if (events.lit) {
+          setScore(game.lit.size);
+          setNotice("");
+          playGameSound("heart");
+        }
+        if (events.checkpoint) playGameSound("checkpoint");
+        if (events.locked) setNotice("Nyalakan ketiga lentera untuk membuka gerbang.");
+        if (events.finish) {
+          statusRef.current = "finishing";
+          setStatus("finishing");
+          resetControls(controlsRef.current);
+          setNotice("");
+          stopGameMusic();
+          playGameSound("win");
+        }
+        if (events.won) {
+          statusRef.current = "won";
+          setStatus("won");
+        }
+        return;
+      }
 
       // Animasi bendera dan menuju kastil
       if (statusRef.current === "finishing") {
@@ -361,7 +396,9 @@ export function useAdventureGame(memories) {
 
       ctx.setTransform(viewport.scale, 0, 0, viewport.scale, 0, 0);
 
-      drawWorld(
+      if (levelNumber === 2) {
+        drawLanternWorld(ctx, gameRef.current, time, spritesRef.current, viewport);
+      } else drawWorld(
         ctx,
         gameRef.current,
         time,
@@ -393,7 +430,7 @@ export function useAdventureGame(memories) {
       resetControls(controls);
       spritesRef.current = {};
     };
-  }, [memories]);
+  }, [memories, levelNumber, failureContent]);
 
     return {
     canvasRef,

@@ -1,5 +1,6 @@
 
 export default function AdventureFailModal({
+  title,
   message,
   type,
   onRetry
@@ -7,6 +8,7 @@ export default function AdventureFailModal({
   if (!message) return null;
 
   const isMob = type === "mob";
+  const isHazard = type === "hazard";
 
   return (
     <div className="adventure__fail-backdrop">
@@ -25,13 +27,14 @@ export default function AdventureFailModal({
           className="adventure__fail-emoji"
           aria-hidden="true"
         >
-          {isMob ? "💥" : "🥺"}
+          {isMob || isHazard ? "💥" : "🥺"}
         </span>
 
         <h2 id="adventure-fail-title">
-          {isMob
+          {title || (isHazard ? "Aduh, kena bolanya! ♡"
+            : isMob
             ? "Aduhh, ketabrak monster! ♡"
-            : "Yahh, jatuh duluu ♡"}
+            : "Yahh, jatuh duluu ♡")}
         </h2>
 
         <p>{message}</p>

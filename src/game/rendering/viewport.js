@@ -27,9 +27,9 @@ export function getGameViewport(displayWidth, displayHeight, pixelRatio = 1) {
   };
 }
 
-export function getCameraX(playerX, viewportWidth = WIDTH) {
+export function getCameraX(playerX, viewportWidth = WIDTH, worldWidth = WORLD_WIDTH) {
   // Sisakan ruang di depan pemain dengan proporsi kamera desktop semula.
   const anchor = viewportWidth * (230 / WIDTH);
-  const limit = Math.max(0, WORLD_WIDTH - viewportWidth);
+  const limit = Math.max(0, worldWidth - viewportWidth);
   return Math.max(0, Math.min(playerX - anchor, limit));
 }

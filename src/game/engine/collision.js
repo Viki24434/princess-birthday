@@ -22,14 +22,14 @@ export function overlaps(a, b) {
 
 // Mencari tangga yang bisa dinaiki pemain
 
-export function getLadderForPlayer(player) {
+export function getLadderForPlayer(player, levelLadders = ladders) {
   const centerX = player.x + PLAYER_WIDTH / 2;
   const feetY = player.y + PLAYER_HEIGHT;
 
   const horizontalTolerance = 12;
   const topTolerance = 14;
 
-  return ladders.find((ladder) => {
+  return levelLadders.find((ladder) => {
     const left = ladder.x - horizontalTolerance;
     const right =
       ladder.x + ladder.w + horizontalTolerance;
@@ -55,9 +55,10 @@ export function getLadderForPlayer(player) {
 export function resolveStairCollision(
   player,
   previousX,
-  previousBottom
+  previousBottom,
+  stairs = END_STAIRS
 ) {
-  for (const stair of END_STAIRS) {
+  for (const stair of stairs) {
     const verticalOverlap =
       player.y + PLAYER_HEIGHT > stair.y + 2 &&
       player.y < stair.y + stair.h;
@@ -97,7 +98,9 @@ export function resolveStairCollision(
 export function resolvePlatformCollision(
   player,
   previousBottom,
-  movingPlatforms = []
+  movingPlatforms = [],
+  levelPlatforms = platforms,
+  stairs = END_STAIRS
 ) {
   const previousSupport = player.supportingPlatformId;
   const currentBottom = player.y + PLAYER_HEIGHT;
@@ -105,8 +108,8 @@ export function resolvePlatformCollision(
   player.supportingPlatformId = null;
 
   const allPlatforms = [
-    ...platforms,
-    ...END_STAIRS,
+    ...levelPlatforms,
+    ...stairs,
     ...movingPlatforms
   ];
 
