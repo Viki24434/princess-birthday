@@ -5,7 +5,7 @@
     "title": "Awal Cerita Kita",
     "date": "Awal dari semuanya",
     "description": "Kalau dipikir-pikir lagi, lucu juga ya gimana semuanya bisa dimulai. Mungkin waktu itu kamu ngga suka sama aku, tapi aku ngga nyerah buat deketin kamu.",
-    "image": "images/memories/memory-01.jpg",
+    "image": "images/memories/memory-01.jpeg",
     "rotation": -5
   },
   {
@@ -13,7 +13,7 @@
     "title": "Salah Satu Hari Favoritku",
     "date": "Kenangan kecil kita",
     "description": "Mungkin ini ketika kita pertama kali liburan bareng, terlihat sederhana tapi aku seneng banget bisa sama kamu di hari itu.",
-    "image": "images/memories/memory-02.jpg",
+    "image": "images/memories/memory-02.jpeg",
     "rotation": 4
   },
   {
@@ -21,7 +21,7 @@
     "title": "Aku dan Kamu",
     "date": "Cerita kita",
     "description": "Aku ngga tau kedepanya bakalan gimana dan juga bagaimana, tapi aku pengen bisa terus bikin cerita sama kamu.",
-    "image": "images/memories/memory-03.jpg",
+    "image": "images/memories/memory-03.jpeg",
     "rotation": -3
   },
   {
@@ -29,7 +29,7 @@
     "title": "Masih Banyak Cerita Kita",
     "date": "Untuk hari-hari yang menunggu",
     "description": "Masih banyak tempat yang pengen aku datangi sama kamu, tawa yang pengen aku dengar, dan momen kecil yang pengen aku simpan. Semoga nanti kita bisa lihat foto-foto ini sambil bilang: ternyata kita sudah sejauh itu, yaa. ♡",
-    "image": "",
+    "image": "images/memories/memory-04.jpeg",
     "rotation": 3
   }
 ]
