@@ -4,7 +4,7 @@ import { PLAYER_HEIGHT, PLAYER_SPEED } from "../src/game/constants.js";
 import { createGame, respawnPlayer } from "../src/game/engine/gameState.js";
 import { updatePlayer } from "../src/game/engine/physics.js";
 import { createMovingPlatforms, updateMovingPlatforms } from "../src/game/systems/movingPlatforms.js";
-import { collectSecret } from "../src/game/systems/secretArea.js";
+import { collectSecret, revealSecret } from "../src/game/systems/secretArea.js";
 import { platforms, SECRET_AREA, movingPlatformTemplates } from "../src/game/levels/level1.js";
 
 function testPlatform(overrides = {}) {
@@ -96,16 +96,19 @@ test("respawn clears moving support but keeps the secret and collected hearts; r
   const game = createGame();
   game.checkpoint = 3800;
   game.player.supportingPlatformId = "secret-lift";
+  game.secretRevealed = true;
   game.secretFound = true;
   game.collected.add(1);
   updateMovingPlatforms(game.movingPlatforms, 90);
   respawnPlayer(game);
   assert.equal(game.player.supportingPlatformId, null);
   assert.equal(game.player.x, 3800);
+  assert.equal(game.secretRevealed, true);
   assert.equal(game.secretFound, true);
   assert.equal(game.collected.size, 1);
   assert.equal(game.movingPlatforms[0].elapsed, 90);
   const restarted = createGame();
+  assert.equal(restarted.secretRevealed, false);
   assert.equal(restarted.secretFound, false);
   assert.equal(restarted.collected.size, 0);
   assert.equal(restarted.movingPlatforms[0].elapsed, 0);
@@ -115,6 +118,7 @@ test("the secret cannot be collected from the main path, is optional, and only u
   const game = createGame();
   game.player.x = SECRET_AREA.heart.x - 15;
   assert.equal(collectSecret(game), false);
+  assert.equal(game.secretRevealed, false);
   game.player.y = SECRET_AREA.heart.y - PLAYER_HEIGHT / 2;
   assert.equal(collectSecret(game), true);
   assert.equal(collectSecret(game), false);
@@ -122,25 +126,49 @@ test("the secret cannot be collected from the main path, is optional, and only u
   assert.equal(game.checkpoint, 55);
 });
 
-test("the real lift reaches the secret ledge and the player can jump back onto the main route", () => {
+test("the secret stays hidden from the bridge even while jumping directly underneath it", () => {
+  for (const delta of [0.5, 1, 2]) {
+    const game = createGame();
+    const bridge = platforms.find(platform => platform.x === 3930);
+    Object.assign(game.player, { x: SECRET_AREA.heart.x - 15, y: bridge.y - PLAYER_HEIGHT });
+    for (let frame = 0; frame < 120; frame++) {
+      step(game.player, game.movingPlatforms, { jump: frame === 0 }, delta);
+      assert.equal(revealSecret(game), false);
+      assert.equal(collectSecret(game), false);
+    }
+    assert.equal(game.secretRevealed, false);
+    assert.equal(game.secretFound, false);
+  }
+});
+
+test("the lift alone does not reveal the secret; a backward jump reaches it and allows a safe return", () => {
   for (const delta of [0.5, 1, 2]) {
     const game = createGame();
     const lift = game.movingPlatforms.find(platform => platform.id === "secret-lift");
     game.player = rider(lift);
-    for (let time = 0; time < lift.period / 2; time += delta) step(game.player, game.movingPlatforms, {}, delta);
+    for (let time = 0; time < lift.period / 2; time += delta) {
+      step(game.player, game.movingPlatforms, {}, delta);
+      assert.equal(revealSecret(game), false);
+    }
     const ledge = platforms.find(platform => platform.kind === "secret");
+    assert.ok(SECRET_AREA.heart.x < lift.x, "the player must explore opposite the normal direction");
     let landed = false;
     for (let frame = 0; frame < 120; frame++) {
       const dx = SECRET_AREA.heart.x - game.player.x - 15;
       step(game.player, game.movingPlatforms, { right: dx > 3, left: dx < -3, jump: frame === 0 }, delta);
+      revealSecret(game);
       if (game.player.onGround && Math.abs(game.player.y + PLAYER_HEIGHT - ledge.y) < 0.01) { landed = true; break; }
     }
     assert.equal(landed, true, `could not reach secret at delta ${delta}`);
+    assert.equal(game.secretRevealed, true);
     assert.equal(collectSecret(game), true);
+    const bridge = platforms.find(platform => platform.x === 3930);
     let returned = false;
     for (let frame = 0; frame < 160; frame++) {
-      step(game.player, game.movingPlatforms, { right: true }, delta);
-      if (game.player.onGround && Math.abs(game.player.y + PLAYER_HEIGHT - 204) < 0.01) { returned = true; break; }
+      const targetX = bridge.x + 10;
+      const dx = targetX - game.player.x;
+      step(game.player, game.movingPlatforms, { right: dx > 3, left: dx < -3 }, delta);
+      if (game.player.onGround && Math.abs(game.player.y + PLAYER_HEIGHT - bridge.y) < 0.01) { returned = true; break; }
     }
     assert.equal(returned, true, `could not return to the main route at delta ${delta}`);
   }

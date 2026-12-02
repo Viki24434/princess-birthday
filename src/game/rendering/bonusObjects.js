@@ -52,36 +52,50 @@ export function drawMovingPlatforms(ctx, platforms) {
 
 export function drawSecretArea(ctx, game, time) {
   const { x, y } = SECRET_AREA.heart;
+  const cover = SECRET_AREA.cover;
+  const revealed = game.secretRevealed || game.secretFound;
   ctx.save();
-  ctx.strokeStyle = "#98B69C";
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(x - 65, 102);
-  ctx.lineTo(x - 65, 63);
-  ctx.quadraticCurveTo(x, 2, x + 65, 63);
-  ctx.lineTo(x + 65, 102);
-  ctx.stroke();
-  for (const offset of [-59, -36, 36, 59]) {
-    ctx.fillStyle = offset % 2 ? "#E8B1C7" : "#F1D58E";
-    ctx.beginPath();
-    ctx.arc(x + offset, 48 + Math.abs(offset) * 0.24, 5, 0, Math.PI * 2);
-    ctx.fill();
-  }
 
-  if (!game.secretFound) {
-    const floatY = y + Math.sin(time / 420) * 3;
-    const glow = ctx.createRadialGradient(x, floatY, 4, x, floatY, 30);
-    glow.addColorStop(0, "#FFE4A6AA");
-    glow.addColorStop(1, "#FFE4A600");
-    ctx.fillStyle = glow;
-    ctx.fillRect(x - 30, floatY - 30, 60, 60);
-    drawHeart(ctx, x, floatY, 25, "#DEAD47");
-    ctx.fillStyle = "#FFE3A0";
-    for (const [sparkX, sparkY] of [[4190, 198], [4220, 151], [4250, 119]]) {
+  // Ceruk menyatu dengan tanaman; tidak ada gerbang atau penunjuk emas dari jalur utama.
+  ctx.fillStyle = revealed ? "#E3EADD" : "#B3C6B3";
+  ctx.beginPath();
+  ctx.ellipse(x, cover.y + cover.h / 2, cover.w * 0.43, cover.h * 0.44, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Sulur di kedua sisi menjaga pijakan tetap terbaca saat ceruk sudah ditemukan.
+  for (const side of [-1, 1]) {
+    const vineX = x + side * 43;
+    ctx.strokeStyle = "#829E83";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(vineX, cover.y + 6);
+    ctx.quadraticCurveTo(vineX - side * 10, cover.y + 42, vineX + side * 5, cover.y + cover.h - 3);
+    ctx.stroke();
+    for (let index = 0; index < 5; index++) {
+      ctx.fillStyle = index % 2 ? "#A6BEA4" : "#8EAB90";
       ctx.beginPath();
-      ctx.arc(sparkX, sparkY, 2.5, 0, Math.PI * 2);
+      ctx.ellipse(vineX + side * (index % 2 ? -5 : 4), cover.y + 12 + index * (cover.h - 18) / 4,
+        revealed ? 7 : 11, 5, side * 0.55, 0, Math.PI * 2);
       ctx.fill();
     }
+  }
+
+  if (!revealed) {
+    // Dedaunan menyembunyikan hati sepenuhnya sampai pemain mendekati ceruk dari atas.
+    for (const [offsetX, offsetY] of [[-20, 7], [8, 4], [-8, 25], [22, 29], [-20, 47], [10, 51]]) {
+      ctx.fillStyle = offsetY % 2 ? "#A2BCA2" : "#94AE97";
+      ctx.beginPath();
+      ctx.ellipse(x + offsetX, cover.y + offsetY, 19, 12, offsetX * 0.02, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (!game.secretFound) {
+    const floatY = y + Math.sin(time / 420) * 3;
+    const glow = ctx.createRadialGradient(x, floatY, 4, x, floatY, 22);
+    glow.addColorStop(0, "#FFE4A688");
+    glow.addColorStop(1, "#FFE4A600");
+    ctx.fillStyle = glow;
+    ctx.fillRect(x - 22, floatY - 22, 44, 44);
+    drawHeart(ctx, x, floatY, 25, "#DEAD47");
   } else {
     drawHeart(ctx, x, y, 13, "#ABC4A5");
   }

@@ -64,11 +64,12 @@ test("every complete tilted photo stays inside the world and clear of terrain, l
   assertClear(frames, [...terrain, ...moving, ...fixed]);
 });
 
-test("photos avoid the entire mob patrol, floating hearts, checkpoint flags and secret arch", () => {
+test("photos avoid the entire mob patrol, floating hearts, checkpoint flags and secret foliage", () => {
   const enemies = enemyTemplates.map(enemy => box(`mob patrol ${enemy.minX}`, enemy.minX, enemy.y,
     enemy.maxX - enemy.minX + enemy.w, enemy.h));
   const hearts = heartItems.map(heart => box(`floating heart ${heart.x}`, heart.x - 22, heart.y - 22, 44, 44));
   const checkpoints = CHECKPOINTS.map(point => box(`checkpoint ${point.x}`, point.x - 4, GROUND_Y - 80, 46, 80));
-  const arch = box("secret arch", SECRET_AREA.heart.x - 69, 0, 138, 108);
-  assertClear(frames, [...enemies, ...hearts, ...checkpoints, arch]);
+  const { x, y, w, h } = SECRET_AREA.cover;
+  const foliage = box("secret foliage", x, y, w, h);
+  assertClear(frames, [...enemies, ...hearts, ...checkpoints, foliage]);
 });

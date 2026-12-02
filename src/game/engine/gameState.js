@@ -45,6 +45,7 @@ export function createGame() {
 
     checkpoint: 55,
     failureType: null,
+    secretRevealed: false,
     secretFound: false,
     movingPlatforms: createMovingPlatforms(movingPlatformTemplates),
     collected: new Set(),

@@ -95,8 +95,8 @@ export const platforms = [
   { x: 4820, y: 205, w: 140, h: 22, kind: "pavilion" },
   { x: 5040, y: 258, w: 115, h: 20, kind: "garden" },
 
-  // Sudut bonus di atas jalur utama, bisa dicapai lewat lift bunga.
-  { x: 4245, y: 102, w: 160, h: 18, kind: "secret" }
+  // Ceruk berlumut: setelah naik lift, jelajahi kembali sisi kiri di atas jembatan.
+  { x: 3980, y: 82, w: 100, h: 18, kind: "secret" }
 ];
 
 export const movingPlatformTemplates = [
@@ -106,7 +106,9 @@ export const movingPlatformTemplates = [
 ];
 
 export const SECRET_AREA = {
-  heart: { x: 4325, y: 68 }
+  heart: { x: 4025, y: 50 },
+  cover: { x: 3972, y: 14, w: 116, h: 66 },
+  revealDistance: { x: 95, y: 28 }
 };
 
 
