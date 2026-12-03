@@ -78,7 +78,7 @@ harus bisa dibuka pengunjung tanpa login, dan hostingnya harus mengizinkan pemua
 dari website lain. Menyimpan foto di folder project lebih mudah diandalkan.
 
 Cara ini berlaku untuk `memories.json`, `game.json → memories`, dan gambar hadiah
-pada `game.json → secret.image`.
+pada `game.json → level2.secret.image`.
 
 ## Foto dan pesan game
 
@@ -86,8 +86,13 @@ pada `game.json → secret.image`.
 Ganti `image` dan `text` pada slot yang diinginkan. Slot yang tidak diisi tidak
 ditampilkan; posisi dan jumlah maksimum slot tetap mengikuti level game.
 
-Pesan rahasia berada di `secret.title` dan `secret.message`. Pesan pembuka dan
-kemenangan berada di `intro` dan `win`.
+Hati emas dan pesan rahasia berada di Level 2, pada jalur opsional di luar perjalanan
+utama. Isi pesannya tetap sama dan hanya dipindahkan: edit `level2.secret.title` dan
+`level2.secret.message`. Hati baru terlihat setelah pemain mendekati ceruk; menemukannya
+tidak menambah jumlah lentera dan tidak menjadi syarat menyelesaikan level. Saat
+mencoba lagi setelah jatuh, rahasia yang sudah ditemukan tetap terbuka pada permainan
+itu. Memulai ulang level menyembunyikannya lagi.
+Pesan pembuka dan kemenangan Level 1 berada di `intro` dan `win`.
 
 Halaman game dibuka dengan menu pilih level. Progres penyelesaian disimpan otomatis
 di browser yang sama: selesai Level 1 membuka Level 2, dan level yang sudah selesai

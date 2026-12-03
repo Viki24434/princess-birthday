@@ -11,7 +11,6 @@ import {
 import { updatePlayer } from "../engine/physics";
 import { updateEnemies, resolveEnemyContact } from "../entities/enemies";
 import { updateMovingPlatforms } from "../systems/movingPlatforms";
-import { collectSecret } from "../systems/secretArea";
 
 import {
   updateCheckpoint,
@@ -263,6 +262,16 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
       if (runtime) {
         const events = runtime.update(game, controlsRef.current, delta);
         if (events.failure) { respawn(events.failure); return; }
+        if (events.secret) {
+          setSecretFound(true);
+          resetControls(controlsRef.current);
+          statusRef.current = "secret";
+          setStatus("secret");
+          setNotice("");
+          stopGameMusic();
+          playGameSound("checkpoint");
+          return;
+        }
         if (events.jumped || events.spring) playGameSound("jump");
         if (events.lit) {
           setScore(game.lit.size);
@@ -353,17 +362,6 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
         return;
         }
       if (enemyContact.stomped > 0) playGameSound("stomp");
-
-      if (collectSecret(game)) {
-        setSecretFound(true);
-        resetControls(controlsRef.current);
-        statusRef.current = "secret";
-        setStatus("secret");
-        setNotice("");
-        stopGameMusic();
-        playGameSound("checkpoint");
-        return;
-      }
 
       // Menyentuh tiang bendera
       const flagResult = checkFlagContact(game);

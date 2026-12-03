@@ -1,4 +1,4 @@
-import { SECRET_AREA } from "../levels/level1";
+import { getSecretArea } from "../systems/secretArea";
 import { drawHeart } from "./objects";
 
 export function drawMovingPlatforms(ctx, platforms) {
@@ -51,13 +51,15 @@ export function drawMovingPlatforms(ctx, platforms) {
 }
 
 export function drawSecretArea(ctx, game, time) {
-  const { x, y } = SECRET_AREA.heart;
-  const cover = SECRET_AREA.cover;
+  const area = getSecretArea(game);
+  if (!area) return;
+  const { x, y } = area.heart;
+  const cover = area.cover;
   const revealed = game.secretRevealed || game.secretFound;
   ctx.save();
 
   // Ceruk menyatu dengan tanaman; tidak ada gerbang atau penunjuk emas dari jalur utama.
-  ctx.fillStyle = revealed ? "#E3EADD" : "#B3C6B3";
+  ctx.fillStyle = revealed ? "#697D67" : "#465C57";
   ctx.beginPath();
   ctx.ellipse(x, cover.y + cover.h / 2, cover.w * 0.43, cover.h * 0.44, 0, 0, Math.PI * 2);
   ctx.fill();
@@ -65,14 +67,14 @@ export function drawSecretArea(ctx, game, time) {
   // Sulur di kedua sisi menjaga pijakan tetap terbaca saat ceruk sudah ditemukan.
   for (const side of [-1, 1]) {
     const vineX = x + side * 43;
-    ctx.strokeStyle = "#829E83";
+    ctx.strokeStyle = "#5D7868";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(vineX, cover.y + 6);
     ctx.quadraticCurveTo(vineX - side * 10, cover.y + 42, vineX + side * 5, cover.y + cover.h - 3);
     ctx.stroke();
     for (let index = 0; index < 5; index++) {
-      ctx.fillStyle = index % 2 ? "#A6BEA4" : "#8EAB90";
+      ctx.fillStyle = index % 2 ? "#7A9077" : "#617E6C";
       ctx.beginPath();
       ctx.ellipse(vineX + side * (index % 2 ? -5 : 4), cover.y + 12 + index * (cover.h - 18) / 4,
         revealed ? 7 : 11, 5, side * 0.55, 0, Math.PI * 2);
@@ -83,7 +85,7 @@ export function drawSecretArea(ctx, game, time) {
   if (!revealed) {
     // Dedaunan menyembunyikan hati sepenuhnya sampai pemain mendekati ceruk dari atas.
     for (const [offsetX, offsetY] of [[-20, 7], [8, 4], [-8, 25], [22, 29], [-20, 47], [10, 51]]) {
-      ctx.fillStyle = offsetY % 2 ? "#A2BCA2" : "#94AE97";
+      ctx.fillStyle = offsetY % 2 ? "#687F6A" : "#567363";
       ctx.beginPath();
       ctx.ellipse(x + offsetX, cover.y + offsetY, 19, 12, offsetX * 0.02, 0, Math.PI * 2);
       ctx.fill();

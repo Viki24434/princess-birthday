@@ -3,6 +3,7 @@ import { LANTERN_LEVEL } from "../levels/level2.js";
 import { createGame, respawnPlayer } from "../engine/gameState.js";
 import { updatePlayer } from "../engine/physics.js";
 import { createMovingPlatforms, updateMovingPlatforms } from "./movingPlatforms.js";
+import { collectSecret } from "./secretArea.js";
 
 export const CRUMBLE_DELAY = 40;
 export const CRUMBLE_RECOVERY = 150;
@@ -81,6 +82,10 @@ export function updateLanternGame(game, controls, delta) {
   if (player.y > HEIGHT + 50) return { failure: "fall" };
   if (LANTERN_LEVEL.hazards.some(hazard => hitsHazard(player, getLanternHazard(hazard, game.elapsed)))) {
     return { failure: "hazard" };
+  }
+  if (collectSecret(game)) {
+    events.secret = true;
+    return events;
   }
 
   for (const point of LANTERN_LEVEL.checkpoints) {

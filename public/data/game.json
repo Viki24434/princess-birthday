@@ -2,10 +2,10 @@
   "scene": {
     "eyebrow": "Ada tantangan kecil buat kamu",
     "title": "Petualangan Menuju Kastil ♡",
-    "description": "Ada perjalanan yang lebih panjang menuju kastil. Main dulu boleh, langsung baca suratnya juga boleh, {nickname}. Ada rahasia kecil yang aku sembunyiin di perjalanan ini, jadi kalau mau, coba jelajahin dulu. ♡",
+    "description": "Ada perjalanan yang lebih panjang menuju kastil. Main dulu boleh, langsung baca suratnya juga boleh, {nickname}.",
     "choiceMessage": "Kamu boleh menikmati petualangannya atau langsung lanjut ke kejutan berikutnya. ♡",
     "skipButton": "Lanjut tanpa bermain →",
-    "footerMessage": "Di perjalanan nanti ada jurang, ada mob yang jalan-jalan, tangga, dan pijakan yang bergerak. Kumpulin hati juga yaa, terus naik sampai ke kastil. Kalau ingin menjelajah, ada sudut kecil yang menyimpan pesan buatmu. ♡",
+    "footerMessage": "Di perjalanan nanti ada jurang, ada mob yang jalan-jalan, tangga, dan pijakan yang bergerak. Kumpulin hati juga yaa, terus naik sampai ke kastil.",
     "levelLabel": "Level 1 — Menuju Kastil"
   },
   "levelMenu": {
@@ -16,14 +16,23 @@
     "skipButton": "Ke halaman surat →",
     "hint": "Selesaikan satu level untuk membuka level berikutnya.",
     "levels": [
-      { "title": "Menuju Kastil", "description": "Kumpulkan hati dan temukan jalan ke kastil." },
-      { "title": "Taman Lentera", "description": "Jelajahi taman malam dan nyalakan tiga lentera." },
-      { "title": "Gerbang Fajar", "description": "Ikuti arah angin dan capai gerbang terakhir di atas awan." }
+      {
+        "title": "Menuju Kastil",
+        "description": "Kumpulkan hati dan temukan jalan ke kastil."
+      },
+      {
+        "title": "Taman Lentera",
+        "description": "Jelajahi taman malam dan nyalakan tiga lentera."
+      },
+      {
+        "title": "Gerbang Fajar",
+        "description": "Ikuti arah angin dan capai gerbang terakhir di atas awan."
+      }
     ]
   },
   "intro": {
     "title": "Petualangan Menuju Kastil ♡",
-    "message": "Injak mob hijau dari atas, hindari yang berduri, kumpulkan {hearts} hati, lalu turunkan bendera di kastil. Naiki pijakan bergerak dan coba jelajahi sudut yang tidak langsung menuju kastil… ♡",
+    "message": "Injak mob hijau dari atas, hindari yang berduri, kumpulkan {hearts} hati, lalu turunkan bendera di kastil. Naiki pijakan bergerak. ♡",
     "button": "Mulai Main ♡"
   },
   "win": {
@@ -64,6 +73,13 @@
       "button": "Ke halaman surat →",
       "nextLevelButton": "Lanjut ke Level 3 →",
       "emoji": "✨"
+    },
+    "secret": {
+      "eyebrow": "Sudut rahasia ditemukan",
+      "title": "Ada tempat istimewa buat kamu ♡",
+      "message": "Dari semua jalan yang bisa aku pilih, aku tetap ingin berjalan bareng kamu. Terima kasih sudah hadir dan membuat hal-hal kecil terasa istimewa.",
+      "image": "photobooth/decorations/gift.png",
+      "button": "Lanjutkan petualangan →"
     }
   },
   "level3": {
@@ -95,13 +111,6 @@
       "button": "Ke halaman surat →",
       "emoji": "🌅"
     }
-  },
-  "secret": {
-    "eyebrow": "Sudut rahasia ditemukan",
-    "title": "Ada tempat istimewa buat kamu ♡",
-    "message": "Dari semua jalan yang bisa aku pilih, aku tetap ingin berjalan bareng kamu. Terima kasih sudah hadir dan membuat hal-hal kecil terasa istimewa.",
-    "image": "photobooth/decorations/gift.png",
-    "button": "Lanjutkan petualangan →"
   },
   "memories": [
     {

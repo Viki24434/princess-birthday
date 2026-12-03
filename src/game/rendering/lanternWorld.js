@@ -3,7 +3,7 @@ import { LANTERN_LEVEL } from "../levels/level2";
 import { getLanternHazard, CRUMBLE_DELAY } from "../systems/lanternLevel";
 import { getCameraX } from "./viewport";
 import { drawPlayer } from "./characters";
-import { drawMovingPlatforms } from "./bonusObjects";
+import { drawMovingPlatforms, drawSecretArea } from "./bonusObjects";
 
 function drawNightSky(ctx, width, cameraX, time) {
   const sky = ctx.createLinearGradient(0, 0, 0, HEIGHT);
@@ -139,6 +139,7 @@ export function drawLanternWorld(ctx, game, time, sprites, viewport) {
     }
     ctx.restore();
   }
+  drawSecretArea(ctx, game, time);
   for (const point of LANTERN_LEVEL.checkpoints) {
     const active = game.checkpoint >= point.respawnX;
     ctx.fillStyle = active ? "#B5E4C0" : "#85879E";

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { WORLD_WIDTH, HEIGHT, GROUND_Y } from "../src/game/constants.js";
-import { backgroundMemorySpots, platforms, movingPlatformTemplates, ladders, END_STAIRS, enemyTemplates, heartItems, CHECKPOINTS, SECRET_AREA } from "../src/game/levels/level1.js";
+import { backgroundMemorySpots, platforms, movingPlatformTemplates, ladders, END_STAIRS, enemyTemplates, heartItems, CHECKPOINTS } from "../src/game/levels/level1.js";
 
 // Ukuran visual Polaroid di renderer, termasuk pita caption di bagian bawah.
 function frameBounds(spot) {
@@ -64,12 +64,10 @@ test("every complete tilted photo stays inside the world and clear of terrain, l
   assertClear(frames, [...terrain, ...moving, ...fixed]);
 });
 
-test("photos avoid the entire mob patrol, floating hearts, checkpoint flags and secret foliage", () => {
+test("photos avoid the entire mob patrol, floating hearts, checkpoint flags", () => {
   const enemies = enemyTemplates.map(enemy => box(`mob patrol ${enemy.minX}`, enemy.minX, enemy.y,
     enemy.maxX - enemy.minX + enemy.w, enemy.h));
   const hearts = heartItems.map(heart => box(`floating heart ${heart.x}`, heart.x - 22, heart.y - 22, 44, 44));
   const checkpoints = CHECKPOINTS.map(point => box(`checkpoint ${point.x}`, point.x - 4, GROUND_Y - 80, 46, 80));
-  const { x, y, w, h } = SECRET_AREA.cover;
-  const foliage = box("secret foliage", x, y, w, h);
-  assertClear(frames, [...enemies, ...hearts, ...checkpoints, foliage]);
+  assertClear(frames, [...enemies, ...hearts, ...checkpoints]);
 });

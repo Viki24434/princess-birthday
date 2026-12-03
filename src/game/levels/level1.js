@@ -95,21 +95,13 @@ export const platforms = [
   { x: 4820, y: 205, w: 140, h: 22, kind: "pavilion" },
   { x: 5040, y: 258, w: 115, h: 20, kind: "garden" },
 
-  // Ceruk berlumut: setelah naik lift, jelajahi kembali sisi kiri di atas jembatan.
-  { x: 3980, y: 82, w: 100, h: 18, kind: "secret" }
 ];
 
 export const movingPlatformTemplates = [
   { id: "garden-ferry", x: 1380, y: 265, targetX: 1510, targetY: 265, w: 100, h: 16, period: 300 },
   { id: "bridge-ferry", x: 3465, y: 205, targetX: 3565, targetY: 205, w: 130, h: 16, period: 320 },
-  { id: "secret-lift", x: 4130, y: 275, targetX: 4130, targetY: 155, w: 100, h: 16, period: 360 }
+  { id: "garden-lift", x: 4130, y: 275, targetX: 4130, targetY: 155, w: 100, h: 16, period: 360 }
 ];
-
-export const SECRET_AREA = {
-  heart: { x: 4025, y: 50 },
-  cover: { x: 3972, y: 14, w: 116, h: 66 },
-  revealDistance: { x: 95, y: 28 }
-};
 
 
 

@@ -18,7 +18,10 @@ export const LANTERN_LEVEL = {
     { x: 4110, y: 145, w: 200, h: 18, kind: "bridge" },
     { x: 4440, y: 275, w: 110, h: 18 },
     { x: 4620, y: 220, w: 110, h: 18 },
-    { x: 4800, y: 160, w: 180, h: 18 }
+    { x: 4800, y: 160, w: 180, h: 18 },
+    // Dua lompatan ke arah sebaliknya dari lift membawa pemain ke ceruk tersembunyi.
+    { x: 3480, y: 205, w: 105, h: 18, kind: "secret-step" },
+    { x: 3290, y: 110, w: 90, h: 18, kind: "secret" }
   ],
   ladders: [
     { x: 350, y: 235, w: 32, h: 95 },
@@ -53,5 +56,10 @@ export const LANTERN_LEVEL = {
     { x: 4340, respawnX: 4300 },
     { x: 5010, respawnX: 4995 }
   ],
-  portal: { x: 5420, y: 240, w: 70, h: 90 }
+  portal: { x: 5420, y: 240, w: 70, h: 90 },
+  secret: {
+    heart: { x: 3335, y: 78 },
+    cover: { x: 3282, y: 38, w: 116, h: 66 },
+    revealDistance: { x: 55, y: 26 }
+  }
 };

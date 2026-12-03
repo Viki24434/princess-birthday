@@ -126,6 +126,7 @@ test("the entire bonus route can be completed with real movement at several fram
     until(game, () => game.finishStep === "celebrate", () => ({ right: true }), delta);
     const result = advance(game, {}, LANTERN_CELEBRATION);
     assert.equal(result.won, true);
+    assert.equal(game.secretFound, false, "the ordinary route must not accidentally collect the optional secret");
   }
 });
 
@@ -227,7 +228,7 @@ test("the upper bridge has a climbable return route if an earlier lantern was mi
     jumpTo(game, 4020, 185, delta);
     jumpTo(game, 3925, 165, delta);
     jumpTo(game, 3780, 135, delta);
-    walk(game, 3530, delta);
+    walk(game, 3430, delta);
     until(game, () => game.player.onGround && Math.abs(game.player.y + PLAYER_HEIGHT - 330) < 0.01, undefined, delta);
     assert.ok(game.player.x > 3220 && game.player.x + PLAYER_WIDTH < 3740);
   }
