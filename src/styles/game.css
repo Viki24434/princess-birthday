@@ -10,6 +10,18 @@
   gap: 16px;
 }
 
+.game-scene .btn,
+.secret-collection-backdrop .btn {
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 18px;
+  border-radius: 14px;
+  line-height: 1.45;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .adventure__topbar {
   width: 100%;
   display: flex;
@@ -90,17 +102,21 @@
 }
 
 .adventure__overlay-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   width: min(100%, 440px);
+  margin-top: 6px;
 }
 
 .adventure__overlay-actions .btn {
-  flex: 1 1 180px;
-  min-height: 44px;
+  width: 100%;
 }
+
+.adventure__overlay-actions .btn--primary { grid-column: 1 / -1; }
+.adventure__overlay-actions--final { grid-template-columns: 1fr; }
+
+.adventure__overlay > .btn { width: min(100%, 320px); margin-top: 6px; }
 
 .adventure--night .adventure__topbar {
   color: #625379;
@@ -337,13 +353,16 @@
 
 .adventure__restart {
   min-height: 44px;
-  padding: 8px 15px;
-  border: 0;
-  background: transparent;
-  color: #b96a8d;
-  text-decoration: underline;
-  font-size: 13px;
+  padding: 10px 18px;
+  border: 1px solid #e5bdce;
+  border-radius: 14px;
+  background: #fff9fc;
+  color: #94506f;
+  font-size: 12px;
+  font-weight: 700;
 }
+
+.adventure__restart:hover { background: #fff0f6; }
 
 .game-scene__message {
   max-width: 560px;
@@ -366,6 +385,8 @@
 }
 
 .game-scene__choice p {
+  flex: 1;
+  min-width: 0;
   max-width: 460px;
   color: #896579;
   font-size: 13px;
@@ -376,10 +397,12 @@
 }
 
 .game-scene__choice-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 12px;
+  flex-shrink: 0;
+  max-width: 100%;
 }
 
 .level-menu {
@@ -431,12 +454,13 @@
 .level-card__status { padding: 4px 10px; border-radius: 12px; background: #f7e8ef; color: #94647c; font-size: 11px; }
 .level-card--complete .level-card__status { background: #e6efdf; color: #5d7c55; }
 .level-card p { flex: 1; color: #9a7c8d; font-size: 12px; line-height: 1.65; }
-.level-card .btn { width: 100%; min-height: 44px; margin-top: 5px; padding-inline: 10px; font-size: 12px; }
+.level-card .btn { width: 100%; min-height: 46px; margin-top: 6px; padding-inline: 12px; font-size: 12px; }
 .level-menu__storage { font-size: 11px; color: #9a7c8d; text-align: center; }
 .level-menu__storage--temporary { color: #986b3c; }
 
 .level-menu__secret {
-  display: flex;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
   padding: 16px;
@@ -446,31 +470,25 @@
 }
 
 .level-menu__secret-icon { flex-shrink: 0; color: #d4a246; font-size: 32px; }
-.level-menu__secret > div { flex: 1; }
+.level-menu__secret > div { min-width: 0; }
 .level-menu__secret strong { color: #8b693a; font-size: 14px; }
 .level-menu__secret p { margin-top: 4px; color: #9a805c; font-size: 12px; line-height: 1.6; }
-.level-menu__secret .btn { flex-shrink: 0; min-height: 44px; }
+.level-menu__secret .btn { min-height: 46px; }
 
 @media (max-width: 767px) {
   .level-menu__grid { grid-template-columns: 1fr; }
   .level-card { gap: 8px; padding: 18px 16px 16px; }
   .level-card h2 { min-height: auto; }
-  .game-scene__choice-actions { width: 100%; justify-content: center; }
-  .game-scene__choice-actions .btn { flex: 1 1 160px; }
-  .level-menu__secret { flex-wrap: wrap; }
-  .level-menu__secret .btn { width: 100%; }
+  .game-scene__choice { flex-direction: column; align-items: stretch; gap: 14px; text-align: center; }
+  .game-scene__choice p { max-width: none; }
+  .game-scene__choice-actions { width: 100%; }
+  .level-menu__secret { grid-template-columns: 36px minmax(0, 1fr); }
+  .level-menu__secret .btn { grid-column: 1 / -1; width: 100%; }
 }
 
 @media (max-width: 600px) {
   .game-scene__choice {
-    flex-direction: column;
-    gap: 12px;
     padding: 16px;
-    text-align: center;
-  }
-
-  .game-scene__choice .btn {
-    width: 100%;
   }
 }
 

@@ -44,16 +44,16 @@ export default function AdventureOverlay({
           {content.win.message}
         </p>
 
-        <div className="adventure__overlay-actions">
+        <div className={`adventure__overlay-actions${onNextLevel ? "" : " adventure__overlay-actions--final"}`}>
           {onNextLevel && (
             <button type="button" className="btn btn--primary" onClick={onNextLevel}>
               {content.win.nextLevelButton}
             </button>
           )}
-          {onMenu && <button type="button" className="btn btn--secondary" onClick={onMenu}>Pilih level</button>}
           <button type="button" className={`btn ${onNextLevel ? "btn--secondary" : "btn--primary"}`} onClick={onComplete}>
             {content.win.button}
           </button>
+          {onMenu && <button type="button" className="btn btn--secondary" onClick={onMenu}>Pilih level</button>}
         </div>
       </div>
     );
