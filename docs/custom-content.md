@@ -90,8 +90,13 @@ Hati emas dan pesan rahasia berada di Level 2, pada jalur opsional di luar perja
 utama. Isi pesannya tetap sama dan hanya dipindahkan: edit `level2.secret.title` dan
 `level2.secret.message`. Hati baru terlihat setelah pemain mendekati ceruk; menemukannya
 tidak menambah jumlah lentera dan tidak menjadi syarat menyelesaikan level. Saat
-mencoba lagi setelah jatuh, rahasia yang sudah ditemukan tetap terbuka pada permainan
-itu. Memulai ulang level menyembunyikannya lagi.
+mencoba lagi setelah jatuh atau memainkan ulang Level 2, rahasia yang sudah ditemukan
+tetap tercatat. Penemuannya disimpan otomatis di browser yang sama, terpisah dari
+progres selesai level. Tombol **Baca rahasia** muncul di menu pilih level setelah
+hati emas ditemukan, sehingga pesan bisa dibaca kembali tanpa mencarinya ulang.
+Pesan tidak muncul otomatis saat memainkan ulang level. Label kartu dan tombolnya
+dapat diedit melalui `level2.secret.collection`. Penemuan sebelum fitur penyimpanan
+ini dibuat belum tercatat, sehingga hati emas perlu ditemukan sekali lagi.
 Pesan pembuka dan kemenangan Level 1 berada di `intro` dan `win`.
 
 Halaman game dibuka dengan menu pilih level. Progres penyelesaian disimpan otomatis
@@ -119,7 +124,7 @@ persen menunjukkan jarak terjauh yang dicapai dalam satu permainan; saat mencoba
 lagi dari checkpoint, indikator ini tetap terjaga. Mengulang dari awal mengembalikannya
 ke nol. `level2.win.nextLevelButton` menjadi label tombol menuju Level 3.
 
-Progres level memakai localStorage, terpisah dari album foto Drive. Progres tidak
+Progres level dan penemuan hati emas memakai localStorage, terpisah dari album foto Drive. Progres tidak
 berpindah otomatis dari localhost ke GitHub Pages, ke browser lain, atau perangkat
 lain. Menghapus data website akan menghapus progres. Jika penyimpanan browser
 diblokir, permainan tetap bisa dilanjutkan selama halaman masih terbuka dan menu

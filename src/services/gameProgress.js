@@ -14,7 +14,13 @@ export function normalizeGameProgress(value) {
 }
 
 function parseProgress(value) {
-  try { return normalizeGameProgress(JSON.parse(value)); } catch { return []; }
+  try {
+    const record = JSON.parse(value);
+    return {
+      completed: normalizeGameProgress(record),
+      secretFound: record?.version === 1 && Array.isArray(record.completed) && record.secretFound === true
+    };
+  } catch { return { completed: [], secretFound: false }; }
 }
 
 function browserStorage() {
@@ -26,51 +32,61 @@ export function createGameProgressStore(options = {}) {
   const eventTarget = Object.hasOwn(options, "eventTarget") ? options.eventTarget : globalThis.window;
   const catalog = options.catalog || GAME_LEVELS;
   const listeners = new Set();
-  let snapshot = { completed: [], canPersist: Boolean(storage) };
+  let snapshot = { completed: [], secretFound: false, canPersist: Boolean(storage) };
 
   function read() {
-    if (!storage) return { completed: [], canPersist: false };
-    try { return { completed: parseProgress(storage.getItem(GAME_PROGRESS_KEY)), canPersist: true }; }
-    catch { return { completed: [], canPersist: false }; }
+    if (!storage) return { completed: [], secretFound: false, canPersist: false };
+    try { return { ...parseProgress(storage.getItem(GAME_PROGRESS_KEY)), canPersist: true }; }
+    catch { return { completed: [], secretFound: false, canPersist: false }; }
   }
 
-  function publish(completed, canPersist) {
-    if (snapshot.canPersist === canPersist && snapshot.completed.join(",") === completed.join(",")) return;
-    snapshot = { completed, canPersist };
+  function publish(record, canPersist) {
+    if (snapshot.canPersist === canPersist && snapshot.secretFound === record.secretFound
+      && snapshot.completed.join(",") === record.completed.join(",")) return;
+    snapshot = { ...record, canPersist };
     for (const listener of listeners) listener();
   }
 
   function merge(left, right) {
-    return normalizeGameProgress({ version: 1, completed: [...left, ...right] });
+    return {
+      completed: normalizeGameProgress({ version: 1, completed: [...left.completed, ...right.completed] }),
+      secretFound: left.secretFound || right.secretFound
+    };
+  }
+
+  function needsRepair(record, saved) {
+    return record.completed.length > saved.completed.length || (record.secretFound && !saved.secretFound);
+  }
+
+  function persist(record, canRead) {
+    if (!storage) return false;
+    try {
+      storage.setItem(GAME_PROGRESS_KEY, JSON.stringify({ version: 1, completed: record.completed, secretFound: record.secretFound }));
+      return canRead;
+    } catch { return false; }
   }
 
   function sync() {
     const latest = read();
-    const completed = merge(snapshot.completed, latest.completed);
+    const record = merge(snapshot, latest);
     let canPersist = latest.canPersist;
-    if (storage && completed.length > latest.completed.length) {
-      try { storage.setItem(GAME_PROGRESS_KEY, JSON.stringify({ version: 1, completed })); }
-      catch { canPersist = false; }
-    }
-    publish(completed, canPersist);
+    if (needsRepair(record, latest)) canPersist = persist(record, latest.canPersist);
+    publish(record, canPersist);
   }
 
   function handleStorage(event) {
     if (event.key !== GAME_PROGRESS_KEY && event.key !== null) return;
     if (event.storageArea && event.storageArea !== storage) return;
     if (event.key === null || event.newValue === null) {
-      publish([], Boolean(storage));
+      publish({ completed: [], secretFound: false }, Boolean(storage));
       return;
     }
     const incoming = parseProgress(event.newValue);
-    const completed = merge(snapshot.completed, incoming);
+    const record = merge(snapshot, incoming);
     let canPersist = Boolean(storage);
-    if (storage && completed.length > incoming.length) {
-      // Main ulang di tab lain tidak boleh menimpa progres yang lebih baru.
-      try { storage.setItem(GAME_PROGRESS_KEY, JSON.stringify({ version: 1, completed })); }
-      catch { canPersist = false; }
-    }
-    publish(completed, canPersist);
+    // Main ulang dan tab versi lama tidak boleh menghapus kemenangan atau penemuan hati emas.
+    if (needsRepair(record, incoming)) canPersist = persist(record, Boolean(storage));
+    publish(record, canPersist);
   }
 
   snapshot = read();
@@ -90,17 +106,16 @@ export function createGameProgressStore(options = {}) {
     },
     completeLevel(level) {
       const latest = read();
-      const completed = merge(snapshot.completed, latest.completed);
-      if (!canPlayLevel(completed, level, catalog)) return false;
-      const updated = normalizeGameProgress({ version: 1, completed: [...completed, level] });
-      let canPersist = latest.canPersist;
-      if (storage) {
-        try {
-          storage.setItem(GAME_PROGRESS_KEY, JSON.stringify({ version: 1, completed: updated }));
-          canPersist = latest.canPersist;
-        } catch { canPersist = false; }
-      }
-      publish(updated, canPersist);
+      const record = merge(snapshot, latest);
+      if (!canPlayLevel(record.completed, level, catalog)) return false;
+      record.completed = normalizeGameProgress({ version: 1, completed: [...record.completed, level] });
+      publish(record, persist(record, latest.canPersist));
+      return true;
+    },
+    discoverSecret() {
+      const latest = read();
+      const record = { ...merge(snapshot, latest), secretFound: true };
+      publish(record, persist(record, latest.canPersist));
       return true;
     },
     canPlay(level) { return canPlayLevel(snapshot.completed, level, catalog); }

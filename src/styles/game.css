@@ -309,6 +309,32 @@
 .adventure__secret-modal p { color: #86694f; font-size: clamp(12px, 2vw, 14px); }
 .adventure__secret-modal .btn { min-height: 44px; }
 
+.secret-collection-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #47394780;
+  backdrop-filter: blur(3px);
+  overscroll-behavior: contain;
+}
+
+.adventure__secret-modal--collection {
+  position: relative;
+  inset: auto;
+  width: min(100%, 540px);
+  max-height: calc(100dvh - 32px);
+  padding: clamp(22px, 5vw, 34px);
+  border: 1px solid #dfc88f;
+  border-radius: 24px;
+  box-shadow: 0 20px 65px #2a192d45;
+}
+
+.adventure__secret-modal--collection p { font-size: 14px; line-height: 1.8; white-space: pre-line; }
+
 .adventure__restart {
   min-height: 44px;
   padding: 8px 15px;
@@ -409,12 +435,30 @@
 .level-menu__storage { font-size: 11px; color: #9a7c8d; text-align: center; }
 .level-menu__storage--temporary { color: #986b3c; }
 
+.level-menu__secret {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #e6cd91;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #fff6da, #fffaf1);
+}
+
+.level-menu__secret-icon { flex-shrink: 0; color: #d4a246; font-size: 32px; }
+.level-menu__secret > div { flex: 1; }
+.level-menu__secret strong { color: #8b693a; font-size: 14px; }
+.level-menu__secret p { margin-top: 4px; color: #9a805c; font-size: 12px; line-height: 1.6; }
+.level-menu__secret .btn { flex-shrink: 0; min-height: 44px; }
+
 @media (max-width: 767px) {
   .level-menu__grid { grid-template-columns: 1fr; }
   .level-card { gap: 8px; padding: 18px 16px 16px; }
   .level-card h2 { min-height: auto; }
   .game-scene__choice-actions { width: 100%; justify-content: center; }
   .game-scene__choice-actions .btn { flex: 1 1 160px; }
+  .level-menu__secret { flex-wrap: wrap; }
+  .level-menu__secret .btn { width: 100%; }
 }
 
 @media (max-width: 600px) {

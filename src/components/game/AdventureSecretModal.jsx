@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { resolveAssetUrl } from "../../utils/customContent";
 
-export default function AdventureSecretModal({ content, onResume }) {
+export default function AdventureSecretModal({ content, onResume, standalone = false, actionLabel }) {
   const continueRef = useRef(null);
 
   useEffect(() => {
@@ -24,15 +25,25 @@ export default function AdventureSecretModal({ content, onResume }) {
     };
   }, [onResume]);
 
-  return (
-    <div className="adventure__overlay adventure__secret-modal" role="dialog" aria-modal="true" aria-labelledby="adventure-secret-title">
+  useEffect(() => {
+    if (!standalone) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = overflow; };
+  }, [standalone]);
+
+  const dialog = (
+    <div className={`adventure__overlay adventure__secret-modal${standalone ? " adventure__secret-modal--collection" : ""}`} role="dialog" aria-modal="true" aria-labelledby="adventure-secret-title">
       <img className="adventure__secret-gift" src={resolveAssetUrl(content.image)} alt="" />
       <span className="adventure__secret-eyebrow">{content.eyebrow}</span>
       <h2 id="adventure-secret-title">{content.title}</h2>
       <p>{content.message}</p>
       <button ref={continueRef} type="button" className="btn btn--primary" onClick={onResume}>
-        {content.button}
+        {actionLabel || content.button}
       </button>
     </div>
   );
+  if (!standalone) return dialog;
+  const collection = <div className="secret-collection-backdrop">{dialog}</div>;
+  return typeof document !== "undefined" && document.body ? createPortal(collection, document.body) : collection;
 }

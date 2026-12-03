@@ -16,9 +16,10 @@ function createCrumblePlatforms() {
   }));
 }
 
-export function createLanternGame() {
+export function createLanternGame({ secretFound = false } = {}) {
   return {
     ...createGame(), level: 2, elapsed: 0, lit: new Set(),
+    secretFound: Boolean(secretFound), secretRevealed: Boolean(secretFound),
     movingPlatforms: createMovingPlatforms(LANTERN_LEVEL.movingPlatforms),
     crumblePlatforms: createCrumblePlatforms(), enemies: []
   };

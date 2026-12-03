@@ -1,6 +1,6 @@
 import { GAME_LEVELS, TOTAL_GAME_LEVELS, canPlayLevel } from "../../game/levels/catalog";
 
-export default function AdventureLevelMenu({ content, progress, onSelect }) {
+export default function AdventureLevelMenu({ content, progress, onSelect, secretCollection, onOpenSecret }) {
   return (
     <section className="level-menu" aria-label="Pilihan level petualangan">
       <div className="level-menu__heading">
@@ -34,8 +34,20 @@ export default function AdventureLevelMenu({ content, progress, onSelect }) {
           );
         })}
       </div>
+      {progress.secretFound && onOpenSecret && (
+        <aside className="level-menu__secret" aria-label="Rahasia yang ditemukan">
+          <span className="level-menu__secret-icon" aria-hidden="true">♥</span>
+          <div>
+            <strong>{secretCollection?.title || "Hati emas ditemukan"}</strong>
+            <p>{secretCollection?.description || "Pesan rahasia ini bisa dibaca kembali."}</p>
+          </div>
+          <button type="button" className="btn btn--secondary" onClick={onOpenSecret}>
+            {secretCollection?.button || "Baca rahasia"}
+          </button>
+        </aside>
+      )}
       <p className={`level-menu__storage${progress.canPersist ? "" : " level-menu__storage--temporary"}`} role="status">
-        {progress.canPersist ? "Level yang selesai tersimpan di browser ini."
+        {progress.canPersist ? progress.secretFound ? "Progres level dan penemuan hati emas tersimpan di browser ini." : "Level yang selesai tersimpan di browser ini."
           : "Penyimpanan browser tidak tersedia. Progres hanya bertahan selama halaman ini tetap terbuka."}
       </p>
     </section>

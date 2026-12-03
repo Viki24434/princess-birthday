@@ -28,7 +28,7 @@ import {
   stopGameAudio
 } from "../../game/audio/gameAudio";
 
-export default function HeartAdventure({ content, levelNumber = 1, autoStart = levelNumber > 1, onStart, onWin, onComplete, onNextLevel, onMenu }) {
+export default function HeartAdventure({ content, levelNumber = 1, autoStart = levelNumber > 1, secretAlreadyFound = false, onSecretFound, onStart, onWin, onComplete, onNextLevel, onMenu }) {
   const {
     canvasRef,
     status,
@@ -43,7 +43,7 @@ export default function HeartAdventure({ content, levelNumber = 1, autoStart = l
     resumeSecret,
     handlePress,
     handleRelease
-  } = useAdventureGame(content.memories || NO_MEMORIES, levelNumber, content.failure, autoStart);
+  } = useAdventureGame(content.memories || NO_MEMORIES, levelNumber, content.failure, autoStart, secretAlreadyFound);
 
 
   const [soundEnabled, setSoundEnabled] =
@@ -57,6 +57,10 @@ export default function HeartAdventure({ content, levelNumber = 1, autoStart = l
   useEffect(() => {
     if (status === "won") onWin?.();
   }, [status, onWin]);
+
+  useEffect(() => {
+    if (levelNumber === 2 && secretFound && !secretAlreadyFound) onSecretFound?.();
+  }, [levelNumber, secretFound, secretAlreadyFound, onSecretFound]);
 
   function toggleSound() {
     const next = !soundEnabled;

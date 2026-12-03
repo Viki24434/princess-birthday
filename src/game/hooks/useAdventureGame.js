@@ -78,11 +78,12 @@ function getRandomDeathMessage(type) {
 }
 
 
-export function useAdventureGame(memories, levelNumber = 1, failureContent, autoStart = levelNumber > 1) {
+export function useAdventureGame(memories, levelNumber = 1, failureContent, autoStart = levelNumber > 1, secretAlreadyFound = false) {
   const runtime = bonusLevels[levelNumber];
+  const hasSavedSecret = levelNumber === 2 && secretAlreadyFound;
   const canvasRef = useRef(null);
   const gameRef = useRef(null);
-  if (gameRef.current === null) gameRef.current = runtime ? runtime.create() : createGame();
+  if (gameRef.current === null) gameRef.current = runtime ? runtime.create({ secretFound: hasSavedSecret }) : createGame();
   const spritesRef = useRef({});
 
   const controlsRef = useRef(createControls());
@@ -93,14 +94,21 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
   const [notice, setNotice] = useState("");
   const [failMessage, setFailMessage] = useState("");
   const [failType, setFailType] = useState(null);
-  const [secretFound, setSecretFound] = useState(false);
+  const [secretFound, setSecretFound] = useState(hasSavedSecret);
+
+  useEffect(() => {
+    if (hasSavedSecret) {
+      gameRef.current.secretFound = true;
+      gameRef.current.secretRevealed = true;
+    }
+  }, [hasSavedSecret]);
 
   // ====================================
   // MULAI / ULANG GAME
   // ====================================
 
   function startGame() {
-    gameRef.current = runtime ? runtime.create() : createGame();
+    gameRef.current = runtime ? runtime.create({ secretFound: hasSavedSecret }) : createGame();
     resetControls(controlsRef.current);
 
     statusRef.current = "playing";
@@ -110,7 +118,7 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
     setNotice("");
     setFailMessage("");
     setFailType(null);
-    setSecretFound(false);
+    setSecretFound(hasSavedSecret);
     unlockGameAudio();
     startGameMusic();
   }
@@ -130,7 +138,7 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
     }
 
   function openSecret() {
-    if (!gameRef.current.secretFound || statusRef.current !== "playing") return;
+    if (!(gameRef.current.secretFound || hasSavedSecret) || statusRef.current !== "playing") return;
     resetControls(controlsRef.current);
     statusRef.current = "secret";
     setStatus("secret");
@@ -449,7 +457,7 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
     notice,
     failMessage,
     failType,
-    secretFound,
+    secretFound: secretFound || hasSavedSecret,
     startGame,
     resumeGame,
     openSecret,

@@ -75,6 +75,12 @@
       "emoji": "✨"
     },
     "secret": {
+      "collection": {
+        "title": "Hati emas ditemukan",
+        "description": "Pesan rahasia ini bisa dibuka lagi kapan saja.",
+        "button": "Baca rahasia",
+        "closeButton": "Kembali ke pilih level"
+      },
       "eyebrow": "Sudut rahasia ditemukan",
       "title": "Ada tempat istimewa buat kamu ♡",
       "message": "Dari semua jalan yang bisa aku pilih, aku tetap ingin berjalan bareng kamu. Terima kasih sudah hadir dan membuat hal-hal kecil terasa istimewa.",

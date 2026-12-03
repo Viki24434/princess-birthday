@@ -162,3 +162,96 @@ test("clearing browser progress relocks levels, and subscribing again catches ch
   assert.equal(store.canPlay(2), true);
   detach();
 });
+
+test("discovering the secret survives reload without awarding a level completion", () => {
+  const storage = memoryStorage();
+  const store = createGameProgressStore({ storage });
+  let changes = 0;
+  const unsubscribe = store.subscribe(() => { changes++; });
+  assert.equal(store.getSnapshot().secretFound, false);
+  store.discoverSecret();
+  const discovered = store.getSnapshot();
+  store.discoverSecret();
+  assert.equal(store.getSnapshot(), discovered);
+  assert.equal(changes, 1);
+  const returned = createGameProgressStore({ storage });
+  assert.equal(returned.getSnapshot().secretFound, true);
+  assert.deepEqual(returned.getSnapshot().completed, []);
+  assert.equal(returned.canPlay(2), false);
+  unsubscribe();
+});
+
+test("legacy wins migrate safely and replaying any level retains the secret", () => {
+  const storage = memoryStorage(JSON.stringify({ version: 1, completed: [1, 2] }));
+  const store = createGameProgressStore({ storage });
+  assert.equal(store.getSnapshot().secretFound, false, "old wins do not imply discovery");
+  store.discoverSecret();
+  for (const level of [1, 2, 3, 1]) store.completeLevel(level);
+  assert.deepEqual(createGameProgressStore({ storage }).getSnapshot(), {
+    completed: [1, 2, 3], secretFound: true, canPersist: true
+  });
+  const undiscovered = createGameProgressStore({ storage: memoryStorage() });
+  for (const level of [1, 2, 3]) undiscovered.completeLevel(level);
+  assert.equal(undiscovered.getSnapshot().secretFound, false, "normal wins never unlock the message");
+});
+
+test("cross-tab discoveries update the menu and stale legacy writes cannot erase them", () => {
+  const storage = memoryStorage(JSON.stringify({ version: 1, completed: [1] }));
+  const target = new EventTarget();
+  const store = createGameProgressStore({ storage, eventTarget: target });
+  const unsubscribe = store.subscribe(() => {});
+  const other = createGameProgressStore({ storage });
+  other.discoverSecret();
+  storageEvent(target, storage, storage.getItem(GAME_PROGRESS_KEY));
+  assert.equal(store.getSnapshot().secretFound, true);
+  const stale = JSON.stringify({ version: 1, completed: [1, 2] });
+  storage.setItem(GAME_PROGRESS_KEY, stale);
+  storageEvent(target, storage, stale);
+  assert.deepEqual(JSON.parse(storage.getItem(GAME_PROGRESS_KEY)), {
+    version: 1, completed: [1, 2], secretFound: true
+  });
+  assert.deepEqual(store.getSnapshot().completed, [1, 2]);
+  unsubscribe();
+});
+
+test("a tab returning from gameplay merges a discovery saved elsewhere before replaying", () => {
+  const storage = memoryStorage(JSON.stringify({ version: 1, completed: [1] }));
+  const oldTab = createGameProgressStore({ storage });
+  const other = createGameProgressStore({ storage });
+  other.discoverSecret();
+  oldTab.completeLevel(1);
+  assert.equal(oldTab.getSnapshot().secretFound, true);
+  assert.equal(JSON.parse(storage.getItem(GAME_PROGRESS_KEY)).secretFound, true);
+});
+
+test("blocked storage keeps the discovery in memory without claiming permanent saving", () => {
+  for (const storage of [null, { getItem() { throw Error("blocked"); }, setItem() { throw Error("blocked"); } },
+    { getItem: () => null, setItem() { throw Error("quota"); } }]) {
+    const store = createGameProgressStore({ storage });
+    store.discoverSecret();
+    store.completeLevel(1);
+    const unsubscribe = store.subscribe(() => {});
+    assert.equal(store.getSnapshot().secretFound, true);
+    assert.equal(store.getSnapshot().canPersist, false);
+    assert.equal(store.canPlay(2), true);
+    unsubscribe();
+  }
+});
+
+test("invalid secret flags are ignored and clearing website data resets discovery too", () => {
+  for (const record of [{ version: 2, completed: [], secretFound: true },
+    { version: 1, completed: "all", secretFound: true },
+    { version: 1, completed: [], secretFound: "true" }]) {
+    const store = createGameProgressStore({ storage: memoryStorage(JSON.stringify(record)) });
+    assert.equal(store.getSnapshot().secretFound, false);
+  }
+  const storage = memoryStorage(JSON.stringify({ version: 1, completed: [1, 2], secretFound: true }));
+  const target = new EventTarget();
+  const store = createGameProgressStore({ storage, eventTarget: target });
+  const unsubscribe = store.subscribe(() => {});
+  storage.setItem(GAME_PROGRESS_KEY, null);
+  storageEvent(target, storage, null);
+  assert.equal(store.getSnapshot().secretFound, false);
+  assert.deepEqual(store.getSnapshot().completed, []);
+  unsubscribe();
+});

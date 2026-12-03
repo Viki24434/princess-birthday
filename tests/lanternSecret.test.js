@@ -121,7 +121,7 @@ test("even jumping directly from the left edge of the lift cannot skip the inter
   }
 });
 
-test("the secret survives a retry but is hidden again for a fresh run", () => {
+test("the secret survives a retry while a new profile still starts without discovery", () => {
   const game = createLanternGame();
   Object.assign(game.player, { x: secret.heart.x - PLAYER_WIDTH / 2, y: secret.heart.y - PLAYER_HEIGHT / 2 });
   assert.equal(advance(game).secret, true, "the engine must notify the UI to open the existing secret message");
@@ -135,4 +135,16 @@ test("the secret survives a retry but is hidden again for a fresh run", () => {
   const restarted = createLanternGame();
   assert.equal(restarted.secretFound, false);
   assert.equal(restarted.secretRevealed, false);
+});
+
+test("replaying with saved discovery keeps the secret without reopening its message automatically", () => {
+  const game = createLanternGame({ secretFound: true });
+  assert.equal(game.secretFound, true);
+  assert.equal(game.secretRevealed, true);
+  assert.equal(game.lit.size, 0, "a saved discovery must not collect required lanterns");
+  Object.assign(game.player, { x: secret.heart.x - PLAYER_WIDTH / 2, y: secret.heart.y - PLAYER_HEIGHT / 2 });
+  assert.equal(advance(game).secret, undefined);
+  respawnLanternGame(game);
+  assert.equal(game.secretFound, true);
+  assert.equal(game.secretRevealed, true);
 });
