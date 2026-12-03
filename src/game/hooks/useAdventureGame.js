@@ -72,15 +72,15 @@ function getRandomDeathMessage(type) {
 }
 
 
-export function useAdventureGame(memories, levelNumber = 1, failureContent) {
+export function useAdventureGame(memories, levelNumber = 1, failureContent, autoStart = levelNumber === 2) {
   const canvasRef = useRef(null);
   const gameRef = useRef(levelNumber === 2 ? createLanternGame() : createGame());
   const spritesRef = useRef({});
 
   const controlsRef = useRef(createControls());
-  const statusRef = useRef(levelNumber === 2 ? "playing" : "ready");
+  const statusRef = useRef(autoStart ? "playing" : "ready");
 
-  const [status, setStatus] = useState(levelNumber === 2 ? "playing" : "ready");
+  const [status, setStatus] = useState(autoStart ? "playing" : "ready");
   const [score, setScore] = useState(0);
   const [notice, setNotice] = useState("");
   const [failMessage, setFailMessage] = useState("");
@@ -190,7 +190,7 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent) {
     window.addEventListener("resize", resizeCanvas);
 
     spritesRef.current = loadHeadSprites();
-    if (levelNumber === 2) {
+    if (autoStart) {
       unlockGameAudio();
       startGameMusic();
     }
@@ -430,7 +430,7 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent) {
       resetControls(controls);
       spritesRef.current = {};
     };
-  }, [memories, levelNumber, failureContent]);
+  }, [memories, levelNumber, failureContent, autoStart]);
 
     return {
     canvasRef,

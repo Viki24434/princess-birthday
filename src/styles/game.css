@@ -335,6 +335,74 @@
   flex-shrink: 0;
 }
 
+.game-scene__choice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.level-menu {
+  width: min(100%, 860px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #e9c6d5;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fffaf3, #fff2f7);
+  box-shadow: 0 12px 32px #94506f0d;
+}
+
+.level-menu__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #896579;
+  font-size: 13px;
+}
+
+.level-menu__heading strong { color: #94506f; }
+.level-menu__progress { display: flex; gap: 7px; }
+.level-menu__progress span { flex: 1; height: 6px; border-radius: 10px; background: #ebdfe6; }
+.level-menu__progress .is-complete { background: #afc7aa; }
+.level-menu__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+.level-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 16px 16px;
+  border: 1px solid #e9d7e0;
+  border-radius: 18px;
+  background: #fffdf9;
+  text-align: center;
+}
+
+.level-card--open { border-color: #d7a2bb; box-shadow: 0 5px 15px #b96a8d12; }
+.level-card--complete { border-color: #b9cfb4; background: #fbfdf8; }
+.level-card--locked, .level-card--soon { background: #f8f4f6; }
+.level-card__symbol { font-size: 34px; line-height: 1.2; }
+.level-card__number { font-size: 10px; color: #9a7487; text-transform: uppercase; letter-spacing: 0.12em; }
+.level-card h2 { min-height: 48px; display: grid; align-items: center; font-size: 22px; color: #82586e; }
+.level-card__status { padding: 4px 10px; border-radius: 12px; background: #f7e8ef; color: #94647c; font-size: 11px; }
+.level-card--complete .level-card__status { background: #e6efdf; color: #5d7c55; }
+.level-card p { flex: 1; color: #9a7c8d; font-size: 12px; line-height: 1.65; }
+.level-card .btn { width: 100%; min-height: 44px; margin-top: 5px; padding-inline: 10px; font-size: 12px; }
+.level-menu__storage { font-size: 11px; color: #9a7c8d; text-align: center; }
+.level-menu__storage--temporary { color: #986b3c; }
+
+@media (max-width: 767px) {
+  .level-menu__grid { grid-template-columns: 1fr; }
+  .level-card { gap: 8px; padding: 18px 16px 16px; }
+  .level-card h2 { min-height: auto; }
+  .game-scene__choice-actions { width: 100%; justify-content: center; }
+  .game-scene__choice-actions .btn { flex: 1 1 160px; }
+}
+
 @media (max-width: 600px) {
   .game-scene__choice {
     flex-direction: column;

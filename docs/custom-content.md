@@ -89,12 +89,30 @@ ditampilkan; posisi dan jumlah maksimum slot tetap mengikuti level game.
 Pesan rahasia berada di `secret.title` dan `secret.message`. Pesan pembuka dan
 kemenangan berada di `intro` dan `win`.
 
-Setelah Level 1 selesai, `win.nextLevelButton` mengarah ke Level 2 dan `win.button`
-tetap menuju halaman surat. Bagian `level2` berisi judul dan petunjuk permainan
+Halaman game dibuka dengan menu pilih level. Progres penyelesaian disimpan otomatis
+di browser yang sama: selesai Level 1 membuka Level 2, dan level yang sudah selesai
+bisa dimainkan ulang tanpa menghapus progres lainnya. Melewati game menuju surat
+tidak dihitung sebagai menyelesaikan level. Progres dari sebelum fitur ini dibuat
+belum tercatat, sehingga level perlu diselesaikan sekali untuk menyimpannya.
+
+Total petualangan dibatasi tiga level. Level 3 masih ditandai **Segera hadir** sampai
+gameplay-nya dibuat. Menu dan aturan pembukaan level sudah menyiapkan slot ketiga.
+Jika ketiganya selesai dan tersedia, semuanya bisa dipilih kembali.
+
+`levelMenu` mengatur judul, petunjuk, dan nama kartu level. Setelah Level 1 selesai,
+`win.nextLevelButton` mengarah ke Level 2 dan `win.button` tetap menuju halaman surat.
+Tombol **Pilih level** tersedia saat bermain dan di layar kemenangan; permainan yang
+sedang berjalan akan dimulai ulang jika level dipilih kembali. Bagian `level2` berisi judul dan petunjuk permainan
 Taman Lentera, tanpa foto atau pesan personal tambahan. Level 2 juga bisa dilewati
 melalui tombol menuju surat. Mengulang permainan hanya mengulang level yang aktif.
 Judul dan kalimat saat terkena rintangan atau jatuh di Level 2 dapat diedit melalui
 `level2.failure.hazard` dan `level2.failure.fall` (`title` dan `message`).
+
+Progres level memakai localStorage, terpisah dari album foto Drive. Progres tidak
+berpindah otomatis dari localhost ke GitHub Pages, ke browser lain, atau perangkat
+lain. Menghapus data website akan menghapus progres. Jika penyimpanan browser
+diblokir, permainan tetap bisa dilanjutkan selama halaman masih terbuka dan menu
+akan menjelaskan bahwa progres hanya sementara.
 
 Teks kontrol teknis, pesan kesalahan, pesan gagal/checkpoint Level 1, desain, fisika game,
 sprite karakter, dan dekorasi bingkai tetap berada di kode. Album Drive dikelola

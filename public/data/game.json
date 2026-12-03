@@ -8,6 +8,19 @@
     "footerMessage": "Di perjalanan nanti ada jurang, ada mob yang jalan-jalan, tangga, dan pijakan yang bergerak. Kumpulin hati juga yaa, terus naik sampai ke kastil. Kalau ingin menjelajah, ada sudut kecil yang menyimpan pesan buatmu. ♡",
     "levelLabel": "Level 1 — Menuju Kastil"
   },
+  "levelMenu": {
+    "eyebrow": "Petualangan kecil",
+    "title": "Pilih Petualanganmu",
+    "description": "Tiga level, dimainkan sesuai urutan. Level yang selesai bisa dipilih dan dimainkan ulang.",
+    "choiceMessage": "Boleh bermain dulu atau langsung membuka halaman surat.",
+    "skipButton": "Ke halaman surat →",
+    "hint": "Selesaikan satu level untuk membuka level berikutnya.",
+    "levels": [
+      { "title": "Menuju Kastil", "description": "Kumpulkan hati dan temukan jalan ke kastil." },
+      { "title": "Taman Lentera", "description": "Jelajahi taman malam dan nyalakan tiga lentera." },
+      { "title": "Petualangan Terakhir", "description": "Level ketiga sekaligus penutup petualangan." }
+    ]
+  },
   "intro": {
     "title": "Petualangan Menuju Kastil ♡",
     "message": "Injak mob hijau dari atas, hindari yang berduri, kumpulkan {hearts} hati, lalu turunkan bendera di kastil. Naiki pijakan bergerak dan coba jelajahi sudut yang tidak langsung menuju kastil… ♡",

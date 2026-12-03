@@ -28,7 +28,7 @@ import {
   stopGameAudio
 } from "../../game/audio/gameAudio";
 
-export default function HeartAdventure({ content, levelNumber = 1, onStart, onWin, onComplete, onNextLevel }) {
+export default function HeartAdventure({ content, levelNumber = 1, autoStart = levelNumber === 2, onStart, onWin, onComplete, onNextLevel, onMenu }) {
   const {
     canvasRef,
     status,
@@ -43,7 +43,7 @@ export default function HeartAdventure({ content, levelNumber = 1, onStart, onWi
     resumeSecret,
     handlePress,
     handleRelease
-  } = useAdventureGame(content.memories || NO_MEMORIES, levelNumber, content.failure);
+  } = useAdventureGame(content.memories || NO_MEMORIES, levelNumber, content.failure, autoStart);
 
 
   const [soundEnabled, setSoundEnabled] =
@@ -128,6 +128,7 @@ export default function HeartAdventure({ content, levelNumber = 1, onStart, onWi
           onStart={beginGame}
           onComplete={onComplete}
           onNextLevel={onNextLevel}
+          onMenu={onMenu}
         />
 
         {/* MODAL KETIKA GAGAL */}
@@ -157,7 +158,7 @@ export default function HeartAdventure({ content, levelNumber = 1, onStart, onWi
         onPress={handlePress}
         onRelease={handleRelease}
         onRestart={beginGame}
-          showMobGuide={levelNumber === 1}
+        showMobGuide={levelNumber === 1}
       />
     </div>
   );

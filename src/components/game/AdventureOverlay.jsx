@@ -4,7 +4,8 @@ export default function AdventureOverlay({
   status,
   onStart,
   onComplete,
-  onNextLevel
+  onNextLevel,
+  onMenu
 }) {
   if (status === "ready") {
     return (
@@ -49,6 +50,7 @@ export default function AdventureOverlay({
               {content.win.nextLevelButton}
             </button>
           )}
+          {onMenu && <button type="button" className="btn btn--secondary" onClick={onMenu}>Pilih level</button>}
           <button type="button" className={`btn ${onNextLevel ? "btn--secondary" : "btn--primary"}`} onClick={onComplete}>
             {content.win.button}
           </button>

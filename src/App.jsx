@@ -205,6 +205,7 @@ export default function App() {
         content={game}
         onStart={handleGameStart}
         onWin={handleGameWin}
+        onExit={handleGameWin}
         onComplete={goNext}
         onSkip={goNext}
       />
