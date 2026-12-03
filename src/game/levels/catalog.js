@@ -1,10 +1,10 @@
 export const TOTAL_GAME_LEVELS = 3;
 
-// Aktifkan level terakhir di sini saat gameplay Level 3 sudah diimplementasikan.
+// Tiga level lengkap; tidak ada level keempat setelah penutup petualangan.
 export const GAME_LEVELS = [
   { id: 1, available: true, symbol: "🏰", contentKey: null },
   { id: 2, available: true, symbol: "🏮", contentKey: "level2" },
-  { id: 3, available: false, symbol: "✦", contentKey: "level3" }
+  { id: 3, available: true, symbol: "🌅", contentKey: "level3" }
 ];
 
 export function isValidLevel(level) {

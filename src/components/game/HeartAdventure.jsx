@@ -28,7 +28,7 @@ import {
   stopGameAudio
 } from "../../game/audio/gameAudio";
 
-export default function HeartAdventure({ content, levelNumber = 1, autoStart = levelNumber === 2, onStart, onWin, onComplete, onNextLevel, onMenu }) {
+export default function HeartAdventure({ content, levelNumber = 1, autoStart = levelNumber > 1, onStart, onWin, onComplete, onNextLevel, onMenu }) {
   const {
     canvasRef,
     status,
@@ -78,7 +78,7 @@ export default function HeartAdventure({ content, levelNumber = 1, autoStart = l
 
 
   return (
-    <div className={`adventure${levelNumber === 2 ? " adventure--night" : ""}`}>
+    <div className={`adventure${levelNumber === 2 ? " adventure--night" : levelNumber === 3 ? " adventure--dawn" : ""}`}>
       {/* JUDUL LEVEL */}
       <div className="adventure__topbar">
         <span>{content.scene.levelLabel}</span>
@@ -106,11 +106,11 @@ export default function HeartAdventure({ content, levelNumber = 1, autoStart = l
         <div
           className="adventure__heart-hud"
           aria-live="polite"
-          aria-label={levelNumber === 2 ? "Jumlah lentera menyala" : "Jumlah hati terkumpul"}
+          aria-label={levelNumber === 3 ? "Kemajuan menuju gerbang terakhir" : levelNumber === 2 ? "Jumlah lentera menyala" : "Jumlah hati terkumpul"}
         >
-          <span aria-hidden="true">{levelNumber === 2 ? "✦" : "♡"}</span>
+          <span aria-hidden="true">{levelNumber === 3 ? "☀" : levelNumber === 2 ? "✦" : "♡"}</span>
           <span>
-            {score} / {levelNumber === 2 ? LANTERN_LEVEL.lanterns.length : REQUIRED_HEARTS}
+            {levelNumber === 3 ? `${score}%` : `${score} / ${levelNumber === 2 ? LANTERN_LEVEL.lanterns.length : REQUIRED_HEARTS}`}
           </span>
         </div>
 
@@ -133,7 +133,7 @@ export default function HeartAdventure({ content, levelNumber = 1, autoStart = l
 
         {/* MODAL KETIKA GAGAL */}
         <AdventureFailModal
-          title={levelNumber === 2 ? content.failure?.[failType]?.title : undefined}
+          title={levelNumber > 1 ? content.failure?.[failType]?.title : undefined}
           message={failMessage}
           type={failType}
           onRetry={resumeGame}
@@ -159,6 +159,7 @@ export default function HeartAdventure({ content, levelNumber = 1, autoStart = l
         onRelease={handleRelease}
         onRestart={beginGame}
         showMobGuide={levelNumber === 1}
+        guide={content.controlsGuide}
       />
     </div>
   );

@@ -18,7 +18,7 @@
     "levels": [
       { "title": "Menuju Kastil", "description": "Kumpulkan hati dan temukan jalan ke kastil." },
       { "title": "Taman Lentera", "description": "Jelajahi taman malam dan nyalakan tiga lentera." },
-      { "title": "Petualangan Terakhir", "description": "Level ketiga sekaligus penutup petualangan." }
+      { "title": "Gerbang Fajar", "description": "Ikuti arah angin dan capai gerbang terakhir di atas awan." }
     ]
   },
   "intro": {
@@ -62,7 +62,38 @@
       "title": "Semua lentera menyala!",
       "message": "Level 2 selesai. Kamu bisa melanjutkan ke halaman surat.",
       "button": "Ke halaman surat →",
+      "nextLevelButton": "Lanjut ke Level 3 →",
       "emoji": "✨"
+    }
+  },
+  "level3": {
+    "scene": {
+      "eyebrow": "Petualangan terakhir",
+      "title": "Gerbang Fajar",
+      "description": "Seberangi pulau-pulau di atas awan dan capai gerbang terakhir. Tidak ada benda tambahan yang perlu dikumpulkan.",
+      "choiceMessage": "Mainkan perjalanan terakhir atau langsung menuju halaman surat.",
+      "skipButton": "Ke halaman surat →",
+      "footerMessage": "Pegas berpanah melontarkanmu lebih tinggi. Perhatikan arah angin saat di udara dan tunggu lampu gerbang berubah hijau sebelum melintas. Bendera kecil menjadi tempat mencoba lagi.",
+      "levelLabel": "Level 3 — Gerbang Fajar"
+    },
+    "controlsGuide": "↑ Pegas: loncatan tinggi · Panah putih: arah angin · Gerbang hijau: boleh lewat",
+    "intro": {
+      "title": "Gerbang Fajar",
+      "message": "Gunakan pegas, ikuti awan bergerak, dan lewati gerbang yang membuka bergiliran.",
+      "button": "Mulai Level 3",
+      "emoji": "🌅"
+    },
+    "failure": {
+      "fall": {
+        "title": "Yahh, belum sampai ♡",
+        "message": "Nggak apa-apa, coba lagi dari sini. Perhatikan arah anginnya sebelum melompat, yaa. ♡"
+      }
+    },
+    "win": {
+      "title": "Tiga level selesai! ✨",
+      "message": "Petualangannya selesai. Kamu bisa membuka surat atau memilih level untuk bermain lagi.",
+      "button": "Ke halaman surat →",
+      "emoji": "🌅"
     }
   },
   "secret": {

@@ -116,6 +116,20 @@
   background: rgba(245, 241, 253, 0.95);
 }
 
+.adventure--dawn .adventure__topbar {
+  color: #8b704f;
+  background: #faf0dc;
+}
+
+.adventure--dawn .adventure__viewport {
+  border-color: #c5b4cc;
+  background: #c9d8f2;
+}
+
+.adventure--dawn .adventure__overlay {
+  background: rgba(255, 248, 234, 0.95);
+}
+
 .adventure__hazard-guide {
   display: block;
   color: #85607b;

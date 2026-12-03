@@ -66,7 +66,8 @@ export default function AdventureControls({
   onPress,
   onRelease,
   onRestart,
-  showMobGuide = true
+  showMobGuide = true,
+  guide
 }) {
   const disabled = status !== "playing";
 
@@ -108,7 +109,7 @@ export default function AdventureControls({
         {showMobGuide ? <span className="adventure__mob-guide">
           <span className="adventure__mob-guide--slime">● Hijau: injak dari atas</span>
           <span className="adventure__mob-guide--spiked">▲ Berduri: hindari</span>
-        </span> : <span className="adventure__hazard-guide">◉ Hindari bola bercahaya · Pijakan retak akan runtuh sebentar setelah diinjak.</span>}
+        </span> : <span className="adventure__hazard-guide">{guide || "◉ Hindari bola bercahaya · Pijakan retak akan runtuh sebentar setelah diinjak."}</span>}
       </p>
 
       {status === "playing" && (

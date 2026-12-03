@@ -1,0 +1,117 @@
+import { HEIGHT, PLAYER_WIDTH, PLAYER_HEIGHT } from "../constants.js";
+import { FINALE_LEVEL } from "../levels/level3.js";
+import { createGame, respawnPlayer } from "../engine/gameState.js";
+import { updatePlayer } from "../engine/physics.js";
+import { createMovingPlatforms, updateMovingPlatforms } from "./movingPlatforms.js";
+
+export const FINALE_CELEBRATION = 180;
+
+export function createFinaleGame() {
+  return {
+    ...createGame(), level: 3, elapsed: 0, highestX: 55, percent: 0, warnedGate: null,
+    movingPlatforms: createMovingPlatforms(FINALE_LEVEL.movingPlatforms), enemies: [],
+    partner: { x: FINALE_LEVEL.goal.x + 52, y: FINALE_LEVEL.goal.surfaceY - PLAYER_HEIGHT,
+      w: PLAYER_WIDTH, h: PLAYER_HEIGHT, facing: "kiri", vx: 0, holdingHands: false }
+  };
+}
+
+export function respawnFinaleGame(game) {
+  respawnPlayer(game);
+  game.warnedGate = null;
+}
+
+export function isFinaleGateOpen(gate, elapsed) {
+  return ((elapsed + gate.offset) % gate.period + gate.period) % gate.period < gate.openFor;
+}
+
+export function getFinaleWind(player) {
+  if (player.onGround || player.onLadder) return 0;
+  const centerX = player.x + PLAYER_WIDTH / 2;
+  const centerY = player.y + PLAYER_HEIGHT / 2;
+  return FINALE_LEVEL.winds.find(wind => centerX >= wind.x && centerX <= wind.x + wind.w
+    && centerY >= wind.y && centerY <= wind.y + wind.h)?.strength || 0;
+}
+
+function springAt(player) {
+  if (!player.onGround) return null;
+  const centerX = player.x + PLAYER_WIDTH / 2;
+  return FINALE_LEVEL.springs.find(spring => centerX >= spring.x && centerX <= spring.x + spring.w
+    && Math.abs(player.y + PLAYER_HEIGHT - spring.y) < 3);
+}
+
+function resolveGates(game, previousX, events) {
+  const player = game.player;
+  for (const gate of FINALE_LEVEL.gates) {
+    if (game.warnedGate === gate.id && (player.x >= gate.x + gate.w || player.x + PLAYER_WIDTH < gate.x - 5)) {
+      game.warnedGate = null;
+      events.passedGate = true;
+    }
+    if (isFinaleGateOpen(gate, game.elapsed) || player.y + PLAYER_HEIGHT <= gate.y || player.y >= gate.y + gate.h) continue;
+    let blocked = false;
+    if (previousX + PLAYER_WIDTH <= gate.x + 0.01 && player.x + PLAYER_WIDTH > gate.x) {
+      player.x = gate.x - PLAYER_WIDTH;
+      blocked = true;
+    } else if (previousX >= gate.x + gate.w - 0.01 && player.x < gate.x + gate.w) {
+      player.x = gate.x + gate.w;
+      blocked = true;
+    }
+    // Jika gerbang menutup saat pemain sedang melintas, biarkan ia keluar dengan aman.
+    if (blocked) {
+      player.vx = 0;
+      if (game.warnedGate !== gate.id) events.blocked = true;
+      game.warnedGate = gate.id;
+    }
+  }
+}
+
+export function updateFinaleGame(game, controls, delta) {
+  game.elapsed += delta;
+  if (game.finishStep === "celebrate") {
+    game.finishTimer += delta;
+    return { won: game.finishTimer >= FINALE_CELEBRATION };
+  }
+  const events = {};
+  const player = game.player;
+  const previousX = player.x;
+  const grounded = player.onGround;
+  const launch = springAt(player);
+  player.x += getFinaleWind(player) * delta;
+  updateMovingPlatforms(game.movingPlatforms, delta);
+  updatePlayer(player, controls, delta, game.movingPlatforms, FINALE_LEVEL);
+  const spring = launch || springAt(player);
+  if (spring) {
+    player.y = spring.y - PLAYER_HEIGHT;
+    player.vy = -spring.force;
+    player.onGround = false;
+    player.onLadder = false;
+    player.supportingPlatformId = null;
+    events.spring = true;
+  }
+  events.jumped = grounded && !player.onGround && player.vy < 0;
+  resolveGates(game, previousX, events);
+  if (player.y > HEIGHT + 50) return { failure: "fall" };
+  for (const checkpoint of FINALE_LEVEL.checkpoints) {
+    if (player.onGround && player.x >= checkpoint.x && game.checkpoint < checkpoint.respawnX) {
+      game.checkpoint = checkpoint.respawnX;
+      events.checkpoint = true;
+    }
+  }
+  const goal = FINALE_LEVEL.goal;
+  if (player.onGround && Math.abs(player.y + PLAYER_HEIGHT - goal.surfaceY) < 1 && player.x >= goal.x + 10) {
+    game.finishStep = "celebrate";
+    game.finishTimer = 0;
+    player.x = goal.x + 16;
+    player.vx = 0;
+    player.facing = "kanan";
+    player.holdingHands = true;
+    game.partner.holdingHands = true;
+    events.finish = true;
+  }
+  game.highestX = Math.max(game.highestX, player.x);
+  const percent = game.finishStep ? 100 : Math.min(99, Math.floor((game.highestX - 55) / (goal.x + 16 - 55) * 100));
+  if (percent !== game.percent) {
+    game.percent = percent;
+    events.progress = percent;
+  }
+  return events;
+}

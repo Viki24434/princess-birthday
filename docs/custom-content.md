@@ -95,9 +95,10 @@ bisa dimainkan ulang tanpa menghapus progres lainnya. Melewati game menuju surat
 tidak dihitung sebagai menyelesaikan level. Progres dari sebelum fitur ini dibuat
 belum tercatat, sehingga level perlu diselesaikan sekali untuk menyimpannya.
 
-Total petualangan dibatasi tiga level. Level 3 masih ditandai **Segera hadir** sampai
-gameplay-nya dibuat. Menu dan aturan pembukaan level sudah menyiapkan slot ketiga.
-Jika ketiganya selesai dan tersedia, semuanya bisa dipilih kembali.
+Total petualangan dibatasi tiga level: Menuju Kastil, Taman Lentera, dan Gerbang Fajar.
+Menyelesaikan Level 2 membuka Level 3. Progres Level 1 dan 2 yang sebelumnya tersimpan
+tetap berlaku, tanpa perlu bermain ulang. Setelah ketiganya selesai, semua level
+bisa dipilih kembali dan tidak ada Level 4.
 
 `levelMenu` mengatur judul, petunjuk, dan nama kartu level. Setelah Level 1 selesai,
 `win.nextLevelButton` mengarah ke Level 2 dan `win.button` tetap menuju halaman surat.
@@ -107,6 +108,11 @@ Taman Lentera, tanpa foto atau pesan personal tambahan. Level 2 juga bisa dilewa
 melalui tombol menuju surat. Mengulang permainan hanya mengulang level yang aktif.
 Judul dan kalimat saat terkena rintangan atau jatuh di Level 2 dapat diedit melalui
 `level2.failure.hazard` dan `level2.failure.fall` (`title` dan `message`).
+Bagian `level3` berisi judul, petunjuk angin/pegas/gerbang, pesan saat jatuh, dan label
+tombol penutup. Level 3 tidak memakai foto atau pesan personal tambahan. Indikator
+persen menunjukkan jarak terjauh yang dicapai dalam satu permainan; saat mencoba
+lagi dari checkpoint, indikator ini tetap terjaga. Mengulang dari awal mengembalikannya
+ke nol. `level2.win.nextLevelButton` menjadi label tombol menuju Level 3.
 
 Progres level memakai localStorage, terpisah dari album foto Drive. Progres tidak
 berpindah otomatis dari localhost ke GitHub Pages, ke browser lain, atau perangkat

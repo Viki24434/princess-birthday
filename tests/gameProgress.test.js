@@ -36,14 +36,15 @@ test("winning level one survives a reload and allows skipping straight to level 
 });
 
 test("levels cannot be completed out of order and unavailable level three stays unavailable", () => {
-  const store = createGameProgressStore({ storage: memoryStorage() });
+  const catalog = GAME_LEVELS.map(level => ({ ...level, available: level.id !== 3 }));
+  const store = createGameProgressStore({ storage: memoryStorage(), catalog });
   assert.equal(store.completeLevel(2), false);
   assert.equal(store.completeLevel(3), false);
   store.completeLevel(1);
   store.completeLevel(2);
   assert.equal(store.completeLevel(3), false);
   assert.equal(store.canPlay(3), false);
-  assert.equal(getNextPlayableLevel(store.getSnapshot().completed, 2), null);
+  assert.equal(getNextPlayableLevel(store.getSnapshot().completed, 2, catalog), null);
   for (const level of [0, 4, -1, 1.5, "2", null]) {
     assert.equal(store.canPlay(level), false);
     assert.equal(store.completeLevel(level), false);
@@ -66,8 +67,8 @@ test("replaying a completed level does not remove later completions or repeatedl
   unsubscribe();
 });
 
-test("exactly three levels can be selected after all are completed when the final level is implemented", () => {
-  const catalog = GAME_LEVELS.map(level => ({ ...level, available: true }));
+test("all three implemented levels can be replayed after completion and there is no fourth level", () => {
+  const catalog = GAME_LEVELS;
   const storage = memoryStorage();
   const store = createGameProgressStore({ storage, catalog });
   for (const level of [1, 2, 3]) assert.equal(store.completeLevel(level), true);
@@ -76,6 +77,15 @@ test("exactly three levels can be selected after all are completed when the fina
   assert.deepEqual(catalog.filter(level => returned.canPlay(level.id)).map(level => level.id), [1, 2, 3]);
   assert.equal(canPlayLevel(returned.getSnapshot().completed, 4, catalog), false);
   assert.equal(getNextPlayableLevel(returned.getSnapshot().completed, 3, catalog), null);
+});
+
+test("existing level-one and level-two wins unlock the new final level without having to replay them", () => {
+  const storage = memoryStorage(JSON.stringify({ version: 1, completed: [1, 2] }));
+  const store = createGameProgressStore({ storage });
+  assert.equal(store.canPlay(3), true);
+  assert.equal(getNextPlayableLevel(store.getSnapshot().completed, 2), 3);
+  store.completeLevel(3);
+  assert.deepEqual(createGameProgressStore({ storage }).getSnapshot().completed, [1, 2, 3]);
 });
 
 test("corrupted and unsupported storage cannot unlock levels or crash the menu", () => {

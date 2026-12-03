@@ -4,7 +4,7 @@ export default function AdventureLevelMenu({ content, progress, onSelect }) {
   return (
     <section className="level-menu" aria-label="Pilihan level petualangan">
       <div className="level-menu__heading">
-        <p>{content.hint}</p>
+        <p>{progress.completed.length === TOTAL_GAME_LEVELS ? "Semua level selesai. Pilih level untuk bermain lagi." : content.hint}</p>
         <strong aria-live="polite">{progress.completed.length} / {TOTAL_GAME_LEVELS} level selesai</strong>
       </div>
       <div className="level-menu__progress" role="progressbar" aria-label="Progres seluruh level"
