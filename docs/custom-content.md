@@ -138,6 +138,10 @@ melalui tombol menuju surat. Mengulang permainan hanya mengulang level yang akti
 Judul dan kalimat saat terkena rintangan atau jatuh di Level 2 dapat diedit melalui
 `level2.failure.hazard` dan `level2.failure.fall` (`title` dan `message`).
 Sungai kedua memakai pijakan biru yang muncul bergantian dengan pulau aman di tengah.
+Rintangan bergeraknya tampil sebagai hantu putih kecil dengan mata besar dan taring,
+digambar langsung di canvas mengikuti referensi. Hantu melayang mengikuti jalur
+patroli sebelumnya dan tidak bisa diinjak. Menunduk membantu saat tubuh hantunya
+lewat di atas kepala; tangan dan ujung kain berada di luar area tabrakan inti.
 Garis di bawah pijakan menunjukkan waktu tersisa; warna kuning memperingatkan bahwa
 pijakan akan menghilang. Lentera terakhir harus dinyalakan sambil menaiki liftnya.
 Dua semburan cahaya menjelang gerbang memberi tanda `!` sebelum menyala, lalu label

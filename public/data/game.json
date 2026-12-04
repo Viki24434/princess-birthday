@@ -22,7 +22,7 @@
       },
       {
         "title": "Taman Lentera",
-        "description": "Lenteranya minta dinyalain, pijakannya malah main petak umpet 😭♡"
+        "description": "Nyalain lentera sambil main petak umpet sama hantu lucu. Jangan malah ngajak selfie 😭♡"
       },
       {
         "title": "Gerbang Fajar",
@@ -45,7 +45,7 @@
     "scene": {
       "eyebrow": "Belum capek kan, sayang? 😚",
       "title": "Taman Lentera",
-      "description": "Jalan-jalan malam dulu yuk, {nickname}. Tapi pijakannya suka ngilang, lenteranya ikut jalan-jalan, dan cahayanya nggak bisa diem 😭♡",
+      "description": "Jalan-jalan malam dulu yuk, {nickname}. Ada hantu putih yang sok serem, padahal pipinya malah gemesin 😭 Lewatin mereka sambil nyalain tiga lentera yaa ♡",
       "choiceMessage": "Masih mau nemenin aku main, kan? Kalau udah kangen suratnya, boleh langsung ke sana kok 😚♡",
       "skipButton": "Ke halaman surat →",
       "footerMessage": "Pijakan biru suka ngilang 😭 Lihat garis waktunya dan tunggu di pulau tengah kalau perlu. Lentera terakhir naik lift, jadi nebeng yaa. Ada tanda !? Jangan sok kebal, tunggu tulisan LEWAT 😚 Kalau nyemplung, balik ke checkpoint dulu, sayang ♡",
@@ -54,7 +54,7 @@
     "failure": {
       "hazard": {
         "title": "Aduhhh, malah kesenggol 😭♡",
-        "message": "Sayang, rintangannya dihindarin, bukan diajak pelukan 😭 Tunggu bolanya lewat atau semburannya reda dulu yaa. Lentera yang udah nyala nggak bakal kabur kok ♡"
+        "message": "Tunggu hantunya lewat atau semburan cahayanya reda dulu yaa, sayang. Jangan malah ngajak mereka foto bareng 😭 Lentera yang udah nyala tetap aman kok ♡"
       },
       "fall": {
         "title": "Lhooo, kok nyemplung 😭♡",
@@ -63,11 +63,11 @@
     },
     "intro": {
       "title": "Taman Lentera",
-      "message": "Nyalain tiga lentera dulu yaa. Pijakan biru suka ngilang, lentera terakhir malah naik lift. Jangan ikut bengong pas semburan cahayanya nyala 😭♡",
+      "message": "Nyalain tiga lentera dulu yaa. Hantunya lucu tapi jangan dipeluk 😭 Pijakan biru suka ngilang, lentera terakhir malah naik lift. Tunggu semburan cahaya reda sebelum lewat, sayang ♡",
       "button": "Gas, aku bisa kok! ♡",
       "emoji": "🏮"
     },
-    "controlsGuide": "Biru mau ngilang? Ngaso di pulau dulu 😭 · Lentera terakhir naik lift, nebeng yaa · Ada ! jangan nyelonong, tunggu LEWAT ♡",
+    "controlsGuide": "Hantu putih: hindari, jangan diinjak 😭 · Lewat di atas kepala? Tahan ↓ buat nunduk · Biru mau ngilang? Tunggu di pulau · Lentera terakhir naik lift · Ada ! tunggu LEWAT ♡",
     "win": {
       "title": "Yeay, nyala semua! Kamu bisaaa 😚♡",
       "message": "Tiga lenteranya udah nyala! Jalannya kebuka, tinggal satu level lagi sebelum kita ketemu di istana 😚 Mau lanjut nyamperin aku, atau baca suratku dulu? ♡",

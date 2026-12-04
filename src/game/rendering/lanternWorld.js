@@ -4,6 +4,7 @@ import { getLanternHazard, getLanternPosition, getPulsePlatformState, getLantern
 import { getCameraX } from "./viewport";
 import { drawPlayer } from "./characters";
 import { drawMovingPlatforms, drawSecretArea } from "./bonusObjects";
+import { drawLanternGhost } from "./lanternGhost";
 
 function drawNightSky(ctx, width, cameraX, time) {
   const sky = ctx.createLinearGradient(0, 0, 0, HEIGHT);
@@ -206,13 +207,7 @@ export function drawLanternWorld(ctx, game, time, sprites, viewport) {
   drawVents(ctx, game, time);
   for (const template of LANTERN_LEVEL.hazards) {
     const hazard = getLanternHazard(template, game.elapsed);
-    ctx.strokeStyle = "#E9AE97AA";
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(hazard.x, hazard.y, hazard.radius + 5, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = "#EEA292";
-    ctx.beginPath(); ctx.arc(hazard.x, hazard.y, hazard.radius, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#FFF1C8";
-    ctx.beginPath(); ctx.arc(hazard.x - 3, hazard.y - 3, 3, 0, Math.PI * 2); ctx.fill();
+    drawLanternGhost(ctx, hazard, time, game.player.x);
   }
   const portal = LANTERN_LEVEL.portal;
   const unlocked = game.lit.size === LANTERN_LEVEL.lanterns.length;
