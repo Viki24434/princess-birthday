@@ -57,12 +57,12 @@ const deathMessages = {
   fall: [
     "Aduhhh sayang, kok malah nyemplung sih 😭♡",
     "Hehe, jurangnya jangan dipeluk juga dong 😭",
-    "Pelan-pelan yaa, aku masih nungguin kamu di kastil 🥺♡",
-    "Yahh jatuh lagi. Ayo semangat, dikit lagi ketemu aku! ♡"
+    "Cari pijakannya dulu, sayang. Jangan ngajak jurangnya kenalan juga 😭♡",
+    "Yahh, jatuh lagi 😭 Nggak apa-apa, benderanya belum kabur kok. Gas lagi, sayang ♡"
   ],
 
   mob: [
-    "Awww, malah ditabrak monster. Sini aku obatin 🥺♡",
+    "Awww, malah ditabrak monster 😭 Yang hijau diinjak dari atas, bukan disundul, sayang ♡",
     "Ih monsternya nakal banget, gangguin kamu terus 😤",
     "Sayang, monsternya dihindarin, jangan diajak kenalan 😭",
     "Ayo semangat! Jangan kalah sama monster kecil itu 😚♡"
@@ -384,13 +384,13 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
         resetControls(controlsRef.current);
 
         setNotice(
-          "Yeay, kamu berhasil! Bentar yaa ♡"
+          "Benderanya turun dulu yaa. Jangan digas terus 😭♡"
         );
       }
 
       if (flagResult === "missing-hearts") {
         setNotice(
-          `Kumpulin ${REQUIRED_HEARTS} hati dulu yaa, sayang ♡`
+          `Eits, benderanya minta ${REQUIRED_HEARTS} hati dulu. Jangan cuma bawa nekat 😭♡`
         );
       }
     }

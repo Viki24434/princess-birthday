@@ -110,7 +110,7 @@ export default function HeartAdventure({ content, levelNumber = 1, autoStart = l
         <div
           className="adventure__heart-hud"
           aria-live="polite"
-          aria-label={levelNumber === 3 ? "Kemajuan menuju gerbang terakhir" : levelNumber === 2 ? "Jumlah lentera menyala" : "Jumlah hati terkumpul"}
+          aria-label={levelNumber === 3 ? "Kemajuan menuju bendera dan istana" : levelNumber === 2 ? "Jumlah lentera menyala" : "Jumlah hati terkumpul"}
         >
           <span aria-hidden="true">{levelNumber === 3 ? "☀" : levelNumber === 2 ? "✦" : "♡"}</span>
           <span>

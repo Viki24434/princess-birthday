@@ -4,7 +4,7 @@ export default function AdventureLevelMenu({ content, progress, onSelect, secret
   return (
     <section className="level-menu" aria-label="Pilihan level petualangan">
       <div className="level-menu__heading">
-        <p>{progress.completed.length === TOTAL_GAME_LEVELS ? "Semua level selesai. Pilih level untuk bermain lagi." : content.hint}</p>
+        <p>{progress.completed.length === TOTAL_GAME_LEVELS ? "Tiga level kelar! Mau ngulang? Monsternya masih nongkrong kok 😭♡" : content.hint}</p>
         <strong aria-live="polite">{progress.completed.length} / {TOTAL_GAME_LEVELS} level selesai</strong>
       </div>
       <div className="level-menu__progress" role="progressbar" aria-label="Progres seluruh level"
@@ -24,8 +24,8 @@ export default function AdventureLevelMenu({ content, progress, onSelect, secret
               <h2>{copy?.title || `Level ${level.id}`}</h2>
               <span className="level-card__status">{state === "complete" ? "✓ Selesai" : state === "open" ? "Terbuka" : state === "locked" ? "Terkunci" : "Segera hadir"}</span>
               <p>{!level.available ? "Level ini sedang disiapkan."
-                : !playable ? `Selesaikan Level ${level.id - 1} terlebih dahulu.`
-                  : completed ? "Bisa dimainkan ulang kapan saja." : copy?.description}</p>
+                : !playable ? `Level ${level.id - 1} dulu yaa, sayang. Habis itu yang ini kebuka ♡`
+                  : completed ? "Mau ngulang? Gas, aku temenin lagi 😚♡" : copy?.description}</p>
               <button type="button" className={`btn ${playable && !completed ? "btn--primary" : "btn--secondary"}`}
                 disabled={!playable} onClick={() => onSelect(level.id)}>
                 {!level.available ? "Belum tersedia" : !playable ? "Terkunci" : completed ? "Mainkan ulang" : `Main Level ${level.id}`}

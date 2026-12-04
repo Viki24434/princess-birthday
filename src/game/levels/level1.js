@@ -324,24 +324,24 @@ export const CHECKPOINTS = [
   {
     x: 1600,
     respawnX: 1560,
-    message: "Yeay, makin dekat sama kamu! ♡"
+    message: "Napas dulu, sayang 😭♡"
   },
   {
     x: 2150,
     respawnX: 2100,
-    message: "Semangat yaa, sayang! Dikit lagi ♡"
+    message: "Jangan nongkrong sama mob 😭♡"
   },
   {
     x: 2660,
     respawnX: 2560,
-    message: "Perjalanannya masih lanjut, kamu hebat! ♡"
+    message: "Kakimu belum minta libur, kan? ♡"
   },
-  { x: 3070, respawnX: 3040, message: "Jembatannya menunggu, pelan-pelan yaa ♡" },
-  { x: 3830, respawnX: 3800, message: "Sudah jauh melangkah bareng kamu ♡" },
-  { x: 4770, respawnX: 4730, message: "Lewati paviliun, lalu kita bertemu ♡" },
+  { x: 3070, respawnX: 3040, message: "Jembatan bolong, jangan bengong ♡" },
+  { x: 3830, respawnX: 3800, message: "Jatuhnya jangan jauh-jauh 😭♡" },
+  { x: 4770, respawnX: 4730, message: "Lewat paviliun, bukan pindahan ♡" },
   {
     x: 5400,
     respawnX: 5380,
-    message: "Istirahat dulu, setelah ini tangga kastil ♡"
+    message: "Bendera deket, istana nanti 😚♡"
   }
 ];
