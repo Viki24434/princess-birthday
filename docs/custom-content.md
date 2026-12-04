@@ -116,6 +116,13 @@ Menyelesaikan Level 2 membuka Level 3. Progres Level 1 dan 2 yang sebelumnya ter
 tetap berlaku, tanpa perlu bermain ulang. Setelah ketiganya selesai, semua level
 bisa dipilih kembali dan tidak ada Level 4.
 
+Level 1 selesai setelah bendera diturunkan dan pemain berjalan sebentar sendirian.
+Tangga balok penutup, istana, karakter cewek, dan adegan pertemuan dipindahkan ke
+Level 3. Setelah melewati gerbang dan tangga terakhir, turunkan bendera untuk
+memulai adegan otomatis: bertemu, bergandengan masuk istana, lalu muncul di balkon
+dengan kembang api. Tangga memakai desain yang sama dengan posisi yang disesuaikan
+untuk rute Level 3. Progres level yang sudah tersimpan tetap berlaku.
+
 Di semua level, tahan `↓` atau `S` untuk menunduk saat berada di pijakan. Tombol `↓`
 di HP memakai aksi yang sama. Karakter bisa berjalan pelan sambil menunduk dan
 berdiri lagi saat tombol dilepas atau melompat. Badannya lebih rendah, sehingga

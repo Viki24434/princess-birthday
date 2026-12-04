@@ -1,14 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { WORLD_WIDTH, GROUND_Y, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, JUMP_FORCE, GRAVITY, REQUIRED_HEARTS } from "../src/game/constants.js";
-import { platforms, gaps, ladders, END_STAIRS, heartItems, enemyTemplates, CHECKPOINTS, FLAG, CASTLE_X, CASTLE_DOOR_X, FINISH_WALK_X, partner } from "../src/game/levels/level1.js";
+import { platforms, gaps, ladders, END_STAIRS, heartItems, enemyTemplates, CHECKPOINTS, FLAG, FINISH_WALK_X } from "../src/game/levels/level1.js";
 
 const ground = platforms.filter(platform => platform.y === GROUND_Y);
 
-test("level terrain reaches the world boundary without a hidden drop after the castle", () => {
+test("level terrain reaches the world boundary without a hidden drop after the flag", () => {
   assert.equal(ground[0].x, 0);
   assert.equal(ground.at(-1).x + ground.at(-1).w, WORLD_WIDTH);
-  assert.ok(CASTLE_X + 180 < WORLD_WIDTH);
   assert.ok(FLAG.x > 5500);
 });
 
@@ -45,12 +44,11 @@ test("checkpoint respawns are supported and outside every ground enemy patrol", 
   }
 });
 
-test("the final checkpoint gives a safe retry before the castle staircase", () => {
+test("the final checkpoint remains well before the flag and the castle staircase has moved out of level one", () => {
   const finalCheckpoint = CHECKPOINTS.at(-1);
-  const firstStep = END_STAIRS[0];
-  assert.ok(finalCheckpoint.x + 100 < firstStep.x);
-  assert.ok(finalCheckpoint.respawnX + PLAYER_WIDTH < firstStep.x);
-  assert.ok(CHECKPOINTS.every(checkpoint => checkpoint.x < firstStep.x));
+  assert.equal(END_STAIRS.length, 0);
+  assert.ok(finalCheckpoint.x + 100 < FLAG.x);
+  assert.ok(finalCheckpoint.respawnX + PLAYER_WIDTH < FLAG.x);
   assert.ok(!END_STAIRS.some(stair => finalCheckpoint.respawnX < stair.x + stair.w && finalCheckpoint.respawnX + PLAYER_WIDTH > stair.x));
 });
 
@@ -73,10 +71,7 @@ test("collectible hearts are reachable from the level surfaces", () => {
   }
 });
 
-test("the staircase, flag, meeting point, and castle keep their finish order", () => {
-  assert.ok(END_STAIRS.at(-1).x + END_STAIRS.at(-1).w < FLAG.x);
+test("level one has enough safe ground to finish alone after lowering the flag", () => {
   assert.ok(FLAG.x < FINISH_WALK_X);
-  assert.ok(FINISH_WALK_X + PLAYER_WIDTH < partner.x);
-  assert.ok(partner.x < CASTLE_X);
-  assert.ok(CASTLE_X < CASTLE_DOOR_X && CASTLE_DOOR_X < WORLD_WIDTH);
+  assert.ok(FINISH_WALK_X + PLAYER_WIDTH < WORLD_WIDTH);
 });

@@ -1,9 +1,7 @@
-import { CASTLE_X } from "../levels/level1";
-
-import { GROUND_Y } from "../constants";
+import { FINALE_LEVEL } from "../levels/level3";
 
 export function drawCastle(ctx, game) {
-  const castleX = CASTLE_X;
+  const castleX = FINALE_LEVEL.castle.x;
 
   ctx.save();
 

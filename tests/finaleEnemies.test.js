@@ -4,7 +4,7 @@ import { PLAYER_HEIGHT } from "../src/game/constants.js";
 import { FINALE_LEVEL } from "../src/game/levels/level3.js";
 import { STOMP_BOUNCE } from "../src/game/entities/enemies.js";
 import { createFinaleEnemies, updateFinaleEnemies, getChargerPose } from "../src/game/entities/finaleEnemies.js";
-import { createFinaleGame, updateFinaleGame, respawnFinaleGame, FINALE_CELEBRATION } from "../src/game/systems/finaleLevel.js";
+import { createFinaleGame, updateFinaleGame, respawnFinaleGame } from "../src/game/systems/finaleLevel.js";
 
 test("the finale includes the original green and spiked mobs plus flying bats and charging beetles", () => {
   const game = createFinaleGame();
@@ -93,8 +93,12 @@ test("enemies stop moving and cannot cause a late failure during the final celeb
   Object.assign(game.player, { x: FINALE_LEVEL.goal.x + 16, y: FINALE_LEVEL.goal.surfaceY - PLAYER_HEIGHT });
   assert.equal(updateFinaleGame(game, {}, 1).finish, true);
   const enemies = structuredClone(game.enemies);
-  const events = updateFinaleGame(game, {}, FINALE_CELEBRATION);
-  assert.equal(events.won, true);
-  assert.equal(events.failure, undefined);
+  let won = false;
+  for (let frame = 0; frame < 1500 && !won; frame++) {
+    const events = updateFinaleGame(game, {}, 1);
+    assert.equal(events.failure, undefined);
+    won = Boolean(events.won);
+  }
+  assert.equal(won, true);
   assert.deepEqual(game.enemies, enemies);
 });

@@ -2,8 +2,13 @@ import { HEIGHT } from "../constants";
 import { FINALE_LEVEL } from "../levels/level3";
 import { isFinaleGateOpen } from "../systems/finaleLevel";
 import { getCameraX } from "./viewport";
-import { drawPlayer, drawPartner, drawHoldingHands } from "./characters";
 import { drawFinaleMobs } from "./finaleMobs";
+import { drawCastle } from "./castle";
+import { drawFlagPole } from "./flag";
+import { drawEndStairs } from "./terrain";
+import { drawCoupleLayer } from "./coupleLayer";
+import { drawHeart } from "./objects";
+import { drawFireworks } from "../effects/fireworks";
 
 function drawDawn(ctx, width, cameraX) {
   const sky = ctx.createLinearGradient(0, 0, 0, HEIGHT);
@@ -98,22 +103,6 @@ function drawGate(ctx, gate, elapsed) {
   }
 }
 
-function drawCelebration(ctx, goal, time) {
-  for (let burst = 0; burst < 4; burst++) {
-    const progress = (time / 1400 + burst * 0.27) % 1;
-    const centerX = goal.x - 100 + burst * 65;
-    const centerY = 48 + burst % 2 * 42;
-    ctx.globalAlpha = (1 - progress) * 0.85;
-    ctx.fillStyle = ["#D58EAC", "#F0C773", "#9AAED9", "#C7A0D3"][burst];
-    for (let index = 0; index < 18; index++) {
-      const angle = index / 18 * Math.PI * 2;
-      ctx.beginPath(); ctx.arc(centerX + Math.cos(angle) * progress * 64,
-        centerY + Math.sin(angle) * progress * 52 + progress * progress * 15, 2.1, 0, Math.PI * 2); ctx.fill();
-    }
-  }
-  ctx.globalAlpha = 1;
-}
-
 export function drawFinaleWorld(ctx, game, time, sprites, viewport) {
   const cameraX = getCameraX(game.player.x, viewport.width, FINALE_LEVEL.worldWidth);
   drawDawn(ctx, viewport.width, cameraX);
@@ -121,6 +110,7 @@ export function drawFinaleWorld(ctx, game, time, sprites, viewport) {
   ctx.translate(-cameraX, 0);
   for (const wind of FINALE_LEVEL.winds) drawWind(ctx, wind, time);
   for (const platform of FINALE_LEVEL.platforms) drawIsland(ctx, platform);
+  drawEndStairs(ctx, FINALE_LEVEL.stairs);
   for (const bed of FINALE_LEVEL.spikes) {
     ctx.fillStyle = "#A17791";
     ctx.fillRect(bed.x, bed.y + bed.h - 3, bed.w, 3);
@@ -167,18 +157,14 @@ export function drawFinaleWorld(ctx, game, time, sprites, viewport) {
     ctx.beginPath(); ctx.moveTo(checkpoint.x + 3, 307); ctx.lineTo(checkpoint.x + 21, 312);
     ctx.lineTo(checkpoint.x + 3, 318); ctx.fill();
   }
-  const goal = FINALE_LEVEL.goal;
-  ctx.strokeStyle = "#C5A165";
-  ctx.lineWidth = 5;
-  ctx.beginPath(); ctx.roundRect(goal.x, goal.y, goal.w, goal.h, [34, 34, 0, 0]); ctx.stroke();
-  ctx.fillStyle = "#FFF1CB88"; ctx.fill();
-  ctx.fillStyle = "#B79657";
-  ctx.font = "26px Georgia"; ctx.textAlign = "center"; ctx.fillText("✦", goal.x + goal.w / 2, goal.y - 14);
-  if (game.finishStep) drawCelebration(ctx, goal, time);
+  drawCastle(ctx, game);
+  drawFlagPole(ctx, game, FINALE_LEVEL.flag);
   drawFinaleMobs(ctx, game.enemies, time);
-  const expression = { celebrating: Boolean(game.finishStep), failed: Boolean(game.failureType) };
-  drawPartner(ctx, time, sprites, game.partner, expression);
-  drawPlayer(ctx, game.player, time, sprites, expression);
-  if (game.finishStep) drawHoldingHands(ctx, game.player, game.partner);
+  drawCoupleLayer(ctx, game, time, sprites, cameraX, viewport);
+  if (game.finishStep === "meet" || game.finishStep === "celebrate" || game.finishStep === "done") {
+    drawHeart(ctx, (game.player.x + game.partner.x) / 2 + 15,
+      Math.min(game.player.y, game.partner.y) - 24 + Math.sin(time / 240) * 4, 20, "#F076A8");
+  }
+  drawFireworks(ctx, game.fireworks);
   ctx.restore();
 }

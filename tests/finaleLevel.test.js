@@ -141,6 +141,11 @@ test("the complete final route can be finished with every mob, spike bed, spring
     jumpTo(game, 5720, 330, delta);
     jumpTo(game, 5805, 270, delta);
     jumpTo(game, 5950, 220, delta);
+    walk(game, 6100, delta);
+    jumpTo(game, 6220, 266, delta);
+    jumpTo(game, 6330, 202, delta);
+    jumpTo(game, 6380, 170, delta);
+    jumpTo(game, 6480, 330, delta);
     until(game, () => game.finishStep === "celebrate", () => ({ right: true }), delta);
     assert.equal(game.percent, 100);
     assert.equal(game.player.holdingHands, true);
@@ -244,14 +249,18 @@ test("retries keep the furthest progress and checkpoint; restarting resets the f
   assert.equal(createFinaleGame().percent, 0);
 });
 
-test("the finish requires reaching the final terrace rather than walking beneath the goal", () => {
+test("the old terrace does not finish the game; the last flag starts the castle meeting sequence", () => {
   const game = createFinaleGame();
-  Object.assign(game.player, { x: FINALE_LEVEL.goal.x + 16, y: 330 - PLAYER_HEIGHT });
+  Object.assign(game.player, { x: 6050, y: 330 - PLAYER_HEIGHT });
   advance(game);
   assert.equal(game.finishStep, null);
-  assert.equal(game.percent, 99);
+  assert.ok(game.percent < 100);
+  game.player.x = FINALE_LEVEL.goal.x + 16;
   game.player.y = FINALE_LEVEL.goal.surfaceY - PLAYER_HEIGHT;
   assert.equal(advance(game).finish, true);
+  assert.equal(game.finishStep, "slide");
+  assert.equal(game.player.holdingHands, false);
+  until(game, () => game.finishStep === "celebrate");
   assert.equal(advance(game, {}, FINALE_CELEBRATION - 1).won, false);
   assert.equal(advance(game).won, true);
 });
@@ -267,6 +276,6 @@ test("all final checkpoints are safe to stand on and the camera stops at this le
     assert.equal(game.player.x, checkpoint.respawnX);
   }
   for (const width of [280, 720, 1200]) {
-    assert.equal(getCameraX(6190, width, FINALE_LEVEL.worldWidth), FINALE_LEVEL.worldWidth - width);
+    assert.equal(getCameraX(FINALE_LEVEL.worldWidth - 10, width, FINALE_LEVEL.worldWidth), FINALE_LEVEL.worldWidth - width);
   }
 });

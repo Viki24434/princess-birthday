@@ -1,4 +1,4 @@
-import { playGameSound } from "../audio/gameAudio";
+import { playGameSound } from "../audio/gameAudio.js";
 
 const FIREWORK_COLORS = [
   "#FF8AB6",

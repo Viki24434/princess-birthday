@@ -1,5 +1,5 @@
 
-import { partner } from "../levels/level1";
+import { FINALE_LEVEL } from "../levels/level3";
 import { getCharacterHeadSprite } from "./characterExpressions";
 import { PLAYER_HEIGHT } from "../constants";
 
@@ -263,7 +263,7 @@ export function drawPartner(
   ctx,
   time,
   sprites,
-  character = partner,
+  character = FINALE_LEVEL.partner,
   expressionContext = {}
 ) {
   const x = character.x;

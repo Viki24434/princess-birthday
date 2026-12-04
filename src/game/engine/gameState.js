@@ -7,8 +7,7 @@ import {
 import {
   enemyTemplates,
   movingPlatformTemplates,
-  FLAG,
-  partner
+  FLAG
 } from "../levels/level1.js";
 
 import { createMovingPlatforms } from "../systems/movingPlatforms.js";
@@ -30,12 +29,7 @@ export function createGame() {
     supportingPlatformId: null
     },
 
-    partner: {
-    ...partner,
-    vx: 0,
-    facing: "kiri",
-    holdingHands: false
-    },
+    partner: null,
     
     // Tahapan animasi kemenangan
     finishTimer: 0,

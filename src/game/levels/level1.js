@@ -144,14 +144,8 @@ export const ladders = [
 ];
 
 
-// Tangga balok sebelum bendera
-export const END_STAIRS = [
-  { x: 5550, y: 298, w: 54, h: 32 },
-  { x: 5604, y: 266, w: 54, h: 64 },
-  { x: 5658, y: 234, w: 54, h: 96 },
-  { x: 5712, y: 202, w: 54, h: 128 },
-  { x: 5766, y: 170, w: 54, h: 160 }
-];
+// Tangga penutup dipindahkan ke Level 3; Level 1 berakhir di bendera.
+export const END_STAIRS = [];
 
 // Hati yang dikumpulkan
 export const heartItems = [
@@ -309,30 +303,7 @@ export const FLAG = {
   bottom: 330
 };
 
-// Posisi kastil
-export const CASTLE_X = 6260;
-
-export const CASTLE_STAIRS = {
-  startX: CASTLE_X - 70,
-  endX: CASTLE_X + 70,
-  steps: 8,
-  stepHeight: 20
-};
-
-
-export const CASTLE_DOOR_X = CASTLE_X + 70;
-
-// Cowok menunggu di depan kastil
-// Bukan lagi di balkon kastil
-export const partner = {
-  x: 6140,
-  y: 288,
-  w: 28,
-  h: 42
-};
-
-// Posisi cewek berhenti setelah bendera turun
-// Berjarak sedikit dari karakter cowok
+// Pemain berhenti sendiri setelah bendera turun, sebelum melanjutkan ke taman.
 export const FINISH_WALK_X = 6098;
 
 // Posisi foto tetap di level; isi foto dan caption berasal dari public/data/game.json.

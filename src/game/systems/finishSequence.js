@@ -3,21 +3,20 @@ import {
   GROUND_Y,
   PLAYER_WIDTH,
   PLAYER_HEIGHT
-} from "../constants";
+} from "../constants.js";
 
 import {
   FLAG,
-  FINISH_WALK_X,
-  CASTLE_X,
-  CASTLE_DOOR_X
-} from "../levels/level1";
+  FINISH_WALK_X
+} from "../levels/level1.js";
+import { FINALE_LEVEL } from "../levels/level3.js";
 
 import {
   spawnFirework,
   updateFireworks
-} from "../effects/fireworks";
+} from "../effects/fireworks.js";
 
-import { playGameSound, stopGameMusic } from "../audio/gameAudio";
+import { playGameSound, stopGameMusic } from "../audio/gameAudio.js";
 
 const GROUND_PLAYER_Y = GROUND_Y - PLAYER_HEIGHT;
 
@@ -27,14 +26,15 @@ const WALK_SPEED = 2.4;
 const MEET_DURATION = 45;
 const ENTER_DURATION = 50;
 const APPEAR_DURATION = 65;
-const CELEBRATION_DURATION = 260;
+const CELEBRATION_DURATION = 180;
+const CASTLE_X = FINALE_LEVEL.castle.x;
 
 // Titik saat pasangan masuk ke pintu
-const DOOR_TARGET_X = CASTLE_DOOR_X - 14;
+const DOOR_TARGET_X = FINALE_LEVEL.castle.doorX - 14;
 
 // Posisi di balkon atas kastil
 const BALCONY_PLAYER_X = CASTLE_X + 70;
-const BALCONY_PLAYER_Y = 170 - PLAYER_HEIGHT;
+const BALCONY_PLAYER_Y = FINALE_LEVEL.castle.balconyY - PLAYER_HEIGHT;
 
 function moveTowards(current, target, speed) {
   return current < target
@@ -49,7 +49,7 @@ function startStep(game, step) {
 
 function setHoldingHands(game, holding) {
   game.player.holdingHands = holding;
-  game.partner.holdingHands = holding;
+  if (game.partner) game.partner.holdingHands = holding;
 }
 
 function stopPair(game) {
@@ -59,6 +59,7 @@ function stopPair(game) {
 
 export function beginFinishSequence(game) {
   const player = game.player;
+  const flag = game.level === 3 ? FINALE_LEVEL.flag : FLAG;
 
   startStep(game, "slide");
 
@@ -67,7 +68,7 @@ export function beginFinishSequence(game) {
   game.coupleOpacity = 1;
   setHoldingHands(game, false);
 
-  player.x = FLAG.x - PLAYER_WIDTH - 5;
+  player.x = flag.x - PLAYER_WIDTH - 5;
   player.facing = "kanan";
   player.isFlagSliding = true;
 
@@ -77,12 +78,14 @@ export function beginFinishSequence(game) {
   player.onLadder = false;
   player.crouching = false;
 
-  game.partner.vx = 0;
+  if (game.partner) game.partner.vx = 0;
 }
 
 export function updateFinishSequence(game, delta) {
   const player = game.player;
   const partner = game.partner;
+  const flag = game.level === 3 ? FINALE_LEVEL.flag : FLAG;
+  const walkX = game.level === 3 ? FINALE_LEVEL.finishWalkX : FINISH_WALK_X;
 
   // ==================================
   // 1. TURUN DARI TIANG BENDERA
@@ -90,11 +93,11 @@ export function updateFinishSequence(game, delta) {
 
   if (game.finishStep === "slide") {
     game.flagY = Math.min(
-      FLAG.bottom - 50,
+      flag.bottom - 50,
       game.flagY + 3.6 * delta
     );
 
-    player.x = FLAG.x - PLAYER_WIDTH - 5;
+    player.x = flag.x - PLAYER_WIDTH - 5;
     player.facing = "kanan";
     player.isFlagSliding = true;
 
@@ -109,7 +112,7 @@ export function updateFinishSequence(game, delta) {
     );
 
     const flagDown =
-      game.flagY >= FLAG.bottom - 50;
+      game.flagY >= flag.bottom - 50;
 
     const playerDown =
       player.y >= GROUND_PLAYER_Y;
@@ -130,7 +133,7 @@ export function updateFinishSequence(game, delta) {
 
   if (game.finishStep === "walk") {
     player.x = Math.min(
-      FINISH_WALK_X,
+      walkX,
       player.x + 2.8 * delta
     );
 
@@ -140,8 +143,14 @@ export function updateFinishSequence(game, delta) {
     player.onGround = true;
     player.facing = "kanan";
 
-    if (player.x >= FINISH_WALK_X) {
+    if (player.x >= walkX) {
       player.vx = 0;
+      if (game.level !== 3) {
+        playGameSound("win");
+        stopGameMusic();
+        startStep(game, "done");
+        return true;
+      }
       startStep(game, "meet");
     }
 

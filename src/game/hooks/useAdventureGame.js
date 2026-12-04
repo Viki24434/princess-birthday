@@ -298,7 +298,7 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
           resetControls(controlsRef.current);
           setNotice("");
           stopGameMusic();
-          playGameSound("win");
+          if (levelNumber !== 3) playGameSound("win");
         }
         if (events.won) {
           statusRef.current = "won";
@@ -449,7 +449,7 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
       resetControls(controls);
       spritesRef.current = {};
     };
-  }, [memories, runtime, failureContent, autoStart]);
+  }, [memories, runtime, failureContent, autoStart, levelNumber]);
 
     return {
     canvasRef,

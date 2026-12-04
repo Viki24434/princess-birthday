@@ -1,5 +1,5 @@
 const STORAGE_KEY = "adventure-sound-enabled";
-const AUDIO_BASE = `${import.meta.env.BASE_URL}game/audio/`;
+const AUDIO_BASE = `${import.meta.env?.BASE_URL || "./"}game/audio/`;
 
 // Ganti nama file atau volume di sini untuk memakai audio pilihan sendiri.
 // MP3, WAV, dan OGG bisa dipakai selama formatnya didukung browser.

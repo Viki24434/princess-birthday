@@ -2,10 +2,10 @@
   "scene": {
     "eyebrow": "Ada tantangan kecil buat kamu",
     "title": "Petualangan Menuju Kastil ♡",
-    "description": "Ada perjalanan yang lebih panjang menuju kastil. Main dulu boleh, langsung baca suratnya juga boleh, {nickname}.",
+    "description": "Jalan ke istananya baru mulai, {nickname}. Kumpulin hati dulu yaa, nanti kita ketemu di ujung Level 3 😚♡",
     "choiceMessage": "Kamu boleh menikmati petualangannya atau langsung lanjut ke kejutan berikutnya. ♡",
     "skipButton": "Lanjut tanpa bermain →",
-    "footerMessage": "Di perjalanan nanti ada jurang, ada mob yang jalan-jalan, tangga, dan pijakan yang bergerak. Kumpulin hati juga yaa, terus naik sampai ke kastil.",
+    "footerMessage": "Ada jurang, mob yang jalan-jalan, tangga, dan pijakan bergerak. Kumpulin hati, lalu turunin benderanya yaa. Istananya masih di ujung Level 3, jangan nyasar dulu 😭♡",
     "levelLabel": "Level 1 — Menuju Kastil"
   },
   "levelMenu": {
@@ -18,7 +18,7 @@
     "levels": [
       {
         "title": "Menuju Kastil",
-        "description": "Kumpulkan hati dan temukan jalan ke kastil."
+        "description": "Kumpulin hati dan turunin bendera. Jalan ke istananya masih lanjut 😚♡"
       },
       {
         "title": "Taman Lentera",
@@ -32,12 +32,12 @@
   },
   "intro": {
     "title": "Petualangan Menuju Kastil ♡",
-    "message": "Injak mob hijau dari atas, hindari yang berduri, kumpulkan {hearts} hati, lalu turunkan bendera di kastil. Naiki pijakan bergerak. ♡",
+    "message": "Injak mob hijau dari atas, hindari yang berduri, kumpulin {hearts} hati, lalu turunin benderanya. Jangan cari aku di sini dulu, aku nunggu di istana Level 3 😚♡",
     "button": "Mulai Main ♡"
   },
   "win": {
-    "title": "Kita berhasil sampai ke atas, {nickname}! ♡",
-    "message": "Yeay, akhirnya kita sampai juga! Lihat tuh, kembang apinya cantik banget. Makasih yaa udah mau lewatin petualangan kecil ini bareng aku. Tapi tunggu, masih ada sesuatu yang pengen aku kasih ke kamu. ♡",
+    "title": "Benderanya udah turun, {nickname}! ♡",
+    "message": "Yeay, langkah pertama kelar! Tapi aku belum di sini, sayang 😭 Lanjut ke taman lentera dulu yuk, istananya nunggu di Level 3. Kalau kangen suratnya, boleh baca dulu kok 😚♡",
     "button": "Ke halaman surat →",
     "nextLevelButton": "Lanjut ke Level 2 →"
   },
@@ -93,16 +93,16 @@
     "scene": {
       "eyebrow": "Nah, sekarang baru rame 😭♡",
       "title": "Gerbang Fajar",
-      "description": "Monsternya dari kastil ikut ke sini, sayang 😭 Sekarang ada kelelawar dan kumbang yang hobi nyeruduk juga. Lewatin mereka yaa, aku nunggu di gerbang terakhir ♡",
+      "description": "Monsternya dari Level 1 ikut ke sini, sayang 😭 Ada kelelawar dan kumbang yang hobi nyeruduk juga. Lewatin mereka, naik tangga terakhir, terus samperin aku di istana yaa ♡",
       "choiceMessage": "Masih berani gas? Kalau mau baca suratnya dulu juga boleh kok, aku nggak ngadu ke monsternya 😚♡",
       "skipButton": "Ke halaman surat →",
-      "footerMessage": "Slime hijau boleh diinjak dari atas, yang berduri jangan dicobain yaa 😭 Kelelawarnya tunggu lewat, kumbangnya kasih tanda ! sebelum nyeruduk. Lompati lantai berduri, pinjam pegas buat loncat tinggi, dan tunggu gerbang hijau. Kalau jatuh, bendera checkpoint siap nampung kamu lagi ♡",
+      "footerMessage": "Slime hijau boleh diinjak, yang berduri jangan dicobain 😭 Tunggu kelelawar lewat dan lihat tanda ! sebelum kumbang nyeruduk. Lompati duri, pinjam pegas, dan tunggu gerbang hijau. Terakhir naik tangga dan turunin bendera, aku nunggu di depan istana ♡",
       "levelLabel": "Level 3 — Gerbang Fajar"
     },
     "controlsGuide": "Angin dorong meski diem, lawan pakai ← → 😭 · Hijau: injak dari atas · Berduri, kelelawar & kumbang: hindari · Kumbang kasih ! sebelum nyeruduk · Pegas ↑ buat loncat tinggi · Gerbang hijau baru boleh gas ♡",
     "intro": {
       "title": "Gerbang Fajar",
-      "message": "Ini rombongan monster apa acara reuni sih 😭 Injak yang hijau, hindari sisanya, terus samperin aku di gerbang. Jangan lupa napas, sayang ♡",
+      "message": "Ini rombongan monster apa acara reuni sih 😭 Injak yang hijau, hindari sisanya, lalu naik tangga dan turunin bendera terakhir. Habis itu kita gandengan ke istana yaa, sayang ♡",
       "button": "Gas, monsternya minggir dulu! ♡",
       "emoji": "🌅"
     },
@@ -122,7 +122,7 @@
     },
     "win": {
       "title": "Tiga level kelar! Sini tos dulu 😚♡",
-      "message": "Monsternya udah minggir, kamu akhirnya sampai juga! Aku dari tadi nungguin sambil deg-degan 😭 Sekarang baca suratku yuk, atau mau ngajak monsternya reuni lagi? ♡",
+      "message": "Akhirnya ketemu juga! Udah gandengan, masuk istana, terus lihat kembang api bareng 😚 Aku dari tadi nungguin sambil deg-degan, sayang. Sekarang baca suratku yuk ♡",
       "button": "Ke halaman surat →",
       "emoji": "🌅"
     }

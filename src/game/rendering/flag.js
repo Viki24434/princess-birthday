@@ -1,13 +1,13 @@
 
 import { FLAG } from "../levels/level1";
 
-export function drawFlagPole(ctx, game) {
+export function drawFlagPole(ctx, game, flag = FLAG) {
   ctx.save();
 
   // Dasar tiang
   ctx.fillStyle = "#C6A16A";
   ctx.fillRect(
-    FLAG.x - 13,
+    flag.x - 13,
     318,
     26,
     12
@@ -16,26 +16,26 @@ export function drawFlagPole(ctx, game) {
   // Tiang putih
   ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(
-    FLAG.x - 4,
-    FLAG.top,
+    flag.x - 4,
+    flag.top,
     8,
-    FLAG.bottom - FLAG.top
+    flag.bottom - flag.top
   );
 
   // Bayangan
   ctx.fillStyle = "#E1C9D3";
   ctx.fillRect(
-    FLAG.x + 1,
-    FLAG.top,
+    flag.x + 1,
+    flag.top,
     3,
-    FLAG.bottom - FLAG.top
+    flag.bottom - flag.top
   );
 
   // Bola di atas tiang
   ctx.beginPath();
   ctx.arc(
-    FLAG.x,
-    FLAG.top,
+    flag.x,
+    flag.top,
     10,
     0,
     Math.PI * 2
@@ -45,17 +45,17 @@ export function drawFlagPole(ctx, game) {
   ctx.fill();
 
   // Posisi bendera mengikuti animasi game
-  const flagY = game.flagY ?? FLAG.top + 15;
+  const flagY = game.flagY ?? flag.top + 15;
 
   // Bendera pink
   ctx.fillStyle = "#E88DB3";
   ctx.beginPath();
 
-  ctx.moveTo(FLAG.x - 4, flagY);
-  ctx.lineTo(FLAG.x - 54, flagY);
-  ctx.lineTo(FLAG.x - 43, flagY + 19);
-  ctx.lineTo(FLAG.x - 54, flagY + 38);
-  ctx.lineTo(FLAG.x - 4, flagY + 38);
+  ctx.moveTo(flag.x - 4, flagY);
+  ctx.lineTo(flag.x - 54, flagY);
+  ctx.lineTo(flag.x - 43, flagY + 19);
+  ctx.lineTo(flag.x - 54, flagY + 38);
+  ctx.lineTo(flag.x - 4, flagY + 38);
 
   ctx.closePath();
   ctx.fill();
@@ -67,7 +67,7 @@ export function drawFlagPole(ctx, game) {
 
   ctx.fillText(
     "♡",
-    FLAG.x - 29,
+    flag.x - 29,
     flagY + 27
   );
 

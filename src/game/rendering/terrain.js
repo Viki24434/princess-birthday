@@ -1,12 +1,11 @@
 
-import { GROUND_Y } from "../constants";
+import { GROUND_Y, WORLD_WIDTH } from "../constants";
 
 import {
   platforms,
   ladders,
   END_STAIRS,
-  gaps,
-  CASTLE_X
+  gaps
 } from "../levels/level1";
 
 import { drawHeart } from "./objects";
@@ -190,7 +189,7 @@ function drawGaps(ctx) {
 // =====================================
 
 function drawGroundFlowers(ctx) {
-  for (let x = 90; x < CASTLE_X - 160; x += 170) {
+  for (let x = 90; x < WORLD_WIDTH - 160; x += 170) {
     if (!platforms.some(platform => platform.y === GROUND_Y && x >= platform.x + 8 && x < platform.x + platform.w - 8)) continue;
     if (END_STAIRS.some(stair => x >= stair.x && x <= stair.x + stair.w)) continue;
     ctx.strokeStyle = "#92B99B";
@@ -257,8 +256,8 @@ function drawLadder(ctx, ladder) {
 // TANGGA BALOK MENUJU BENDERA
 // =====================================
 
-function drawEndStairs(ctx) {
-  END_STAIRS.forEach((block) => {
+export function drawEndStairs(ctx, stairs = END_STAIRS) {
+  stairs.forEach((block) => {
     for (
       let y = block.y;
       y < GROUND_Y;

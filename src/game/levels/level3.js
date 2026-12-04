@@ -1,6 +1,12 @@
 export const FINALE_LEVEL = {
-  worldWidth: 6200,
-  stairs: [],
+  worldWidth: 7160,
+  stairs: [
+    { x: 6150, y: 298, w: 54, h: 32 },
+    { x: 6204, y: 266, w: 54, h: 64 },
+    { x: 6258, y: 234, w: 54, h: 96 },
+    { x: 6312, y: 202, w: 54, h: 128 },
+    { x: 6366, y: 170, w: 54, h: 160 }
+  ],
   platforms: [
     { x: 0, y: 330, w: 780, h: 70 },
     { x: 1060, y: 330, w: 260, h: 70 },
@@ -8,7 +14,7 @@ export const FINALE_LEVEL = {
     { x: 2620, y: 330, w: 580, h: 70 },
     { x: 4060, y: 330, w: 660, h: 70 },
     { x: 5040, y: 330, w: 500, h: 70 },
-    { x: 5680, y: 330, w: 520, h: 70 },
+    { x: 5680, y: 330, w: 1480, h: 70 },
     { x: 900, y: 200, w: 140, h: 18 },
     { x: 1230, y: 245, w: 120, h: 18 },
     { x: 1430, y: 190, w: 130, h: 18 },
@@ -76,7 +82,13 @@ export const FINALE_LEVEL = {
     { x: 2810, respawnX: 2770 },
     { x: 4210, respawnX: 4170 },
     { x: 5150, respawnX: 5110 },
-    { x: 5740, respawnX: 5710 }
+    { x: 5740, respawnX: 5710 },
+    { x: 6075, respawnX: 6050 }
   ],
-  goal: { x: 6050, y: 130, w: 70, h: 90, surfaceY: 220 }
+  // Jarak ujung tangga ke tiang 190 px, sama seperti penutup Level 1 dahulu.
+  flag: { x: 6610, top: 90, bottom: 330 },
+  castle: { x: 6860, doorX: 6930, balconyY: 170 },
+  finishWalkX: 6698,
+  partner: { x: 6740, y: 288, w: 28, h: 42 },
+  goal: { x: 6610, y: 90, w: 24, h: 240, surfaceY: 330 }
 };

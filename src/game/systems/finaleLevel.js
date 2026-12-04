@@ -6,6 +6,8 @@ import { createMovingPlatforms, updateMovingPlatforms } from "./movingPlatforms.
 import { resolveEnemyContact } from "../entities/enemies.js";
 import { createFinaleEnemies, updateFinaleEnemies } from "../entities/finaleEnemies.js";
 import { getPlayerBounds } from "../engine/playerBounds.js";
+import { overlaps } from "../engine/collision.js";
+import { beginFinishSequence, updateFinishSequence } from "./finishSequence.js";
 
 export const FINALE_CELEBRATION = 180;
 
@@ -13,7 +15,7 @@ export function createFinaleGame() {
   return {
     ...createGame(), level: 3, elapsed: 0, highestX: 55, percent: 0, warnedGate: null,
     movingPlatforms: createMovingPlatforms(FINALE_LEVEL.movingPlatforms), enemies: createFinaleEnemies(FINALE_LEVEL.enemies),
-    partner: { x: FINALE_LEVEL.goal.x + 52, y: FINALE_LEVEL.goal.surfaceY - PLAYER_HEIGHT,
+    partner: { ...FINALE_LEVEL.partner,
       w: PLAYER_WIDTH, h: PLAYER_HEIGHT, facing: "kiri", vx: 0, holdingHands: false }
   };
 }
@@ -70,9 +72,8 @@ function resolveGates(game, previousX, events) {
 
 export function updateFinaleGame(game, controls, delta) {
   game.elapsed += delta;
-  if (game.finishStep === "celebrate") {
-    game.finishTimer += delta;
-    return { won: game.finishTimer >= FINALE_CELEBRATION };
+  if (game.finishStep) {
+    return { won: updateFinishSequence(game, delta) };
   }
   const events = {};
   const player = game.player;
@@ -107,15 +108,15 @@ export function updateFinaleGame(game, controls, delta) {
     }
   }
   const goal = FINALE_LEVEL.goal;
-  if (player.onGround && Math.abs(player.y + PLAYER_HEIGHT - goal.surfaceY) < 1 && player.x >= goal.x + 10) {
-    game.finishStep = "celebrate";
-    player.crouching = false;
-    game.finishTimer = 0;
-    player.x = goal.x + 16;
-    player.vx = 0;
-    player.facing = "kanan";
-    player.holdingHands = true;
-    game.partner.holdingHands = true;
+  const flag = FINALE_LEVEL.flag;
+  const touchedFlag = overlaps(getPlayerBounds(player), {
+    x: flag.x - 10, y: flag.top, w: 24, h: flag.bottom - flag.top
+  });
+  // Tangkap tiang saat disentuh, termasuk ketika pemain masih melompat dari tangga.
+  const landedBeyondFlag = player.onGround && Math.abs(player.y + PLAYER_HEIGHT - goal.surfaceY) < 1
+    && player.x >= goal.x + 10;
+  if (touchedFlag || landedBeyondFlag) {
+    beginFinishSequence(game);
     events.finish = true;
   }
   game.highestX = Math.max(game.highestX, player.x);
