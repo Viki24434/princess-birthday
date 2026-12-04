@@ -35,10 +35,10 @@ const themes = {
     symbol: "✦"
   },
   "birthday-doodle": {
-    background: "#181319",
-    accent: "#FFF3F8",
-    border: "#D9A8BF",
-    soft: "#241A25",
+    background: "#FFF5F8",
+    accent: "#94506F",
+    border: "#D8A7BE",
+    soft: "#F7E8F0",
     symbol: "♡"
   },
 };

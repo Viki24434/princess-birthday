@@ -1,15 +1,15 @@
 
-import { drawPhotoPngStickers, drawPngSticker, loadFrameStickers } from "./photoboothStickers";
+import { drawPngSticker, loadFrameStickers } from "./photoboothStickers";
 
 const WIDTH = 900;
 const HEIGHT = 2700;
 
 const FRAME_COLORS = {
   "birthday-doodle": {
-    background: "#181319",
-    text: "#FFF3F8",
-    accent: "#DDB9CD",
-    border: "#D9A8BF"
+    background: "#FFF5F8",
+    text: "#94506F",
+    accent: "#B67898",
+    border: "#D8A7BE"
   },
   princess: {
     background: "#FFF0F6",
@@ -127,7 +127,7 @@ export async function composeThreeShot(images, themeId, content = {}) {
   ctx.fillStyle = theme.background;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-  // Motif kertas halus tetap terlihat pada tema terang maupun gelap.
+  // Motif kertas halus menyatu dengan warna bingkai pastel.
   ctx.save();
   ctx.globalAlpha = 0.14;
   ctx.fillStyle = theme.accent;
@@ -207,14 +207,6 @@ export async function composeThreeShot(images, themeId, content = {}) {
     ctx.restore();
   });
 
-  const photoSlots = images.map((image, index) => ({
-    x: photo.x,
-    y: photo.y + index * (photo.height + photo.gap),
-    w: photo.width,
-    h: photo.height
-  }));
-  drawPhotoPngStickers(ctx, stickers, themeId, photoSlots);
-
   // Garis pemisah footer
   ctx.strokeStyle = theme.accent;
   ctx.lineWidth = 2;
@@ -244,7 +236,7 @@ export async function composeThreeShot(images, themeId, content = {}) {
     760
   );
 
-  // PNG asli menggantikan kotak panduan pada desain sebelumnya.
+  // Lima PNG berbeda menghiasi footer tanpa diulang di tiap foto.
   Object.values(threeShotDecorationSlots).forEach(slot => {
     drawPngSticker(ctx, stickers[slot.name.replace(".png", "")], slot);
   });

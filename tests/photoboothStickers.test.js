@@ -8,6 +8,8 @@ const themes = ["princess", "love-strip", "scrapbook", "royal", "birthday-doodle
 test("all frame themes reference real PNG files with an alpha channel", async () => {
   const names = new Set(themes.flatMap(getFrameStickerNames));
   assert.equal(names.size, 5);
+  assert.equal(new Set(themes.map(theme => getFrameStickerNames(theme)[0])).size, themes.length,
+    "each frame option must have a different icon");
   for (const name of names) {
     const bytes = await readFile(new URL(`../public/photobooth/decorations/${name}.png`, import.meta.url));
     assert.equal(bytes.subarray(1, 4).toString(), "PNG");
@@ -29,11 +31,15 @@ test("single photo keeps all four corner ornaments inside its output canvas", ()
   }
 });
 
-test("ornaments do not overlap across the narrow gaps in three and four photo strips", () => {
+test("photo strips keep four distinct ornaments at the outer corners without overlapping", () => {
   for (const [count, y, height, gap, x, width] of [[3, 145, 510, 24, 100, 700], [4, 230, 760, 28, 120, 660]]) {
     const slots = Array.from({ length: count }, (_, index) => ({ x, y: y + index * (height + gap), w: width, h: height }));
     const placements = getPhotoStickerLayout("princess", slots);
-    assert.equal(placements.length, count * 2 + 2);
+    assert.equal(placements.length, 4);
+    for (const theme of themes) {
+      assert.equal(new Set(getPhotoStickerLayout(theme, slots).map(item => item.name)).size, 4,
+        `${theme} must not repeat PNGs within a strip`);
+    }
     for (let i = 0; i < placements.length; i++) {
       for (let j = i + 1; j < placements.length; j++) {
         const a = placements[i];

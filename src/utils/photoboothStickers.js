@@ -3,10 +3,10 @@ const imageCache = new Map();
 
 const frameStickers = {
   princess: ["bow", "sparkle", "flower", "gift"],
-  "love-strip": ["bow", "flower", "cake", "gift"],
-  scrapbook: ["flower", "bow", "gift", "flower"],
-  royal: ["sparkle", "flower", "cake", "sparkle"],
-  "birthday-doodle": ["bow", "sparkle", "cake", "gift"]
+  "love-strip": ["gift", "flower", "cake", "bow"],
+  scrapbook: ["flower", "bow", "gift", "sparkle"],
+  royal: ["sparkle", "flower", "cake", "bow"],
+  "birthday-doodle": ["cake", "sparkle", "bow", "gift"]
 };
 
 export function getFrameStickerNames(frameId) {
@@ -56,27 +56,17 @@ export function drawPngSticker(ctx, image, { x, y, width, height, rotation = 0 }
 }
 
 export function getPhotoStickerLayout(frameId, photoSlots) {
+  if (photoSlots.length === 0) return [];
   const names = getFrameStickerNames(frameId);
-  const layout = [];
-
-  photoSlots.forEach((slot, slotIndex) => {
-    const positions = [
-      { x: slot.x - 48, y: slot.y - 40, width: 110, height: 92, rotation: -12 },
-      { x: slot.x + slot.w - 62, y: slot.y - 36, width: 110, height: 92, rotation: 12 },
-      { x: slot.x - 48, y: slot.y + slot.h - 60, width: 110, height: 100, rotation: -8 },
-      { x: slot.x + slot.w - 62, y: slot.y + slot.h - 60, width: 110, height: 100, rotation: 8 }
-    ];
-
-    positions.forEach((position, index) => {
-      // Dua sudut di sela foto cukup; empat ornamen pada setiap foto
-      // akan bertumpuk pada celah strip yang sempit.
-      if (index === 1 && slotIndex !== 0) return;
-      if (index === 2 && slotIndex !== photoSlots.length - 1) return;
-      layout.push({ name: names[index], ...position });
-    });
-  });
-
-  return layout;
+  const first = photoSlots[0];
+  const last = photoSlots.at(-1);
+  // Hiasi empat sudut luar strip; setiap PNG cukup muncul sekali.
+  return [
+    { name: names[0], x: first.x - 48, y: first.y - 40, width: 110, height: 92, rotation: -12 },
+    { name: names[1], x: first.x + first.w - 62, y: first.y - 36, width: 110, height: 92, rotation: 12 },
+    { name: names[2], x: last.x - 48, y: last.y + last.h - 60, width: 110, height: 100, rotation: -8 },
+    { name: names[3], x: last.x + last.w - 62, y: last.y + last.h - 60, width: 110, height: 100, rotation: 8 }
+  ];
 }
 
 export function drawPhotoPngStickers(ctx, images, frameId, photoSlots) {
