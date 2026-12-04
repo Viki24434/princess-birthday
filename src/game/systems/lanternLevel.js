@@ -5,6 +5,7 @@ import { updatePlayer } from "../engine/physics.js";
 import { createMovingPlatforms, updateMovingPlatforms } from "./movingPlatforms.js";
 import { collectSecret } from "./secretArea.js";
 import { getPlayerBounds } from "../engine/playerBounds.js";
+import { didPlayerJump } from "../engine/playerEvents.js";
 
 export const CRUMBLE_DELAY = 40;
 export const CRUMBLE_RECOVERY = 150;
@@ -96,11 +97,11 @@ export function updateLanternGame(game, controls, delta) {
   updateMovingPlatforms(game.movingPlatforms, delta);
   updateCrumblePlatforms(game, delta);
   const solidPulses = game.pulsePlatforms.filter(platform => getPulsePlatformState(platform, game.elapsed).active);
-  const onGround = game.player.onGround;
+  const before = { y: game.player.y, onGround: game.player.onGround, onLadder: game.player.onLadder };
   updatePlayer(game.player, controls, delta,
     [...game.movingPlatforms, ...solidPulses, ...game.crumblePlatforms.filter(platform => platform.active)], LANTERN_LEVEL);
   const player = game.player;
-  events.jumped = onGround && !player.onGround && player.vy < 0;
+  events.jumped = didPlayerJump(before, player);
 
   const fragile = game.crumblePlatforms.find(platform => platform.id === player.supportingPlatformId);
   if (fragile && !fragile.triggered) {

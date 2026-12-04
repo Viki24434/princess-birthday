@@ -9,6 +9,7 @@ import {
 } from "../engine/gameState";
 
 import { updatePlayer } from "../engine/physics";
+import { didPlayerJump } from "../engine/playerEvents";
 import { updateEnemies, resolveEnemyContact } from "../entities/enemies";
 import { updateMovingPlatforms } from "../systems/movingPlatforms";
 
@@ -46,6 +47,7 @@ import {
   stopGameMusic,
   playGameSound
 } from "../audio/gameAudio";
+import { playAdventureSounds } from "../audio/gameSoundEvents";
 
 
 const bonusLevels = {
@@ -270,6 +272,7 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
       if (runtime) {
         const events = runtime.update(game, controlsRef.current, delta);
         if (events.failure) { respawn(events.failure); return; }
+        playAdventureSounds(events, levelNumber);
         if (events.secret) {
           setSecretFound(true);
           resetControls(controlsRef.current);
@@ -277,18 +280,14 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
           setStatus("secret");
           setNotice("");
           stopGameMusic();
-          playGameSound("checkpoint");
           return;
         }
-        if (events.jumped || events.spring) playGameSound("jump");
-        if (events.stomped) playGameSound("stomp");
         if (events.lit) {
           setScore(game.lit.size);
           setNotice("");
-          playGameSound("heart");
         }
         if (events.progress !== undefined) setScore(events.progress);
-        if (events.checkpoint) { playGameSound("checkpoint"); setNotice(""); }
+        if (events.checkpoint) setNotice("");
         if (events.blocked) setNotice("Gerbangnya lagi ngambek 😭 Tunggu lampunya hijau dulu, baru nyelonong yaa ♡");
         if (events.passedGate || events.spring) setNotice("");
         if (events.locked) setNotice("Eits, gerbangnya belum mau bukaa 😭 Tiga lenteranya dinyalain dulu yaa, sayang ♡");
@@ -298,7 +297,6 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
           resetControls(controlsRef.current);
           setNotice("");
           stopGameMusic();
-          if (levelNumber !== 3) playGameSound("win");
         }
         if (events.won) {
           statusRef.current = "won";
@@ -324,12 +322,9 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
       }
 
       // Gerakkan mob
-      const previousPlayer = { x: player.x, y: player.y };
+      const previousPlayer = { x: player.x, y: player.y, onGround: player.onGround, onLadder: player.onLadder };
       updateEnemies(game.enemies, delta);
       updateMovingPlatforms(game.movingPlatforms, delta);
-
-        const wasOnGround = game.player.onGround;
-        const previousY = game.player.y;
 
       // Gerakkan karakter
       updatePlayer(
@@ -339,13 +334,7 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
         game.movingPlatforms
       );
 
-        if (
-        wasOnGround &&
-        !game.player.onGround &&
-        game.player.vy < 0 &&
-        game.player.y < previousY &&
-        !game.player.onLadder
-        ) {
+        if (didPlayerJump(previousPlayer, player)) {
         playGameSound("jump");
         }
 

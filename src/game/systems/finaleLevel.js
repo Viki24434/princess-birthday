@@ -8,6 +8,7 @@ import { createFinaleEnemies, updateFinaleEnemies } from "../entities/finaleEnem
 import { getPlayerBounds } from "../engine/playerBounds.js";
 import { overlaps } from "../engine/collision.js";
 import { beginFinishSequence, updateFinishSequence } from "./finishSequence.js";
+import { didPlayerJump } from "../engine/playerEvents.js";
 
 export const FINALE_CELEBRATION = 180;
 
@@ -77,9 +78,8 @@ export function updateFinaleGame(game, controls, delta) {
   }
   const events = {};
   const player = game.player;
-  const previousPlayer = { x: player.x, y: player.y };
+  const previousPlayer = { x: player.x, y: player.y, onGround: player.onGround, onLadder: player.onLadder };
   const previousX = player.x;
-  const grounded = player.onGround;
   const launch = springAt(player);
   updateMovingPlatforms(game.movingPlatforms, delta);
   updateFinaleEnemies(game.enemies, game.elapsed, delta);
@@ -94,7 +94,7 @@ export function updateFinaleGame(game, controls, delta) {
     player.supportingPlatformId = null;
     events.spring = true;
   }
-  events.jumped = grounded && !player.onGround && player.vy < 0;
+  events.jumped = didPlayerJump(previousPlayer, player);
   resolveGates(game, previousX, events);
   if (player.y > HEIGHT + 50) return { failure: "fall" };
   if (resolveEnemyContact(player, FINALE_LEVEL.spikes, previousPlayer).hit) return { failure: "hazard" };
