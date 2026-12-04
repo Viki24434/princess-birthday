@@ -6,6 +6,7 @@ import useBirthdayData from "./hooks/useBirthDayData";
 import DecorativeBackground from "./components/DecorativeBackground";
 import SceneNavigation from "./components/SceneNavigation";
 import { scenes } from "./data/scenes";
+import { readLastScene, saveLastScene } from "./services/sceneProgress";
 
 import WelcomeScene from "./scenes/WelcomeScene";
 import CakeScene from "./scenes/CakeScene";
@@ -26,11 +27,9 @@ export default function App() {
   } = useBirthdayData();
 
   const [currentScene, setCurrentScene] =
-    useState("welcome");
+    useState(readLastScene);
   const [coverOpened, setCoverOpened] = useState(false);
 
-  const [unlockedScenes, setUnlockedScenes] =
-    useState(["welcome"]);
   const cakeMusicRef = useRef(null);
   const [cakeMusicPlaying, setCakeMusicPlaying] = useState(false);
   const ambientMusicRef = useRef(null);
@@ -66,7 +65,11 @@ export default function App() {
   }
 
   function openCover() {
-    startAmbientMusic();
+    if (currentScene === "cake") {
+      void cakeMusicRef.current.play().catch(() => {});
+    } else {
+      startAmbientMusic();
+    }
     setCoverOpened(true);
   }
 
@@ -91,32 +94,7 @@ export default function App() {
   }, [birthday]);
 
   function navigateTo(sceneId) {
-    const targetIndex = scenes.findIndex(
-      scene => scene.id === sceneId
-    );
-
-    const currentIndex = scenes.findIndex(
-      scene => scene.id === currentScene
-    );
-
-    if (targetIndex === -1) return;
-
-    if (
-      targetIndex > currentIndex + 1 &&
-      !unlockedScenes.includes(sceneId)
-    ) {
-      return;
-    }
-
-    setUnlockedScenes(previous => {
-      if (previous.includes(sceneId)) {
-        return previous;
-      }
-
-      return [...previous, sceneId];
-    });
-
-    if (sceneId === currentScene) return;
+    if (!scenes.some(scene => scene.id === sceneId) || sceneId === currentScene) return;
 
     if (sceneId === "cake") {
       ambientMusicRef.current.pause();
@@ -136,6 +114,7 @@ export default function App() {
     }
 
     if (currentScene === "game") setGameInProgress(false);
+    saveLastScene(sceneId);
     setCurrentScene(sceneId);
   }
 
@@ -283,7 +262,6 @@ export default function App() {
 
           <SceneNavigation
             currentScene={currentScene}
-            unlockedScenes={unlockedScenes}
             onNavigate={navigateTo}
             journeyLabel={birthday.website.journeyLabel}
           />
@@ -327,7 +305,7 @@ export default function App() {
 
             <div className="birthday-cover__actions">
               <button type="button" className="btn birthday-cover__button" onClick={openCover}>
-                Buka kejutan <span aria-hidden="true">→</span>
+                {currentScene === "welcome" ? "Buka kejutan" : "Lanjutkan kejutan"} <span aria-hidden="true">→</span>
               </button>
             </div>
           </div>

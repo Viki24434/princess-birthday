@@ -2,7 +2,6 @@ import { scenes } from "../data/scenes";
 
 export default function SceneNavigation({
   currentScene,
-  unlockedScenes = [],
   onNavigate,
   canContinue = true,
   journeyLabel
@@ -29,28 +28,23 @@ export default function SceneNavigation({
             const isActive =
               currentScene === scene.id;
 
-            const isUnlocked =
-              unlockedScenes.includes(scene.id);
-
             return (
               <button
                 key={scene.id}
                 type="button"
                 className={[
                   "progress-dot",
-                  isActive ? "is-active" : "",
-                  isUnlocked ? "is-unlocked" : ""
+                  isActive ? "is-active" : ""
                 ].filter(Boolean).join(" ")}
-                disabled={!isUnlocked}
                 onClick={() => onNavigate(scene.id)}
-                aria-label={`Buka halaman ${scene.label}${isUnlocked ? "" : ", belum terbuka"}`}
+                aria-label={`Buka halaman ${scene.label}`}
                 aria-current={
                   isActive ? "step" : undefined
                 }
                 title={scene.label}
               >
                 <span className="progress-dot__number" aria-hidden="true">
-                  {isUnlocked && index < currentIndex ? "✓" : String(index + 1).padStart(2, "0")}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="progress-dot__label">{scene.shortLabel}</span>
               </button>

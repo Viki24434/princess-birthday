@@ -208,17 +208,13 @@
   box-shadow: 0 3px 8px #b96a8d30;
 }
 
-.progress-dot.is-unlocked:not(.is-active):hover {
+.progress-dot:not(.is-active):hover {
   background: #fff0e6;
 }
 
-.progress-dot.is-unlocked:not(.is-active) .progress-dot__number {
+.progress-dot:not(.is-active) .progress-dot__number {
   color: var(--pink-700);
   background: #f9e7ee;
-}
-
-.progress-dot:disabled {
-  opacity: 0.65;
 }
 
 .bottom-navigation {

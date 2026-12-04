@@ -27,6 +27,12 @@ Placeholder bersifat opsional; boleh langsung menulis teks sendiri.
 
 ## Pesan pada halaman
 
+Tujuh bagian pada menu atas bisa langsung dipilih tanpa membuka bagian sebelumnya.
+Bagian terakhir disimpan di browser yang sama. Saat website dibuka kembali, tombol
+**Lanjutkan kejutan** pada sampul membuka bagian terakhir tersebut. Jika belum ada
+bagian tersimpan, tombol **Buka kejutan** tetap menuju Pembuka. Penyimpanan ini
+terpisah dari progres level game; jika localStorage diblokir, menu tetap bisa dipakai.
+
 Bagian di `birthday.json` disusun menurut halaman:
 
 - `website`: judul tab browser, nama website, tagline, label header, dan catatan footer.
