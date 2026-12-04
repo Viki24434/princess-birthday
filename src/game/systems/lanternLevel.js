@@ -9,6 +9,29 @@ export const CRUMBLE_DELAY = 40;
 export const CRUMBLE_RECOVERY = 150;
 export const LANTERN_CELEBRATION = 120;
 
+function cycleAt(template, elapsed) {
+  return ((elapsed + template.offset) % template.period + template.period) % template.period;
+}
+
+export function getPulsePlatformState(platform, elapsed) {
+  const phase = cycleAt(platform, elapsed);
+  const active = phase < platform.solidFor;
+  return { active, warning: active && phase >= platform.solidFor - 30,
+    remaining: active ? (platform.solidFor - phase) / platform.solidFor
+      : (platform.period - phase) / (platform.period - platform.solidFor) };
+}
+
+export function getLanternVentState(vent, elapsed) {
+  const phase = cycleAt(vent, elapsed);
+  return { warning: phase < vent.warningFor,
+    active: phase >= vent.warningFor && phase < vent.warningFor + vent.activeFor };
+}
+
+export function getLanternPosition(lantern, game) {
+  const platform = game.movingPlatforms.find(item => item.id === lantern.platformId);
+  return platform ? { x: platform.x + lantern.offsetX, y: platform.y } : lantern;
+}
+
 function createCrumblePlatforms() {
   return LANTERN_LEVEL.crumblePlatforms.map(platform => ({
     ...platform, previousY: platform.y, previousX: platform.x,
@@ -21,6 +44,8 @@ export function createLanternGame({ secretFound = false } = {}) {
     ...createGame(), level: 2, elapsed: 0, lit: new Set(),
     secretFound: Boolean(secretFound), secretRevealed: Boolean(secretFound),
     movingPlatforms: createMovingPlatforms(LANTERN_LEVEL.movingPlatforms),
+    pulsePlatforms: LANTERN_LEVEL.pulsePlatforms.map(platform => ({ ...platform,
+      previousX: platform.x, previousY: platform.y, dx: 0, dy: 0 })),
     crumblePlatforms: createCrumblePlatforms(), enemies: []
   };
 }
@@ -68,9 +93,10 @@ export function updateLanternGame(game, controls, delta) {
   const events = {};
   updateMovingPlatforms(game.movingPlatforms, delta);
   updateCrumblePlatforms(game, delta);
+  const solidPulses = game.pulsePlatforms.filter(platform => getPulsePlatformState(platform, game.elapsed).active);
   const onGround = game.player.onGround;
   updatePlayer(game.player, controls, delta,
-    [...game.movingPlatforms, ...game.crumblePlatforms.filter(platform => platform.active)], LANTERN_LEVEL);
+    [...game.movingPlatforms, ...solidPulses, ...game.crumblePlatforms.filter(platform => platform.active)], LANTERN_LEVEL);
   const player = game.player;
   events.jumped = onGround && !player.onGround && player.vy < 0;
 
@@ -82,6 +108,11 @@ export function updateLanternGame(game, controls, delta) {
 
   if (player.y > HEIGHT + 50) return { failure: "fall" };
   if (LANTERN_LEVEL.hazards.some(hazard => hitsHazard(player, getLanternHazard(hazard, game.elapsed)))) {
+    return { failure: "hazard" };
+  }
+  if (LANTERN_LEVEL.vents.some(vent => getLanternVentState(vent, game.elapsed).active
+    && player.x + PLAYER_WIDTH > vent.x && player.x < vent.x + vent.w
+    && player.y + PLAYER_HEIGHT > vent.y - vent.h && player.y < vent.y)) {
     return { failure: "hazard" };
   }
   if (collectSecret(game)) {
@@ -96,9 +127,11 @@ export function updateLanternGame(game, controls, delta) {
     }
   }
   LANTERN_LEVEL.lanterns.forEach((lantern, index) => {
+    const position = getLanternPosition(lantern, game);
     if (!game.lit.has(index) && player.onGround
-      && Math.abs(player.x + PLAYER_WIDTH / 2 - lantern.x) < 28
-      && Math.abs(player.y + PLAYER_HEIGHT - lantern.y) < 8) {
+      && (!lantern.platformId || player.supportingPlatformId === lantern.platformId)
+      && Math.abs(player.x + PLAYER_WIDTH / 2 - position.x) < 28
+      && Math.abs(player.y + PLAYER_HEIGHT - position.y) < 8) {
       game.lit.add(index);
       events.lit = true;
     }

@@ -22,7 +22,7 @@
       },
       {
         "title": "Taman Lentera",
-        "description": "Jelajahi taman malam dan nyalakan tiga lentera."
+        "description": "Lenteranya minta dinyalain, pijakannya malah main petak umpet 😭♡"
       },
       {
         "title": "Gerbang Fajar",
@@ -43,33 +43,34 @@
   },
   "level2": {
     "scene": {
-      "eyebrow": "Tantangan bonus",
+      "eyebrow": "Belum capek kan, sayang? 😚",
       "title": "Taman Lentera",
-      "description": "Jelajahi taman malam, seberangi dua sungai, lalu nyalakan tiga lentera untuk membuka gerbang.",
-      "choiceMessage": "Boleh lanjut bermain atau langsung membuka surat yang sudah menunggu.",
+      "description": "Jalan-jalan malam dulu yuk, {nickname}. Tapi pijakannya suka ngilang, lenteranya ikut jalan-jalan, dan cahayanya nggak bisa diem 😭♡",
+      "choiceMessage": "Masih mau nemenin aku main, kan? Kalau udah kangen suratnya, boleh langsung ke sana kok 😚♡",
       "skipButton": "Ke halaman surat →",
-      "footerMessage": "Dekati dasar lentera sambil berdiri di pijakannya. Ada perahu pijakan, lift menuju jembatan atas, dan batu retak yang harus dilewati sebelum runtuh. Lampu checkpoint menandai tempat mencoba lagi.",
+      "footerMessage": "Pijakan biru lagi main petak umpet 😭 Lihat garis waktunya; kalau mau ngilang, tunggu di pulau tengah dulu. Lentera terakhir ikut naik lift, jadi nebeng yaa. Ada tanda !? Jangan sok kebal, tunggu tulisan LEWAT 😚 Kalau jatuh, kita ketemu lagi di checkpoint ♡",
       "levelLabel": "Level 2 — Taman Lentera"
     },
     "failure": {
       "hazard": {
-        "title": "Aduh, kena bolanya! ♡",
-        "message": "Pelan-pelan yaa, tunggu bolanya lewat dulu. Habis itu kita coba lagi. ♡"
+        "title": "Aduhhh, malah kesenggol 😭♡",
+        "message": "Sayang, rintangannya dihindarin, bukan diajak pelukan 😭 Tunggu bolanya lewat atau semburannya reda dulu yaa. Aku tungguin di sini ♡"
       },
       "fall": {
-        "title": "Yahh, jatuh lagi ♡",
-        "message": "Nggak apa-apa, kita coba lagi dari sini, yaa. Cari pijakannya dulu sebelum lompat. ♡"
+        "title": "Lhooo, kok nyemplung 😭♡",
+        "message": "Sungainya nggak ngajak berenang, sayang 😭 Naik lagi yuk, cari pijakannya dulu. Tenang, lentera yang tadi udah nyala nggak bakal kabur kok ♡"
       }
     },
     "intro": {
       "title": "Taman Lentera",
-      "message": "Nyalakan tiga lentera, seberangi sungai, lalu masuk ke gerbang.",
-      "button": "Mulai Level 2",
+      "message": "Nyalain tiga lentera dulu yaa. Pijakan biru suka ngilang, lentera terakhir malah naik lift. Jangan ikut bengong pas semburan cahayanya nyala 😭♡",
+      "button": "Gas, aku bisa kok! ♡",
       "emoji": "🏮"
     },
+    "controlsGuide": "Biru mau ngilang? Ngaso di pulau dulu 😭 · Lentera terakhir naik lift, nebeng yaa · Ada ! jangan nyelonong, tunggu LEWAT ♡",
     "win": {
-      "title": "Semua lentera menyala!",
-      "message": "Level 2 selesai. Kamu bisa melanjutkan ke halaman surat.",
+      "title": "Yeay, nyala semua! Kamu bisaaa 😚♡",
+      "message": "Lenteranya udah nyala, kamu juga udah bikin aku senyum-senyum sendiri 😚 Mau lanjut bikin deg-degan di Level 3, atau baca suratku dulu? ♡",
       "button": "Ke halaman surat →",
       "nextLevelButton": "Lanjut ke Level 3 →",
       "emoji": "✨"

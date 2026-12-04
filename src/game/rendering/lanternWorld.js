@@ -1,6 +1,6 @@
 import { HEIGHT } from "../constants";
 import { LANTERN_LEVEL } from "../levels/level2";
-import { getLanternHazard, CRUMBLE_DELAY } from "../systems/lanternLevel";
+import { getLanternHazard, getLanternPosition, getPulsePlatformState, getLanternVentState, CRUMBLE_DELAY } from "../systems/lanternLevel";
 import { getCameraX } from "./viewport";
 import { drawPlayer } from "./characters";
 import { drawMovingPlatforms, drawSecretArea } from "./bonusObjects";
@@ -97,6 +97,61 @@ function drawLantern(ctx, lantern, lit, index, time) {
   ctx.fillText(lit ? "✓" : String(index + 1), x, lantern.y - 5);
 }
 
+function drawPulsePlatforms(ctx, game, time) {
+  for (const platform of game.pulsePlatforms) {
+    const state = getPulsePlatformState(platform, game.elapsed);
+    ctx.save();
+    if (state.active) {
+      ctx.globalAlpha = state.warning ? 0.55 + Math.sin(time / 65) * 0.2 : 1;
+      drawTile(ctx, platform);
+      ctx.fillStyle = state.warning ? "#F3CE8D" : "#9CE0DB";
+      ctx.fillRect(platform.x + 2, platform.y, platform.w - 4, 5);
+    } else {
+      ctx.strokeStyle = "#9CE0DB88";
+      ctx.setLineDash([5, 5]);
+      ctx.strokeRect(platform.x, platform.y, platform.w, platform.h);
+    }
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#333D60";
+    ctx.fillRect(platform.x + 8, platform.y + 22, platform.w - 16, 4);
+    ctx.fillStyle = state.active ? "#9CE0DB" : "#B1ADCD";
+    ctx.fillRect(platform.x + 8, platform.y + 22, (platform.w - 16) * state.remaining, 4);
+    ctx.restore();
+  }
+}
+
+function drawVents(ctx, game, time) {
+  for (const vent of LANTERN_LEVEL.vents) {
+    const state = getLanternVentState(vent, game.elapsed);
+    ctx.fillStyle = "#73647E";
+    ctx.fillRect(vent.x - 4, vent.y - 5, vent.w + 8, 7);
+    if (state.active) {
+      const beam = ctx.createLinearGradient(0, vent.y - vent.h, 0, vent.y);
+      beam.addColorStop(0, "#F8BC8711");
+      beam.addColorStop(0.3, "#F8BC87AA");
+      beam.addColorStop(1, "#FFF0C7");
+      ctx.fillStyle = beam;
+      ctx.fillRect(vent.x, vent.y - vent.h, vent.w, vent.h);
+      ctx.strokeStyle = "#FFEACB";
+      ctx.lineWidth = 2;
+      for (let index = 0; index < 3; index++) {
+        const y = vent.y - (time / 9 + index * 43) % vent.h;
+        ctx.beginPath(); ctx.moveTo(vent.x + 8, y); ctx.lineTo(vent.x + vent.w - 8, y); ctx.stroke();
+      }
+    } else if (state.warning) {
+      ctx.fillStyle = "#F5CF94";
+      ctx.font = "bold 19px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("!", vent.x + vent.w / 2, vent.y - 13);
+    }
+    ctx.fillStyle = state.active || state.warning ? "#F5CF94" : "#B5E4C0";
+    ctx.font = "bold 9px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(state.active || state.warning ? "TUNGGU" : "LEWAT", vent.x + vent.w / 2, vent.y + 21);
+  }
+}
+
 export function drawLanternWorld(ctx, game, time, sprites, viewport) {
   const cameraX = getCameraX(game.player.x, viewport.width, LANTERN_LEVEL.worldWidth);
   drawNightSky(ctx, viewport.width, cameraX, time);
@@ -126,6 +181,7 @@ export function drawLanternWorld(ctx, game, time, sprites, viewport) {
     }
   }
   drawMovingPlatforms(ctx, game.movingPlatforms);
+  drawPulsePlatforms(ctx, game, time);
   for (const platform of game.crumblePlatforms) {
     ctx.save();
     if (platform.active) {
@@ -146,7 +202,8 @@ export function drawLanternWorld(ctx, game, time, sprites, viewport) {
     ctx.fillRect(point.x, 306, 3, 24);
     ctx.beginPath(); ctx.arc(point.x + 1.5, 302, 5, 0, Math.PI * 2); ctx.fill();
   }
-  LANTERN_LEVEL.lanterns.forEach((lantern, index) => drawLantern(ctx, lantern, game.lit.has(index), index, time));
+  LANTERN_LEVEL.lanterns.forEach((lantern, index) => drawLantern(ctx, getLanternPosition(lantern, game), game.lit.has(index), index, time));
+  drawVents(ctx, game, time);
   for (const template of LANTERN_LEVEL.hazards) {
     const hazard = getLanternHazard(template, game.elapsed);
     ctx.strokeStyle = "#E9AE97AA";

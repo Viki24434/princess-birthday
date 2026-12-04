@@ -124,6 +124,11 @@ Taman Lentera, tanpa foto atau pesan personal tambahan. Level 2 juga bisa dilewa
 melalui tombol menuju surat. Mengulang permainan hanya mengulang level yang aktif.
 Judul dan kalimat saat terkena rintangan atau jatuh di Level 2 dapat diedit melalui
 `level2.failure.hazard` dan `level2.failure.fall` (`title` dan `message`).
+Sungai kedua memakai pijakan biru yang muncul bergantian dengan pulau aman di tengah.
+Garis di bawah pijakan menunjukkan waktu tersisa; warna kuning memperingatkan bahwa
+pijakan akan menghilang. Lentera terakhir harus dinyalakan sambil menaiki liftnya.
+Dua semburan cahaya menjelang gerbang memberi tanda `!` sebelum menyala, lalu label
+`LEWAT` saat aman. Panduan singkatnya dapat diedit di `level2.controlsGuide`.
 Bagian `level3` berisi judul, petunjuk angin/pegas/gerbang, pesan saat jatuh, dan label
 tombol penutup. Level 3 tidak memakai foto atau pesan personal tambahan. Indikator
 persen menunjukkan jarak terjauh yang dicapai dalam satu permainan; saat mencoba

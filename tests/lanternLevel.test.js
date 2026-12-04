@@ -2,8 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED } from "../src/game/constants.js";
 import { LANTERN_LEVEL } from "../src/game/levels/level2.js";
-import { createLanternGame, respawnLanternGame, updateLanternGame, getLanternHazard, CRUMBLE_DELAY, CRUMBLE_RECOVERY, LANTERN_CELEBRATION } from "../src/game/systems/lanternLevel.js";
+import { createLanternGame, respawnLanternGame, updateLanternGame, getLanternHazard, getLanternPosition,
+  getPulsePlatformState, getLanternVentState, CRUMBLE_DELAY, CRUMBLE_RECOVERY, LANTERN_CELEBRATION } from "../src/game/systems/lanternLevel.js";
 import { getCameraX } from "../src/game/rendering/viewport.js";
+import { updateMovingPlatforms } from "../src/game/systems/movingPlatforms.js";
 
 function advance(game, controls = {}, delta = 1) {
   const result = updateLanternGame(game, controls, delta);
@@ -53,6 +55,19 @@ function waitForHighOrb(game, index, delta) {
   until(game, () => getLanternHazard(LANTERN_LEVEL.hazards[index], game.elapsed).y <= 210, undefined, delta);
 }
 
+function waitForPulse(game, index, delta) {
+  until(game, () => {
+    const platform = game.pulsePlatforms[index];
+    const state = getPulsePlatformState(platform, game.elapsed);
+    return state.active && state.remaining * platform.solidFor > 90;
+  }, undefined, delta);
+}
+
+function waitForVent(game, index, delta) {
+  until(game, () => Array.from({ length: 45 }, (_, frame) => getLanternVentState(LANTERN_LEVEL.vents[index], game.elapsed + frame))
+    .every(state => !state.active && !state.warning), undefined, delta);
+}
+
 test("the entire bonus route can be completed with real movement at several frame rates", () => {
   for (const delta of [0.5, 1, 2]) {
     const game = createLanternGame();
@@ -91,10 +106,11 @@ test("the entire bonus route can be completed with real movement at several fram
 
     // Jalur atas memberi pilihan untuk melompati bola, bukan selalu menunggu di tanah.
     jumpTo(game, 2780, 330, delta);
-    const moonFerry = game.movingPlatforms.find(platform => platform.id === "moon-ferry");
-    until(game, () => moonFerry.x <= 2840, undefined, delta);
-    board(game, moonFerry, delta);
-    until(game, () => moonFerry.x >= 3090, undefined, delta);
+    waitForPulse(game, 0, delta);
+    jumpTo(game, 2890, 285, delta);
+    jumpTo(game, 3010, 240, delta);
+    waitForPulse(game, 1, delta);
+    jumpTo(game, 3140, 265, delta);
     jumpTo(game, 3280, 330, delta);
 
     walk(game, 3310, delta);
@@ -114,14 +130,21 @@ test("the entire bonus route can be completed with real movement at several fram
 
     jumpTo(game, 4455, 275, delta);
     jumpTo(game, 4635, 220, delta);
-    jumpTo(game, 4885, 160, delta);
+    walk(game, 4690, delta);
+    const lanternLift = game.movingPlatforms.find(platform => platform.id === "lantern-lift");
+    until(game, () => lanternLift.y >= 205, undefined, delta);
+    board(game, lanternLift, delta);
+    until(game, () => game.lit.has(2), () => steer(game,
+      getLanternPosition(LANTERN_LEVEL.lanterns[2], game).x - PLAYER_WIDTH / 2, delta), delta);
     assert.equal(game.lit.size, 3);
 
     walk(game, 5030, delta);
     until(game, () => game.player.onGround, undefined, delta);
     jumpTo(game, 5190, 330, delta);
-    waitForHighOrb(game, 4, delta);
-    walk(game, 5350, delta);
+    waitForVent(game, 0, delta);
+    walk(game, 5295, delta);
+    waitForVent(game, 1, delta);
+    walk(game, 5400, delta);
 
     until(game, () => game.finishStep === "celebrate", () => ({ right: true }), delta);
     const result = advance(game, {}, LANTERN_CELEBRATION);
@@ -232,4 +255,83 @@ test("the upper bridge has a climbable return route if an earlier lantern was mi
     until(game, () => game.player.onGround && Math.abs(game.player.y + PLAYER_HEIGHT - 330) < 0.01, undefined, delta);
     assert.ok(game.player.x > 3220 && game.player.x + PLAYER_WIDTH < 3740);
   }
+});
+
+test("rhythm platforms warn before disappearing, release their rider, and return without lifting players from below", () => {
+  const game = createLanternGame();
+  const platform = game.pulsePlatforms[0];
+  game.elapsed = platform.solidFor - 2;
+  Object.assign(game.player, { x: platform.x + 20, y: platform.y - PLAYER_HEIGHT, onGround: true,
+    supportingPlatformId: platform.id });
+  advance(game);
+  assert.equal(game.player.onGround, true);
+  assert.equal(getPulsePlatformState(platform, game.elapsed).warning, true);
+  advance(game);
+  assert.equal(getPulsePlatformState(platform, game.elapsed).active, false);
+  assert.equal(game.player.onGround, false);
+  assert.equal(game.player.supportingPlatformId, null);
+  game.elapsed = platform.period - 1;
+  Object.assign(game.player, { y: platform.y + 10, vy: 0, onGround: false });
+  advance(game);
+  assert.equal(getPulsePlatformState(platform, game.elapsed).active, true);
+  assert.equal(game.player.onGround, false, "a returning platform must not teleport a player standing below it");
+});
+
+test("the middle rhythm island stays safe for waiting and the crossing can be retraced for missed lanterns", () => {
+  for (const delta of [0.5, 1, 2]) {
+    const game = createLanternGame();
+    Object.assign(game.player, { x: 3280, y: 330 - PLAYER_HEIGHT });
+    waitForPulse(game, 1, delta);
+    jumpTo(game, 3140, 265, delta);
+    jumpTo(game, 3010, 240, delta);
+    for (let time = 0; time < 480; time += delta) advance(game, {}, delta);
+    assert.equal(game.player.onGround, true);
+    assert.equal(game.player.y + PLAYER_HEIGHT, 240);
+    waitForPulse(game, 0, delta);
+    jumpTo(game, 2890, 285, delta);
+    jumpTo(game, 2780, 330, delta);
+  }
+});
+
+test("the last lantern moves with its lift and can only be lit while riding that lift", () => {
+  for (const phase of [0, 60, 140, 210]) {
+    const game = createLanternGame();
+    updateMovingPlatforms(game.movingPlatforms, phase);
+    const lantern = LANTERN_LEVEL.lanterns[2];
+    const lift = game.movingPlatforms.find(platform => platform.id === lantern.platformId);
+    const position = getLanternPosition(lantern, game);
+    assert.equal(position.x, lift.x + lantern.offsetX);
+    assert.equal(position.y, lift.y);
+    Object.assign(game.player, { x: 4885, y: 160 - PLAYER_HEIGHT });
+    advance(game);
+    assert.equal(game.lit.has(2), false, "the former static lantern location is no longer a collection point");
+    Object.assign(game.player, { x: lift.x + lantern.offsetX - PLAYER_WIDTH / 2,
+      y: lift.y - PLAYER_HEIGHT, vy: 0, onGround: true, supportingPlatformId: lift.id });
+    assert.equal(advance(game).lit, true);
+    assert.equal(game.lit.has(2), true);
+    assert.equal(advance(game).lit, undefined);
+  }
+});
+
+test("light vents give a harmless warning before damage and become safe again after their burst", () => {
+  for (const vent of LANTERN_LEVEL.vents) {
+    const game = createLanternGame();
+    const start = (vent.period - vent.offset) % vent.period;
+    game.elapsed = start + vent.warningFor - 2;
+    Object.assign(game.player, { x: vent.x + 3, y: vent.y - PLAYER_HEIGHT });
+    assert.equal(advance(game).failure, undefined);
+    assert.equal(getLanternVentState(vent, game.elapsed).warning, true);
+    assert.equal(updateLanternGame(game, {}, 1).failure, "hazard");
+    game.elapsed = start + vent.warningFor + vent.activeFor - 1;
+    assert.equal(advance(game).failure, undefined);
+    assert.deepEqual(getLanternVentState(vent, game.elapsed), { active: false, warning: false });
+  }
+});
+
+test("the waiting space between the two light vents is safe throughout their cycles", () => {
+  const game = createLanternGame();
+  Object.assign(game.player, { x: 5295, y: 330 - PLAYER_HEIGHT });
+  for (let time = 0; time < 480; time++) advance(game);
+  assert.equal(game.player.onGround, true);
+  assert.equal(game.finishStep, null);
 });

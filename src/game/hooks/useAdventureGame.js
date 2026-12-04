@@ -290,7 +290,7 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
         if (events.checkpoint) { playGameSound("checkpoint"); setNotice(""); }
         if (events.blocked) setNotice("Tunggu gerbang terbuka, lalu lewat saat cahayanya hijau.");
         if (events.passedGate || events.spring) setNotice("");
-        if (events.locked) setNotice("Nyalakan ketiga lentera untuk membuka gerbang.");
+        if (events.locked) setNotice("Eits, gerbangnya belum mau bukaa 😭 Tiga lenteranya dinyalain dulu yaa, sayang ♡");
         if (events.finish) {
           statusRef.current = "finishing";
           setStatus("finishing");
