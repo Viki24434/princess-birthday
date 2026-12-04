@@ -4,6 +4,7 @@ import { createGame, respawnPlayer } from "../engine/gameState.js";
 import { updatePlayer } from "../engine/physics.js";
 import { createMovingPlatforms, updateMovingPlatforms } from "./movingPlatforms.js";
 import { collectSecret } from "./secretArea.js";
+import { getPlayerBounds } from "../engine/playerBounds.js";
 
 export const CRUMBLE_DELAY = 40;
 export const CRUMBLE_RECOVERY = 150;
@@ -62,8 +63,9 @@ export function getLanternHazard(hazard, elapsed) {
 }
 
 function hitsHazard(player, hazard) {
-  const closestX = Math.max(player.x, Math.min(hazard.x, player.x + PLAYER_WIDTH));
-  const closestY = Math.max(player.y, Math.min(hazard.y, player.y + PLAYER_HEIGHT));
+  const bounds = getPlayerBounds(player);
+  const closestX = Math.max(bounds.x, Math.min(hazard.x, bounds.x + bounds.w));
+  const closestY = Math.max(bounds.y, Math.min(hazard.y, bounds.y + bounds.h));
   return Math.hypot(hazard.x - closestX, hazard.y - closestY) < hazard.radius;
 }
 
@@ -110,9 +112,10 @@ export function updateLanternGame(game, controls, delta) {
   if (LANTERN_LEVEL.hazards.some(hazard => hitsHazard(player, getLanternHazard(hazard, game.elapsed)))) {
     return { failure: "hazard" };
   }
+  const bounds = getPlayerBounds(player);
   if (LANTERN_LEVEL.vents.some(vent => getLanternVentState(vent, game.elapsed).active
     && player.x + PLAYER_WIDTH > vent.x && player.x < vent.x + vent.w
-    && player.y + PLAYER_HEIGHT > vent.y - vent.h && player.y < vent.y)) {
+    && bounds.y + bounds.h > vent.y - vent.h && bounds.y < vent.y)) {
     return { failure: "hazard" };
   }
   if (collectSecret(game)) {
@@ -148,6 +151,7 @@ export function updateLanternGame(game, controls, delta) {
   }
   if (game.lit.size === LANTERN_LEVEL.lanterns.length && player.onGround && player.x >= portal.x + 10) {
     game.finishStep = "celebrate";
+    player.crouching = false;
     game.finishTimer = 0;
     player.vx = 0;
     events.finish = true;

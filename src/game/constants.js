@@ -5,6 +5,8 @@ export const WORLD_WIDTH = 6500;
 
 export const PLAYER_WIDTH = 30;
 export const PLAYER_HEIGHT = 42;
+export const CROUCH_HEIGHT = 28;
+export const CROUCH_SPEED_RATIO = 0.4;
 
 export const GROUND_Y = 330;
 export const REQUIRED_HEARTS = 6;

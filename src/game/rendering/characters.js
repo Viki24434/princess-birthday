@@ -1,6 +1,7 @@
 
 import { partner } from "../levels/level1";
 import { getCharacterHeadSprite } from "./characterExpressions";
+import { PLAYER_HEIGHT } from "../constants";
 
 // ====================================
 // PENGATURAN UKURAN KEPALA
@@ -52,7 +53,44 @@ function drawHead(ctx, sprite, x, y, config) {
 // COWOK — KARAKTER YANG DIMAINKAN
 // ====================================
 
+function drawCrouchingPlayer(ctx, player, time, sprites, expressionContext) {
+  const x = player.x;
+  const feet = player.y + PLAYER_HEIGHT;
+  const direction = player.facing === "kiri" ? -1 : 1;
+  const step = Math.abs(player.vx) > 0.1 ? Math.sin(time / 150) * 2 : 0;
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#D8B79F";
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(x + 12, feet - 15); ctx.lineTo(x + 5 + step, feet - 8); ctx.lineTo(x + 10, feet - 3);
+  ctx.moveTo(x + 21, feet - 15); ctx.lineTo(x + 28 - step, feet - 8); ctx.lineTo(x + 23, feet - 3);
+  ctx.stroke();
+  ctx.fillStyle = "#36313B";
+  ctx.fillRect(x + 4 + step, feet - 5, 12, 5);
+  ctx.fillRect(x + 18 - step, feet - 5, 12, 5);
+  ctx.fillStyle = "#302B35";
+  ctx.beginPath(); ctx.roundRect(x + 4, feet - 20, 24, 13, 6); ctx.fill();
+  ctx.strokeStyle = "#302B35";
+  ctx.beginPath();
+  ctx.moveTo(x + 7, feet - 16); ctx.lineTo(x + 4, feet - 9);
+  ctx.moveTo(x + 25, feet - 16); ctx.lineTo(x + 28, feet - 9); ctx.stroke();
+  const head = getCharacterHeadSprite(sprites, "cowok", player, time, expressionContext);
+  if (head.image?.complete && head.image.naturalWidth > 0) {
+    drawHead(ctx, head, x, feet - 18, { width: 26, height: 26, offsetX: 2 + direction * 3, offsetY: -12 });
+  } else {
+    ctx.fillStyle = "#F4D5C5";
+    ctx.beginPath(); ctx.arc(x + 15 + direction * 3, feet - 19, 11, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
 export function drawPlayer(ctx, player, time, sprites, expressionContext = {}) {
+  if (player.crouching && player.onGround && !player.onLadder && !player.isFlagSliding && !player.holdingHands) {
+    drawCrouchingPlayer(ctx, player, time, sprites, expressionContext);
+    return;
+  }
   const x = player.x;
   const y = player.y;
 

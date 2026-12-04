@@ -17,7 +17,7 @@ const directionButtons = [
   },
   {
     action: "down",
-    label: "Turun tangga",
+    label: "Menunduk atau turun tangga",
     text: "↓"
   }
 ];
@@ -75,8 +75,8 @@ export default function AdventureControls({
     <>
       <div className="adventure__controls">
         <div className="adventure__control-group">
-          <span className="adventure__control-label" aria-hidden="true">Jalan & tangga</span>
-          <div className="adventure__direction-pad" role="group" aria-label="Kontrol arah dan tangga">
+          <span className="adventure__control-label" aria-hidden="true">Jalan & aksi</span>
+          <div className="adventure__direction-pad" role="group" aria-label="Kontrol arah, menunduk, dan tangga">
             {directionButtons.map((item) => (
               <ControlButton
                 key={item.action}
@@ -104,8 +104,8 @@ export default function AdventureControls({
         <span className="adventure__hint-keyboard">Komputer: ← → untuk jalan,
         Spasi untuk lompat,
         ↑ untuk lompat atau naik tangga,
-        ↓ untuk turun tangga.</span>
-        <span className="adventure__hint-touch">Tahan ← atau → untuk jalan, lalu ketuk Lompat dengan jari lainnya. Gunakan ↑ ↓ saat di tangga.</span>
+        ↓ atau S untuk menunduk; kalau di tangga, untuk turun.</span>
+        <span className="adventure__hint-touch">Tahan ← atau → untuk jalan, lalu ketuk Lompat dengan jari lainnya. Tahan ↓ buat nunduk, atau turun kalau di tangga.</span>
         {showMobGuide ? <span className="adventure__mob-guide">
           <span className="adventure__mob-guide--slime">● Hijau: injak dari atas</span>
           <span className="adventure__mob-guide--spiked">▲ Berduri: hindari</span>

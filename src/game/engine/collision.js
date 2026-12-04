@@ -9,6 +9,7 @@ import {
   END_STAIRS,
   ladders
 } from "../levels/level1.js";
+import { getPlayerBounds } from "./playerBounds.js";
 
 // Mengecek apakah dua objek saling bersentuhan
 export function overlaps(a, b) {
@@ -59,9 +60,10 @@ export function resolveStairCollision(
   stairs = END_STAIRS
 ) {
   for (const stair of stairs) {
+    const bounds = getPlayerBounds(player);
     const verticalOverlap =
       player.y + PLAYER_HEIGHT > stair.y + 2 &&
-      player.y < stair.y + stair.h;
+      bounds.y < stair.y + stair.h;
 
     const landingFromAbove =
       previousBottom <= stair.y + 6 &&

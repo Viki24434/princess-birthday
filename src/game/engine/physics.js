@@ -4,6 +4,7 @@ import {
   PLAYER_WIDTH,
   PLAYER_HEIGHT,
   PLAYER_SPEED,
+  CROUCH_SPEED_RATIO,
   JUMP_FORCE,
   GRAVITY,
   MAX_FALL_SPEED
@@ -36,6 +37,7 @@ export function updatePlayer(
   forces = {}
 ) {
   carryPlayerOnPlatform(player, movingPlatforms);
+  player.crouching = false;
   // ====================================
   // 1. GERAK HORIZONTAL
   // ====================================
@@ -299,6 +301,12 @@ export function updatePlayer(
   // ====================================
 
   if (!player.onLadder) {
+    const wantsCrouch = Boolean(wantsDown && !controls.jump);
+    player.crouching = wantsCrouch && player.onGround;
+    if (player.crouching) {
+      const wind = forces.windX || 0;
+      player.vx = (player.vx - wind) * CROUCH_SPEED_RATIO + wind;
+    }
     // Melompat dari tanah / platform
     if (
       controls.jump &&
@@ -347,6 +355,7 @@ export function updatePlayer(
       layout.platforms,
       layout.stairs
     );
+    player.crouching = wantsCrouch && player.onGround;
   }
 
   // ====================================

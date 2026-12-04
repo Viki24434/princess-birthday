@@ -5,6 +5,7 @@ import { updatePlayer } from "../engine/physics.js";
 import { createMovingPlatforms, updateMovingPlatforms } from "./movingPlatforms.js";
 import { resolveEnemyContact } from "../entities/enemies.js";
 import { createFinaleEnemies, updateFinaleEnemies } from "../entities/finaleEnemies.js";
+import { getPlayerBounds } from "../engine/playerBounds.js";
 
 export const FINALE_CELEBRATION = 180;
 
@@ -43,12 +44,13 @@ function springAt(player) {
 
 function resolveGates(game, previousX, events) {
   const player = game.player;
+  const bounds = getPlayerBounds(player);
   for (const gate of FINALE_LEVEL.gates) {
     if (game.warnedGate === gate.id && (player.x >= gate.x + gate.w || player.x + PLAYER_WIDTH < gate.x - 5)) {
       game.warnedGate = null;
       events.passedGate = true;
     }
-    if (isFinaleGateOpen(gate, game.elapsed) || player.y + PLAYER_HEIGHT <= gate.y || player.y >= gate.y + gate.h) continue;
+    if (isFinaleGateOpen(gate, game.elapsed) || bounds.y + bounds.h <= gate.y || bounds.y >= gate.y + gate.h) continue;
     let blocked = false;
     if (previousX + PLAYER_WIDTH <= gate.x + 0.01 && player.x + PLAYER_WIDTH > gate.x) {
       player.x = gate.x - PLAYER_WIDTH;
@@ -87,6 +89,7 @@ export function updateFinaleGame(game, controls, delta) {
     player.vy = -spring.force;
     player.onGround = false;
     player.onLadder = false;
+    player.crouching = false;
     player.supportingPlatformId = null;
     events.spring = true;
   }
@@ -106,6 +109,7 @@ export function updateFinaleGame(game, controls, delta) {
   const goal = FINALE_LEVEL.goal;
   if (player.onGround && Math.abs(player.y + PLAYER_HEIGHT - goal.surfaceY) < 1 && player.x >= goal.x + 10) {
     game.finishStep = "celebrate";
+    player.crouching = false;
     game.finishTimer = 0;
     player.x = goal.x + 16;
     player.vx = 0;

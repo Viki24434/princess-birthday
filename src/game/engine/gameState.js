@@ -23,6 +23,7 @@ export function createGame() {
     vy: 0,
     onGround: true,
     onLadder: false,
+    crouching: false,
     facing: "kanan",
     holdingHands: false,
     isFlagSliding: false,
@@ -74,5 +75,6 @@ export function respawnPlayer(game) {
   player.vy = 0;
   player.onGround = true;
   player.onLadder = false;
+  player.crouching = false;
   player.supportingPlatformId = null;
 }

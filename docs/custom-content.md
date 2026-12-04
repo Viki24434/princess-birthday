@@ -116,6 +116,12 @@ Menyelesaikan Level 2 membuka Level 3. Progres Level 1 dan 2 yang sebelumnya ter
 tetap berlaku, tanpa perlu bermain ulang. Setelah ketiganya selesai, semua level
 bisa dipilih kembali dan tidak ada Level 4.
 
+Di semua level, tahan `↓` atau `S` untuk menunduk saat berada di pijakan. Tombol `↓`
+di HP memakai aksi yang sama. Karakter bisa berjalan pelan sambil menunduk dan
+berdiri lagi saat tombol dilepas atau melompat. Badannya lebih rendah, sehingga
+mob atau bola yang lewat di atas kepala bisa dihindari; mob di tanah dan duri tetap
+berbahaya. Saat di tangga, `↓` diprioritaskan untuk turun.
+
 `levelMenu` mengatur judul, petunjuk, dan nama kartu level. Setelah Level 1 selesai,
 `win.nextLevelButton` mengarah ke Level 2 dan `win.button` tetap menuju halaman surat.
 Tombol **Pilih level** tersedia saat bermain dan di layar kemenangan; permainan yang

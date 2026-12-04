@@ -75,6 +75,7 @@ export function beginFinishSequence(game) {
   player.vy = 0;
   player.onGround = false;
   player.onLadder = false;
+  player.crouching = false;
 
   game.partner.vx = 0;
 }

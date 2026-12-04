@@ -1,10 +1,8 @@
 
-import {
-  PLAYER_WIDTH,
-  PLAYER_HEIGHT
-} from "../constants.js";
+import { PLAYER_HEIGHT } from "../constants.js";
 
 import { overlaps } from "../engine/collision.js";
+import { getPlayerBounds } from "../engine/playerBounds.js";
 
 export const STOMP_BOUNCE = -9.5;
 export const DEFEAT_DURATION = 18;
@@ -67,7 +65,7 @@ function axisTimes(start, size, target, targetSize, movement) {
 }
 
 function getContact(player, previous, enemy) {
-  const before = { x: previous.x, y: previous.y, w: PLAYER_WIDTH, h: PLAYER_HEIGHT };
+  const before = getPlayerBounds({ ...player, x: previous.x, y: previous.y });
   const oldEnemy = { ...enemy, x: enemy.previousX ?? enemy.x, y: enemy.previousY ?? enemy.y };
   if (overlaps(before, oldEnemy)) return { enemy, time: 0, fromAbove: false };
 
@@ -106,6 +104,7 @@ export function resolveEnemyContact(player, enemies, previousPlayer) {
   player.vy = STOMP_BOUNCE;
   player.onGround = false;
   player.onLadder = false;
+  player.crouching = false;
   player.supportingPlatformId = null;
   return { hit: false, stomped: first.length };
 }
