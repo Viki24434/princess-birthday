@@ -1,11 +1,33 @@
 Audio untuk Petualangan Menuju Kastil
 ===================================
 
-Musik latar: background.mp3
+Musik Level 1: background.mp3
 Happy Adventure (Loop) oleh TinyWorlds
 Sumber: https://opengameart.org/content/happy-adventure-loop
 File asli: happy_adveture.mp3
 Lisensi: CC0 1.0 (public domain).
+
+Musik Level 2: level2-lanterns.mp3
+Creepy Ambient Loop (versi v2) oleh epb9000
+Nuansa malam: goblin synth, vibraphone, dan music box, untuk taman hantu lucu.
+Sumber: https://opengameart.org/content/creepy-ambient-loop
+Unduhan asli: https://opengameart.org/sites/default/files/creepyloop-v2_0.ogg
+Lisensi: CC0 1.0 (public domain).
+Dikonversi dari OGG ke MP3 VBR dengan FFmpeg agar lebih luas didukung HP.
+Tidak dipotong dan tidak diubah nadanya; durasi sekitar 59 detik.
+
+Musik Level 3: level3-finale.mp3
+Boss Battle (loop) oleh Pro Sensory / Alex McCulloch
+Nuansa petualangan terakhir dan pertarungan, untuk rute penuh mob.
+Sumber: https://opengameart.org/content/boss-battle-loop
+Unduhan asli: https://opengameart.org/sites/default/files/boss_battle_loop_0.mp3
+Lisensi: CC0 1.0 (public domain).
+File MP3 asli, disalin tanpa perubahan; durasi sekitar 102 detik.
+Credit: Music by Alex McCulloch (Pro Sensory).
+
+Musik mengikuti level, termasuk saat mencoba lagi, membaca rahasia lalu melanjutkan,
+dan menyalakan kembali suara. Saat pindah level, musik lama berhenti sebelum musik
+baru dimulai. Hanya musik level yang dipilih yang dimuat bersama efek suara.
 
 Efek suara: WAV dari Juhani Junkala (SubspaceAudio)
 Koleksi: The Essential Retro Video Game Sound Effects Collection [512 sounds]
@@ -31,6 +53,6 @@ Lisensi CC0: https://creativecommons.org/publicdomain/zero/1.0/
 Mengganti audio:
 Letakkan file pengganti di folder ini. Jika nama dan formatnya sama,
 cukup timpa file tersebut. Jika memakai nama/format berbeda (MP3/WAV/OGG),
-ubah properti file di MUSIC atau SOUNDS pada src/game/audio/gameAudio.js.
+ubah properti file di MUSIC (nomor level 1/2/3) atau SOUNDS pada src/game/audio/gameAudio.js.
 Volume masing-masing audio juga diatur di sana (0 sampai 1).
 Pakai audio yang hak penggunaannya sudah kamu miliki.

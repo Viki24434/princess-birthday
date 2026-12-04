@@ -121,8 +121,8 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
     setFailMessage("");
     setFailType(null);
     setSecretFound(hasSavedSecret);
-    unlockGameAudio();
-    startGameMusic();
+    unlockGameAudio(levelNumber);
+    startGameMusic(levelNumber);
   }
 
     function resumeGame() {
@@ -135,8 +135,8 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
         setStatus("playing");
         setFailType(null);
 
-        unlockGameAudio();
-        startGameMusic();
+        unlockGameAudio(levelNumber);
+        startGameMusic(levelNumber);
     }
 
   function openSecret() {
@@ -152,8 +152,8 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
     resetControls(controlsRef.current);
     statusRef.current = "playing";
     setStatus("playing");
-    unlockGameAudio();
-    startGameMusic();
+    unlockGameAudio(levelNumber);
+    startGameMusic(levelNumber);
   }
 
   // ====================================
@@ -209,8 +209,8 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
 
     spritesRef.current = loadHeadSprites();
     if (autoStart) {
-      unlockGameAudio();
-      startGameMusic();
+      unlockGameAudio(levelNumber);
+      startGameMusic(levelNumber);
     }
 
     let frameId;

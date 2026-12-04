@@ -40,7 +40,7 @@ export default function GameScene({ content, onStart, onWin, onExit, onComplete,
     const target = GAME_LEVELS.find(item => item.id === level);
     if (!progressStore.canPlay(level) || !target || (target.contentKey && !game[target.contentKey])) return;
     onStart?.();
-    void unlockGameAudio();
+    void unlockGameAudio(level);
     setSecretOpen(false);
     setRun(previous => previous + 1);
     setLevelNumber(level);

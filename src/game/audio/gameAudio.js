@@ -3,7 +3,11 @@ const AUDIO_BASE = `${import.meta.env?.BASE_URL || "./"}game/audio/`;
 
 // Ganti nama file atau volume di sini untuk memakai audio pilihan sendiri.
 // MP3, WAV, dan OGG bisa dipakai selama formatnya didukung browser.
-const MUSIC = { file: "background.mp3", volume: 0.22 };
+const MUSIC = {
+  1: { file: "background.mp3", volume: 0.22 },
+  2: { file: "level2-lanterns.mp3", volume: 0.4 },
+  3: { file: "level3-finale.mp3", volume: 0.24 }
+};
 const SOUNDS = {
   jump: { file: "jump.wav", volume: 0.55 },
   heart: { file: "heart.wav", volume: 0.65 },
@@ -21,6 +25,7 @@ let masterGain = null;
 let musicSource = null;
 let musicRequest = 0;
 let musicWanted = false;
+let musicLevel = 1;
 let soundEnabled = true;
 
 const pendingBuffers = new Map();
@@ -96,13 +101,14 @@ function createSource(buffer, volume, loop = false) {
 }
 
 // Dipanggil dari klik Mulai / Lanjut / tombol suara agar diizinkan browser.
-export function unlockGameAudio() {
+export function unlockGameAudio(levelNumber = musicLevel) {
   if (!soundEnabled) return Promise.resolve(false);
 
   const context = getAudioContext();
   if (!context) return Promise.resolve(false);
 
-  for (const { file } of [MUSIC, ...Object.values(SOUNDS)]) {
+  const music = MUSIC[validMusicLevel(levelNumber)];
+  for (const { file } of [music, ...Object.values(SOUNDS)]) {
     void loadBuffer(file).catch(error => {
       console.warn("Audio game belum bisa dimuat:", file, error);
     });
@@ -172,18 +178,28 @@ export function playGameSound(type) {
   activeEffects.add(createSource(buffer, sound.volume));
 }
 
-export function startGameMusic() {
+function validMusicLevel(levelNumber) {
+  return Number.isInteger(levelNumber) && Object.hasOwn(MUSIC, levelNumber) ? levelNumber : 1;
+}
+
+export function startGameMusic(levelNumber = musicLevel) {
+  const nextLevel = validMusicLevel(levelNumber);
+  if (nextLevel !== musicLevel) {
+    stopMusicSource();
+    musicLevel = nextLevel;
+  }
   musicWanted = true;
   const request = ++musicRequest;
+  const music = MUSIC[musicLevel];
 
-  void unlockGameAudio().then(async ready => {
+  void unlockGameAudio(musicLevel).then(async ready => {
     if (!ready || !musicWanted || request !== musicRequest || musicSource) return;
 
     try {
-      const buffer = await loadBuffer(MUSIC.file);
+      const buffer = await loadBuffer(music.file);
       if (!soundEnabled || !musicWanted || request !== musicRequest || musicSource) return;
 
-      musicSource = createSource(buffer, MUSIC.volume, true);
+      musicSource = createSource(buffer, music.volume, true);
     } catch (error) {
       console.warn("Musik game belum bisa diputar:", error);
     }

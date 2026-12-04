@@ -25,8 +25,10 @@ async function withAudio(run, { deferMusic = false, resumeFails = false, regular
     createGain() { return { gain: { value: 0 }, connect() {}, disconnect() {} }; }
     decodeAudioData(bytes) {
       const buffer = { file: labels.get(bytes) };
-      return deferMusic && buffer.file === "background.mp3"
-        ? new Promise(resolve => pendingMusic.push(() => resolve(buffer))) : Promise.resolve(buffer);
+      const defer = deferMusic === true ? buffer.file === "background.mp3"
+        : Array.isArray(deferMusic) && deferMusic.includes(buffer.file);
+      return defer ? new Promise(resolve => pendingMusic.push({ file: buffer.file, resolve: () => resolve(buffer) }))
+        : Promise.resolve(buffer);
     }
     createBufferSource() {
       const source = { loop: false, stopped: false, connect(gain) { this.gain = gain; }, disconnect() {},
@@ -53,7 +55,11 @@ async function withAudio(run, { deferMusic = false, resumeFails = false, regular
   try {
     audio = await import(url.href);
     await run({ audio, sources, requests, contexts: () => contexts,
-      releaseMusic() { for (const resolve of pendingMusic.splice(0)) resolve(); } });
+      releaseMusic(file) {
+        for (let index = pendingMusic.length - 1; index >= 0; index--) {
+          if (!file || pendingMusic[index].file === file) pendingMusic.splice(index, 1)[0].resolve();
+        }
+      } });
   } finally {
     audio?.stopGameAudio();
     keys.forEach((key, index) => {
@@ -102,6 +108,55 @@ test("leaving the game while music is loading prevents it from starting after de
     await flush();
     assert.equal(sources.length, 0);
   }, { deferMusic: true });
+});
+
+test("each level gets its own theme, and retrying or unmuting preserves the selected theme without stacked music", async () => {
+  await withAudio(async ({ audio, sources, requests }) => {
+    const liveMusic = () => sources.filter(source => source.loop && !source.stopped);
+    audio.startGameMusic(2);
+    await flush();
+    assert.deepEqual(liveMusic().map(source => source.buffer.file), ["level2-lanterns.mp3"]);
+    assert.equal(requests.includes("background.mp3"), false, "starting level two must not preload the first level's theme");
+    assert.equal(requests.includes("level3-finale.mp3"), false);
+    audio.setGameSoundEnabled(false);
+    assert.equal(liveMusic().length, 0);
+    audio.setGameSoundEnabled(true);
+    await flush();
+    assert.deepEqual(liveMusic().map(source => source.buffer.file), ["level2-lanterns.mp3"]);
+    audio.stopGameMusic();
+    audio.startGameMusic(2);
+    await flush();
+    assert.deepEqual(liveMusic().map(source => source.buffer.file), ["level2-lanterns.mp3"]);
+    audio.startGameMusic(3);
+    await flush();
+    assert.deepEqual(liveMusic().map(source => source.buffer.file), ["level3-finale.mp3"]);
+    const count = sources.length;
+    audio.startGameMusic(3);
+    await flush();
+    assert.equal(sources.length, count);
+    audio.setGameSoundEnabled(false); audio.setGameSoundEnabled(true);
+    await flush();
+    assert.deepEqual(liveMusic().map(source => source.buffer.file), ["level3-finale.mp3"]);
+    audio.startGameMusic(1);
+    await flush();
+    assert.deepEqual(liveMusic().map(source => source.buffer.file), ["background.mp3"]);
+    assert.equal(requests.length, 12, "cache all nine effects and only the three themes actually selected");
+  });
+});
+
+test("switching levels before a theme finishes decoding cannot start the previous level's music late", async () => {
+  await withAudio(async ({ audio, sources, releaseMusic }) => {
+    audio.startGameMusic(2);
+    await flush();
+    audio.startGameMusic(3);
+    await flush();
+    releaseMusic("level2-lanterns.mp3");
+    await flush();
+    assert.equal(sources.length, 0);
+    releaseMusic("level3-finale.mp3");
+    await flush();
+    assert.deepEqual(sources.map(source => source.buffer.file), ["level3-finale.mp3"]);
+  }, { deferMusic: ["level2-lanterns.mp3", "level3-finale.mp3"] });
 });
 
 test("mute stops both effects and music, cancels pending playback, and unmute respects the current game state", async () => {
