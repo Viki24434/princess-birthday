@@ -135,6 +135,15 @@ persen menunjukkan jarak terjauh yang dicapai dalam satu permainan; saat mencoba
 lagi dari checkpoint, indikator ini tetap terjaga. Mengulang dari awal mengembalikannya
 ke nol. `level2.win.nextLevelButton` menjadi label tombol menuju Level 3.
 
+Level 3 memiliki 15 mob: slime hijau dan mob berduri dari Level 1, kelelawar yang
+terbang naik-turun, serta kumbang yang memberi tanda `!` sebelum menyeruduk.
+Hanya slime hijau yang bisa diinjak dari atas; tabrakan samping tetap berbahaya.
+Empat bagian lantai berduri harus dilompati. Pijakan di atas jalur duri memberi
+pilihan untuk melewati patroli dari atas. Checkpoint dan tempat menunggu gerbang
+tetap aman. Slime yang dikalahkan tetap kalah saat mencoba lagi, dan kembali saat
+level dimulai ulang. Ucapan terkena mob dan duri dapat diedit di `level3.failure.mob`
+dan `level3.failure.hazard`; panduannya berada di `level3.controlsGuide`.
+
 Progres level dan penemuan hati emas memakai localStorage, terpisah dari album foto Drive. Progres tidak
 berpindah otomatis dari localhost ke GitHub Pages, ke browser lain, atau perangkat
 lain. Menghapus data website akan menghapus progres. Jika penyimpanan browser

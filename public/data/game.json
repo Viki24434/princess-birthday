@@ -26,7 +26,7 @@
       },
       {
         "title": "Gerbang Fajar",
-        "description": "Ikuti arah angin dan capai gerbang terakhir di atas awan."
+        "description": "Monsternya pada reuni di sini 😭 Lewatin mereka, aku nunggu di ujung sana ♡"
       }
     ]
   },
@@ -91,30 +91,38 @@
   },
   "level3": {
     "scene": {
-      "eyebrow": "Petualangan terakhir",
+      "eyebrow": "Nah, sekarang baru rame 😭♡",
       "title": "Gerbang Fajar",
-      "description": "Seberangi pulau-pulau di atas awan dan capai gerbang terakhir. Tidak ada benda tambahan yang perlu dikumpulkan.",
-      "choiceMessage": "Mainkan perjalanan terakhir atau langsung menuju halaman surat.",
+      "description": "Monsternya dari kastil ikut ke sini, sayang 😭 Sekarang ada kelelawar dan kumbang yang hobi nyeruduk juga. Lewatin mereka yaa, aku nunggu di gerbang terakhir ♡",
+      "choiceMessage": "Masih berani gas? Kalau mau baca suratnya dulu juga boleh kok, aku nggak ngadu ke monsternya 😚♡",
       "skipButton": "Ke halaman surat →",
-      "footerMessage": "Pegas berpanah melontarkanmu lebih tinggi. Perhatikan arah angin saat di udara dan tunggu lampu gerbang berubah hijau sebelum melintas. Bendera kecil menjadi tempat mencoba lagi.",
+      "footerMessage": "Slime hijau boleh diinjak dari atas, yang berduri jangan dicobain yaa 😭 Kelelawarnya tunggu lewat, kumbangnya kasih tanda ! sebelum nyeruduk. Lompati lantai berduri, pinjam pegas buat loncat tinggi, dan tunggu gerbang hijau. Kalau jatuh, bendera checkpoint siap nampung kamu lagi ♡",
       "levelLabel": "Level 3 — Gerbang Fajar"
     },
-    "controlsGuide": "↑ Pegas: loncatan tinggi · Panah putih: arah angin · Gerbang hijau: boleh lewat",
+    "controlsGuide": "Hijau: injak dari atas · Berduri, kelelawar & kumbang: hindari · Kumbang kasih ! sebelum nyeruduk 😭 · Pegas ↑ buat loncat tinggi · Gerbang hijau baru boleh gas ♡",
     "intro": {
       "title": "Gerbang Fajar",
-      "message": "Gunakan pegas, ikuti awan bergerak, dan lewati gerbang yang membuka bergiliran.",
-      "button": "Mulai Level 3",
+      "message": "Ini rombongan monster apa acara reuni sih 😭 Injak yang hijau, hindari sisanya, terus samperin aku di gerbang. Jangan lupa napas, sayang ♡",
+      "button": "Gas, monsternya minggir dulu! ♡",
       "emoji": "🌅"
     },
     "failure": {
       "fall": {
-        "title": "Yahh, belum sampai ♡",
-        "message": "Nggak apa-apa, coba lagi dari sini. Perhatikan arah anginnya sebelum melompat, yaa. ♡"
+        "title": "Aduhhh, kebablasan 😭♡",
+        "message": "Anginnya jahil banget 😭 Pinjam pegas buat loncat tinggi, tapi jangan kelewat pijakan yaa. Balik dari checkpoint dulu, aku tungguin ♡"
+      },
+      "mob": {
+        "title": "Lhooo, kenalan lagi sama monster? 😭",
+        "message": "Yang hijau boleh diinjak dari atas yaa, sayang. Yang berduri, terbang, sama suka nyeruduk jangan diajak pelukan 😭 Ayo, coba lagi bareng aku ♡"
+      },
+      "hazard": {
+        "title": "Sayang, itu duri, bukan karpet 😭♡",
+        "message": "Kakinya diangkat, bukan dicobain tajem apa nggak 😭 Lompat dari pijakan yang aman dulu yaa, habis itu kita gas lagi ♡"
       }
     },
     "win": {
-      "title": "Tiga level selesai! ✨",
-      "message": "Petualangannya selesai. Kamu bisa membuka surat atau memilih level untuk bermain lagi.",
+      "title": "Tiga level kelar! Sini tos dulu 😚♡",
+      "message": "Monsternya udah minggir, kamu akhirnya sampai juga! Aku dari tadi nungguin sambil deg-degan 😭 Sekarang baca suratku yuk, atau mau ngajak monsternya reuni lagi? ♡",
       "button": "Ke halaman surat →",
       "emoji": "🌅"
     }

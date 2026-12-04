@@ -3,6 +3,7 @@ import { FINALE_LEVEL } from "../levels/level3";
 import { isFinaleGateOpen } from "../systems/finaleLevel";
 import { getCameraX } from "./viewport";
 import { drawPlayer, drawPartner, drawHoldingHands } from "./characters";
+import { drawFinaleMobs } from "./finaleMobs";
 
 function drawDawn(ctx, width, cameraX) {
   const sky = ctx.createLinearGradient(0, 0, 0, HEIGHT);
@@ -120,6 +121,15 @@ export function drawFinaleWorld(ctx, game, time, sprites, viewport) {
   ctx.translate(-cameraX, 0);
   for (const wind of FINALE_LEVEL.winds) drawWind(ctx, wind, time);
   for (const platform of FINALE_LEVEL.platforms) drawIsland(ctx, platform);
+  for (const bed of FINALE_LEVEL.spikes) {
+    ctx.fillStyle = "#A17791";
+    ctx.fillRect(bed.x, bed.y + bed.h - 3, bed.w, 3);
+    for (let x = bed.x; x < bed.x + bed.w; x += 12) {
+      ctx.fillStyle = "#EAD4DC"; ctx.strokeStyle = "#9C728D"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, bed.y + bed.h); ctx.lineTo(x + 5, bed.y);
+      ctx.lineTo(Math.min(x + 11, bed.x + bed.w), bed.y + bed.h); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+  }
   for (const ladder of FINALE_LEVEL.ladders) {
     ctx.strokeStyle = "#B3A0AE";
     ctx.lineWidth = 4;
@@ -165,6 +175,7 @@ export function drawFinaleWorld(ctx, game, time, sprites, viewport) {
   ctx.fillStyle = "#B79657";
   ctx.font = "26px Georgia"; ctx.textAlign = "center"; ctx.fillText("✦", goal.x + goal.w / 2, goal.y - 14);
   if (game.finishStep) drawCelebration(ctx, goal, time);
+  drawFinaleMobs(ctx, game.enemies, time);
   const expression = { celebrating: Boolean(game.finishStep), failed: Boolean(game.failureType) };
   drawPartner(ctx, time, sprites, game.partner, expression);
   drawPlayer(ctx, game.player, time, sprites, expression);

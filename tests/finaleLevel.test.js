@@ -7,7 +7,7 @@ import { getCameraX } from "../src/game/rendering/viewport.js";
 
 function advance(game, controls = {}, delta = 1) {
   const events = updateFinaleGame(game, controls, delta);
-  assert.equal(events.failure, undefined, `unexpected fall at x=${game.player.x}, y=${game.player.y}, time=${game.elapsed}`);
+  assert.equal(events.failure, undefined, `unexpected ${events.failure} at x=${game.player.x}, y=${game.player.y}, time=${game.elapsed}`);
   return events;
 }
 
@@ -28,7 +28,7 @@ function walk(game, x, delta) {
   until(game, () => Math.abs(game.player.x - x) <= PLAYER_SPEED * delta, () => steer(game, x, delta), delta);
 }
 
-function jumpTo(game, x, surface, delta) {
+function jumpNow(game, x, surface, delta) {
   for (let frame = 0; frame < 220; frame++) {
     advance(game, { ...steer(game, x, delta), jump: frame === 0 }, delta);
     if (frame > 1 && game.player.onGround && Math.abs(game.player.y + PLAYER_HEIGHT - surface) < 0.01) {
@@ -37,6 +37,27 @@ function jumpTo(game, x, surface, delta) {
     }
   }
   assert.fail(`jump could not reach ${x}, ${surface}`);
+}
+
+// Cari waktu aman sebelum melompat; semua mob tetap bergerak dan bisa menyerang.
+function whenSafe(game, action, delta) {
+  let lastError;
+  for (let frame = 0; frame < 1200; frame++) {
+    try {
+      action(structuredClone(game));
+    } catch (error) {
+      lastError = error;
+      advance(game, {}, delta);
+      continue;
+    }
+    action(game);
+    return;
+  }
+  throw lastError;
+}
+
+function jumpTo(game, x, surface, delta) {
+  whenSafe(game, trial => jumpNow(trial, x, surface, delta), delta);
 }
 
 function springTo(game, x, surface, delta) {
@@ -60,9 +81,13 @@ function board(game, platform, delta) {
   assert.fail(`could not board ${platform.id}`);
 }
 
-test("the complete final route can be finished through springs, wind, moving clouds and timed gates", () => {
+test("the complete final route can be finished with every mob, spike bed, spring, wind and gate active", () => {
   for (const delta of [0.5, 1, 2]) {
     const game = createFinaleGame();
+    walk(game, 110, delta);
+    jumpTo(game, 230, 330, delta);
+    jumpTo(game, 380, 330, delta);
+    jumpTo(game, 510, 330, delta);
     walk(game, 690, delta);
     springTo(game, 950, 200, delta);
     jumpTo(game, 1120, 330, delta);
@@ -71,13 +96,17 @@ test("the complete final route can be finished through springs, wind, moving clo
     walk(game, 1310, delta);
     jumpTo(game, 1450, 190, delta);
     jumpTo(game, 1660, 330, delta);
-    walk(game, 2100, delta);
+    jumpTo(game, 1795, 330, delta);
+    walk(game, 1950, delta);
+    jumpTo(game, 2125, 330, delta);
     const ferry = game.movingPlatforms.find(platform => platform.id === "dawn-ferry");
     until(game, () => ferry.x <= 2150, undefined, delta);
     board(game, ferry, delta);
     until(game, () => ferry.x >= 2460, undefined, delta);
     jumpTo(game, 2740, 330, delta);
 
+    walk(game, 2805, delta);
+    jumpTo(game, 2970, 330, delta);
     walk(game, 2985, delta);
     const lift = game.movingPlatforms.find(platform => platform.id === "dawn-lift");
     until(game, () => lift.y >= 282, undefined, delta);
@@ -94,11 +123,15 @@ test("the complete final route can be finished through springs, wind, moving clo
     jumpTo(game, 3860, 150, delta);
     jumpTo(game, 4170, 330, delta);
 
-    walk(game, 4490, delta);
+    walk(game, 4200, delta);
+    jumpTo(game, 4350, 235, delta);
+    jumpTo(game, 4490, 330, delta);
     springTo(game, 4750, 195, delta);
     jumpTo(game, 4960, 175, delta);
+    jumpTo(game, 5150, 330, delta);
+    walk(game, 5160, delta);
     jumpTo(game, 5270, 330, delta);
-    walk(game, 5505, delta);
+    jumpTo(game, 5505, 330, delta);
     jumpTo(game, 5720, 330, delta);
     jumpTo(game, 5805, 270, delta);
     jumpTo(game, 5950, 220, delta);
@@ -167,7 +200,7 @@ test("a closed gate blocks entry until its green phase and never crushes a playe
 
 test("retries keep the furthest progress and checkpoint; restarting resets the final journey", () => {
   const game = createFinaleGame();
-  Object.assign(game.player, { x: 4300, y: 330 - PLAYER_HEIGHT });
+  Object.assign(game.player, { x: 4210, y: 330 - PLAYER_HEIGHT });
   advance(game);
   const percent = game.percent;
   assert.ok(percent > 60);

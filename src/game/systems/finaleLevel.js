@@ -3,13 +3,15 @@ import { FINALE_LEVEL } from "../levels/level3.js";
 import { createGame, respawnPlayer } from "../engine/gameState.js";
 import { updatePlayer } from "../engine/physics.js";
 import { createMovingPlatforms, updateMovingPlatforms } from "./movingPlatforms.js";
+import { resolveEnemyContact } from "../entities/enemies.js";
+import { createFinaleEnemies, updateFinaleEnemies } from "../entities/finaleEnemies.js";
 
 export const FINALE_CELEBRATION = 180;
 
 export function createFinaleGame() {
   return {
     ...createGame(), level: 3, elapsed: 0, highestX: 55, percent: 0, warnedGate: null,
-    movingPlatforms: createMovingPlatforms(FINALE_LEVEL.movingPlatforms), enemies: [],
+    movingPlatforms: createMovingPlatforms(FINALE_LEVEL.movingPlatforms), enemies: createFinaleEnemies(FINALE_LEVEL.enemies),
     partner: { x: FINALE_LEVEL.goal.x + 52, y: FINALE_LEVEL.goal.surfaceY - PLAYER_HEIGHT,
       w: PLAYER_WIDTH, h: PLAYER_HEIGHT, facing: "kiri", vx: 0, holdingHands: false }
   };
@@ -72,11 +74,13 @@ export function updateFinaleGame(game, controls, delta) {
   }
   const events = {};
   const player = game.player;
+  const previousPlayer = { x: player.x, y: player.y };
   const previousX = player.x;
   const grounded = player.onGround;
   const launch = springAt(player);
   player.x += getFinaleWind(player) * delta;
   updateMovingPlatforms(game.movingPlatforms, delta);
+  updateFinaleEnemies(game.enemies, game.elapsed, delta);
   updatePlayer(player, controls, delta, game.movingPlatforms, FINALE_LEVEL);
   const spring = launch || springAt(player);
   if (spring) {
@@ -90,6 +94,10 @@ export function updateFinaleGame(game, controls, delta) {
   events.jumped = grounded && !player.onGround && player.vy < 0;
   resolveGates(game, previousX, events);
   if (player.y > HEIGHT + 50) return { failure: "fall" };
+  if (resolveEnemyContact(player, FINALE_LEVEL.spikes, previousPlayer).hit) return { failure: "hazard" };
+  const contact = resolveEnemyContact(player, game.enemies, previousPlayer);
+  if (contact.hit) return { failure: "mob" };
+  if (contact.stomped) events.stomped = contact.stomped;
   for (const checkpoint of FINALE_LEVEL.checkpoints) {
     if (player.onGround && player.x >= checkpoint.x && game.checkpoint < checkpoint.respawnX) {
       game.checkpoint = checkpoint.respawnX;

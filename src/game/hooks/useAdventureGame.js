@@ -281,6 +281,7 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
           return;
         }
         if (events.jumped || events.spring) playGameSound("jump");
+        if (events.stomped) playGameSound("stomp");
         if (events.lit) {
           setScore(game.lit.size);
           setNotice("");
@@ -288,7 +289,7 @@ export function useAdventureGame(memories, levelNumber = 1, failureContent, auto
         }
         if (events.progress !== undefined) setScore(events.progress);
         if (events.checkpoint) { playGameSound("checkpoint"); setNotice(""); }
-        if (events.blocked) setNotice("Tunggu gerbang terbuka, lalu lewat saat cahayanya hijau.");
+        if (events.blocked) setNotice("Gerbangnya lagi ngambek 😭 Tunggu lampunya hijau dulu, baru nyelonong yaa ♡");
         if (events.passedGate || events.spring) setNotice("");
         if (events.locked) setNotice("Eits, gerbangnya belum mau bukaa 😭 Tiga lenteranya dinyalain dulu yaa, sayang ♡");
         if (events.finish) {
