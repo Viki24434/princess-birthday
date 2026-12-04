@@ -32,7 +32,8 @@ export function updatePlayer(
   controls,
   delta,
   movingPlatforms = [],
-  layout = {}
+  layout = {},
+  forces = {}
 ) {
   carryPlayerOnPlatform(player, movingPlatforms);
   // ====================================
@@ -44,6 +45,8 @@ export function updatePlayer(
     : controls.left
       ? -PLAYER_SPEED
       : 0;
+  // Dorongan lingkungan ikut gerak horizontal sebelum collision diselesaikan.
+  player.vx += forces.windX || 0;
 
   // Menyimpan arah terakhir
   if (player.vx > 0) {

@@ -4,6 +4,7 @@ import { PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED } from "../src/game/constants
 import { FINALE_LEVEL } from "../src/game/levels/level3.js";
 import { createFinaleGame, respawnFinaleGame, updateFinaleGame, getFinaleWind, isFinaleGateOpen, FINALE_CELEBRATION } from "../src/game/systems/finaleLevel.js";
 import { getCameraX } from "../src/game/rendering/viewport.js";
+import { updatePlayer } from "../src/game/engine/physics.js";
 
 function advance(game, controls = {}, delta = 1) {
   const events = updateFinaleGame(game, controls, delta);
@@ -16,10 +17,13 @@ function steer(game, x, delta) {
   return { right: difference > PLAYER_SPEED * delta, left: difference < -PLAYER_SPEED * delta };
 }
 
-function until(game, predicate, controls = () => ({}), delta = 1, limit = 1200) {
+function until(game, predicate, controls, delta = 1, limit = 1200) {
+  const holdX = game.player.x;
   for (let frame = 0; frame < limit; frame++) {
     if (predicate()) return;
-    advance(game, controls(frame), delta);
+    const support = game.movingPlatforms.find(platform => platform.id === game.player.supportingPlatformId);
+    const target = support ? support.x + (support.w - PLAYER_WIDTH) / 2 : holdX;
+    advance(game, controls ? controls(frame) : steer(game, target, delta), delta);
   }
   assert.fail(`route stalled at x=${game.player.x}, y=${game.player.y}`);
 }
@@ -42,12 +46,14 @@ function jumpNow(game, x, surface, delta) {
 // Cari waktu aman sebelum melompat; semua mob tetap bergerak dan bisa menyerang.
 function whenSafe(game, action, delta) {
   let lastError;
+  const holdX = game.player.x;
   for (let frame = 0; frame < 1200; frame++) {
     try {
       action(structuredClone(game));
     } catch (error) {
       lastError = error;
-      advance(game, {}, delta);
+      const support = game.movingPlatforms.find(platform => platform.id === game.player.supportingPlatformId);
+      advance(game, steer(game, support ? support.x + (support.w - PLAYER_WIDTH) / 2 : holdX, delta), delta);
       continue;
     }
     action(game);
@@ -105,7 +111,7 @@ test("the complete final route can be finished with every mob, spike bed, spring
     until(game, () => ferry.x >= 2460, undefined, delta);
     jumpTo(game, 2740, 330, delta);
 
-    walk(game, 2805, delta);
+    walk(game, 2790, delta);
     jumpTo(game, 2970, 330, delta);
     walk(game, 2985, delta);
     const lift = game.movingPlatforms.find(platform => platform.id === "dawn-lift");
@@ -159,12 +165,15 @@ test("springs launch consistently whether the player walks on them or presses ju
   }
 });
 
-test("wind moves airborne players in its indicated direction without sliding grounded players", () => {
+test("wind visibly pushes grounded and airborne players in the arrow direction, but never on ladders or outside its area", () => {
   const game = createFinaleGame();
   Object.assign(game.player, { x: 1450, y: 190 - PLAYER_HEIGHT, onGround: true });
-  assert.equal(getFinaleWind(game.player), 0);
-  advance(game);
-  assert.equal(game.player.x, 1450);
+  assert.ok(getFinaleWind(game.player) < 0);
+  for (let frame = 0; frame < 8; frame++) advance(game);
+  assert.ok(game.player.x < 1437, "the push must be visible even while standing still on a platform");
+  Object.assign(game.player, { x: 950, y: 200 - PLAYER_HEIGHT, onGround: true, vy: 0 });
+  for (let frame = 0; frame < 8; frame++) advance(game);
+  assert.ok(game.player.x > 964);
   Object.assign(game.player, { x: 1400, y: 120, onGround: false, vy: 0 });
   assert.ok(getFinaleWind(game.player) < 0);
   advance(game);
@@ -173,6 +182,27 @@ test("wind moves airborne players in its indicated direction without sliding gro
   assert.ok(getFinaleWind(game.player) > 0);
   advance(game);
   assert.ok(game.player.x > 820);
+  game.player.onLadder = true;
+  assert.equal(getFinaleWind(game.player), 0);
+  Object.assign(game.player, { x: 1120, y: 330 - PLAYER_HEIGHT, onGround: true, onLadder: false, vy: 0 });
+  for (let frame = 0; frame < 8; frame++) advance(game);
+  assert.equal(game.player.x, 1120);
+});
+
+test("direction controls cannot cancel the wind force and its displacement stays consistent across frame rates", () => {
+  for (const delta of [0.5, 1, 2]) for (const x of [820, 1400]) for (const controls of [{ left: true }, { right: true }]) {
+    const game = createFinaleGame();
+    Object.assign(game.player, { x, y: 120, onGround: false, vy: 0 });
+    const baseline = structuredClone(game.player);
+    const wind = getFinaleWind(game.player);
+    for (let time = 0; time < 8; time += delta) {
+      advance(game, { ...controls }, delta);
+      updatePlayer(baseline, { ...controls }, delta, [], FINALE_LEVEL);
+    }
+    assert.ok(Math.abs(game.player.x - baseline.x - wind * 8) < 0.000001,
+      `wind must contribute its full push with ${Object.keys(controls)[0]} held at delta=${delta}`);
+    assert.ok(Math.abs(game.player.vx - baseline.vx - wind) < 0.000001);
+  }
 });
 
 test("a closed gate blocks entry until its green phase and never crushes a player already crossing", () => {

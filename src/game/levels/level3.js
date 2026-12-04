@@ -35,11 +35,11 @@ export const FINALE_LEVEL = {
     { x: 4510, y: 330, w: 55, force: 16 }
   ],
   winds: [
-    { x: 760, y: 60, w: 340, h: 260, strength: 0.9 },
-    { x: 1320, y: 60, w: 280, h: 255, strength: -0.75 },
-    { x: 2190, y: 70, w: 400, h: 240, strength: 0.65 },
-    { x: 3310, y: 55, w: 240, h: 255, strength: -0.65 },
-    { x: 4560, y: 55, w: 450, h: 255, strength: 0.8 }
+    { x: 760, y: 60, w: 340, h: 260, strength: 1.8 },
+    { x: 1320, y: 60, w: 280, h: 255, strength: -1.7 },
+    { x: 2190, y: 70, w: 400, h: 240, strength: 1.6 },
+    { x: 3310, y: 55, w: 240, h: 255, strength: -1.6 },
+    { x: 4560, y: 55, w: 450, h: 255, strength: 1.8 }
   ],
   gates: [
     { id: "gate-1", x: 620, y: 170, w: 22, h: 160, period: 240, openFor: 110, offset: 120 },

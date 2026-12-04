@@ -27,7 +27,7 @@ export function isFinaleGateOpen(gate, elapsed) {
 }
 
 export function getFinaleWind(player) {
-  if (player.onGround || player.onLadder) return 0;
+  if (player.onLadder) return 0;
   const centerX = player.x + PLAYER_WIDTH / 2;
   const centerY = player.y + PLAYER_HEIGHT / 2;
   return FINALE_LEVEL.winds.find(wind => centerX >= wind.x && centerX <= wind.x + wind.w
@@ -78,10 +78,9 @@ export function updateFinaleGame(game, controls, delta) {
   const previousX = player.x;
   const grounded = player.onGround;
   const launch = springAt(player);
-  player.x += getFinaleWind(player) * delta;
   updateMovingPlatforms(game.movingPlatforms, delta);
   updateFinaleEnemies(game.enemies, game.elapsed, delta);
-  updatePlayer(player, controls, delta, game.movingPlatforms, FINALE_LEVEL);
+  updatePlayer(player, controls, delta, game.movingPlatforms, FINALE_LEVEL, { windX: getFinaleWind(player) });
   const spring = launch || springAt(player);
   if (spring) {
     player.y = spring.y - PLAYER_HEIGHT;

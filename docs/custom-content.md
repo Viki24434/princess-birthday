@@ -135,6 +135,10 @@ persen menunjukkan jarak terjauh yang dicapai dalam satu permainan; saat mencoba
 lagi dari checkpoint, indikator ini tetap terjaga. Mengulang dari awal mengembalikannya
 ke nol. `level2.win.nextLevelButton` menjadi label tombol menuju Level 3.
 
+Angin di Level 3 mendorong saat berdiri maupun di udara, mengikuti arah panah.
+Tahan atau ketuk arah berlawanan untuk menjaga posisi di pijakan dan awan bergerak.
+Di tangga dan di luar area angin, dorongan tidak aktif.
+
 Level 3 memiliki 15 mob: slime hijau dan mob berduri dari Level 1, kelelawar yang
 terbang naik-turun, serta kumbang yang memberi tanda `!` sebelum menyeruduk.
 Hanya slime hijau yang bisa diinjak dari atas; tabrakan samping tetap berbahaya.
